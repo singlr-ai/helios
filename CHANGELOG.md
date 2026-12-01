@@ -4,6 +4,8 @@ All notable changes to Helios are documented here. Versions follow [SemVer](http
 
 ## Unreleased
 
+## [3.1.5] — 2026-12-01 — Dynamic system prompt, streamed tool input, Gemini system messages joined
+
 ### Added
 
 - `SessionOptions.Builder.withDynamicSystemPrompt(String)`: text that changes per user, per day or
