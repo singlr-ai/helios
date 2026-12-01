@@ -53,18 +53,21 @@ final class ModelCall {
   private final UsageAccounting accounting;
   private final Model model;
   private final OutputSchema<?> outputSchema;
+  private final boolean toolInputDeltas;
 
   ModelCall(
       LoopCollaborators collaborators,
       EventEmitter emitter,
       UsageAccounting accounting,
       Model model,
-      OutputSchema<?> outputSchema) {
+      OutputSchema<?> outputSchema,
+      boolean toolInputDeltas) {
     this.collaborators = collaborators;
     this.emitter = emitter;
     this.accounting = accounting;
     this.model = model;
     this.outputSchema = outputSchema;
+    this.toolInputDeltas = toolInputDeltas;
   }
 
   /**
@@ -153,7 +156,7 @@ final class ModelCall {
   private TurnOutcome streamOnce(
       SessionState state, SessionLimits limits, List<Tool> tools, Instant started) {
     try (var scope = collaborators.spans().modelAttempt(state).makeCurrent()) {
-      var reader = new TurnReader(state, emitter, collaborators.clock(), started);
+      var reader = new TurnReader(state, emitter, collaborators.clock(), started, toolInputDeltas);
       var turn = thrownIfError(attempt(state, limits, tools, reader));
       collaborators.spans().servedModel(state, turn.metadata().get(Response.RESPONSE_MODEL_KEY));
       collaborators.spans().firstOutput(state, reader.firstChunkMillis(), reader.firstTextMillis());

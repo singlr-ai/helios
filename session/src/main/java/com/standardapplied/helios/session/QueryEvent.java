@@ -48,6 +48,7 @@ public sealed interface QueryEvent
     permits QueryEvent.AssistantText,
         QueryEvent.AssistantThinking,
         QueryEvent.AssistantCitations,
+        QueryEvent.ToolInputDelta,
         QueryEvent.UserMessageReceived,
         QueryEvent.MessageBlocked,
         QueryEvent.ContextWarning,
@@ -151,6 +152,62 @@ public sealed interface QueryEvent
     public AssistantText {
       validateCommon(sessionId, runId, turnIndex, timestamp);
       Objects.requireNonNull(text, "text must not be null");
+    }
+  }
+
+  /**
+   * The model wrote a fragment of a tool call's arguments. A host that renders from a tool's
+   * arguments sees them grow here, before the complete call arrives as {@link ToolUse}. Emitted
+   * only for a session built with {@link SessionOptions.Builder#withToolInputDeltas()}.
+   *
+   * <p>{@code partialJson} is the fragment as the provider sent it, neither accumulated nor parsed;
+   * the fragments of one call, in order, concatenate to that call's argument JSON. Fragments of
+   * calls the model writes at once may interleave; {@code toolCallId} tells them apart. A {@link
+   * TurnRetried} discards the failed attempt, whose calls may have streamed fragments and never
+   * complete: no {@link ToolUse} follows them.
+   *
+   * <p>The fragments are raw model output. They arrive before {@code PreToolUse} hooks and
+   * permission rules run, so a call that is later blocked or changed has already been streamed, and
+   * they are not redacted, because partial JSON cannot be redacted by key. Hooks, permissions, the
+   * history, the store and traces see only the complete call.
+   *
+   * @param sessionId the session id
+   * @param runId the run id
+   * @param turnIndex the turn index
+   * @param timestamp the event timestamp
+   * @param toolCallId the provider's id of the call the fragment belongs to; non-blank
+   * @param toolName the name of the tool being called; non-blank
+   * @param partialJson the argument fragment; non-null, may be empty
+   */
+  record ToolInputDelta(
+      String sessionId,
+      String runId,
+      long turnIndex,
+      Instant timestamp,
+      String toolCallId,
+      String toolName,
+      String partialJson)
+      implements QueryEvent {
+
+    /**
+     * Validates the event.
+     *
+     * @throws NullPointerException if {@code sessionId}, {@code runId}, {@code timestamp}, {@code
+     *     toolCallId}, {@code toolName} or {@code partialJson} is null
+     * @throws IllegalArgumentException if {@code sessionId}, {@code runId}, {@code toolCallId} or
+     *     {@code toolName} is blank or {@code turnIndex} is negative
+     */
+    public ToolInputDelta {
+      validateCommon(sessionId, runId, turnIndex, timestamp);
+      Objects.requireNonNull(toolCallId, "toolCallId must not be null");
+      if (Strings.isBlank(toolCallId)) {
+        throw new IllegalArgumentException("toolCallId must not be blank");
+      }
+      Objects.requireNonNull(toolName, "toolName must not be null");
+      if (Strings.isBlank(toolName)) {
+        throw new IllegalArgumentException("toolName must not be blank");
+      }
+      Objects.requireNonNull(partialJson, "partialJson must not be null");
     }
   }
 

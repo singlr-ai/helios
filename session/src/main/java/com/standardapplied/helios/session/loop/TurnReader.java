@@ -12,6 +12,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.time.InstantSource;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.OptionalLong;
@@ -57,6 +58,8 @@ final class TurnReader {
   private final InstantSource clock;
   private final SessionEnding ending;
   private final Instant started;
+  private final boolean toolInputDeltas;
+  private final Map<String, String> toolNames = new HashMap<>();
   private final CountDownLatch done = new CountDownLatch(1);
   private final Object lock = new Object();
   private final StringBuilder content = new StringBuilder();
@@ -69,13 +72,24 @@ final class TurnReader {
   private TurnOutcome outcome;
   private boolean closed;
 
-  /** A reader of the attempt that {@code started} at that instant of {@code clock}. */
-  TurnReader(SessionState state, EventEmitter emitter, InstantSource clock, Instant started) {
+  /**
+   * A reader of the attempt that {@code started} at that instant of {@code clock}, emitting a
+   * {@link QueryEvent.ToolInputDelta} per non-empty argument fragment when {@code toolInputDeltas}.
+   * A fragment whose call had no {@link ModelChunk.ToolUseStart} is ignored, like any chunk the
+   * reader has no event for.
+   */
+  TurnReader(
+      SessionState state,
+      EventEmitter emitter,
+      InstantSource clock,
+      Instant started,
+      boolean toolInputDeltas) {
     this.state = state;
     this.emitter = emitter;
     this.clock = clock;
     this.ending = state.ending();
     this.started = started;
+    this.toolInputDeltas = toolInputDeltas;
   }
 
   /**
@@ -232,6 +246,10 @@ final class TurnReader {
                   state.currentTurnIndex(),
                   clock.instant(),
                   text));
+      case ModelChunk.ToolUseStart(String callId, String toolName) when toolInputDeltas ->
+          toolNames.put(callId, toolName);
+      case ModelChunk.ToolUseDelta(String callId, String fragment) when toolInputDeltas ->
+          emitToolInputDelta(callId, fragment);
       case ModelChunk.MessageStop messageStop when !messageStop.citations().isEmpty() ->
           emitter.emit(
               state,
@@ -242,6 +260,22 @@ final class TurnReader {
                   clock.instant(),
                   messageStop.citations()));
       default -> {}
+    }
+  }
+
+  private void emitToolInputDelta(String callId, String fragment) {
+    var toolName = toolNames.get(callId);
+    if (toolName != null && !fragment.isEmpty()) {
+      emitter.emit(
+          state,
+          new QueryEvent.ToolInputDelta(
+              state.sessionId(),
+              state.runId(),
+              state.currentTurnIndex(),
+              clock.instant(),
+              callId,
+              toolName,
+              fragment));
     }
   }
 

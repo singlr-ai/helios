@@ -79,7 +79,8 @@ final class LoopStagesTest {
             collaborators,
             model,
             (modelId, usage) -> CostEstimate.ofMicroUsd(modelId.equals("summary") ? 7 : 1),
-            null);
+            null,
+            false);
     return new AgentLoop(
         collaborators,
         runner,

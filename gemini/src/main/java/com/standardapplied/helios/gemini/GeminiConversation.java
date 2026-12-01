@@ -11,8 +11,8 @@ import java.util.Base64;
 import java.util.List;
 
 /**
- * A conversation as Interactions API input steps: the last system message as the system
- * instruction, and every other message one or more steps.
+ * A conversation as Interactions API input steps: the system messages, joined in order, as the
+ * system instruction, and every other message one or more steps.
  *
  * @param steps the input steps
  * @param systemInstruction the system instruction, or {@code null} when there is none
@@ -22,16 +22,15 @@ record GeminiConversation(List<Step> steps, String systemInstruction) {
   /** {@code messages} converted. */
   static GeminiConversation of(List<Message> messages) {
     var steps = new ArrayList<Step>();
-    String systemInstruction = null;
     for (var message : messages) {
       switch (message.role()) {
-        case SYSTEM -> systemInstruction = message.content();
+        case SYSTEM -> {}
         case USER -> steps.add(userStep(message));
         case ASSISTANT -> appendAssistantSteps(message, steps);
         case TOOL -> steps.add(toolResult(message));
       }
     }
-    return new GeminiConversation(steps, systemInstruction);
+    return new GeminiConversation(steps, extractSystemInstruction(messages));
   }
 
   /**
@@ -52,15 +51,14 @@ record GeminiConversation(List<Step> steps, String systemInstruction) {
     return steps;
   }
 
-  /** The content of the last system message in {@code messages}, or {@code null}. */
+  /** The content of the system messages in {@code messages}, joined in order, or {@code null}. */
   static String extractSystemInstruction(List<Message> messages) {
-    String instruction = null;
-    for (var message : messages) {
-      if (message.role() == Role.SYSTEM) {
-        instruction = message.content();
-      }
-    }
-    return instruction;
+    var contents =
+        messages.stream()
+            .filter(message -> message.role() == Role.SYSTEM)
+            .map(Message::content)
+            .toList();
+    return contents.isEmpty() ? null : String.join("\n\n", contents);
   }
 
   /** The Interactions API content type of a file of {@code mimeType}. */

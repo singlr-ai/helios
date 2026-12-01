@@ -449,16 +449,93 @@ final class TurnReaderTest {
         });
   }
 
+  @Test
+  void withToolInputDeltasOnEachNonEmptyFragmentIsEmittedWithItsCallIdAndToolName() {
+    var streaming = newReader(events::add, CLOCK, Instant.EPOCH, true);
+    var call =
+        ToolCall.newBuilder()
+            .withId("c1")
+            .withName("display")
+            .withArguments(Map.of("a", 1))
+            .build();
+
+    streaming.read(
+        ModelStreams.of(
+            new ModelChunk.ToolUseStart("c1", "display"),
+            new ModelChunk.ToolUseDelta("c1", "{\"a\""),
+            new ModelChunk.ToolUseDelta("c1", ""),
+            new ModelChunk.ToolUseDelta("c1", ":1}"),
+            new ModelChunk.ToolUseStop(call),
+            new ModelChunk.MessageStop("TOOL_CALLS", USAGE, Map.of())));
+
+    assertEquals(
+        List.of(
+            new QueryEvent.ToolInputDelta(
+                "sess", state.runId(), 0, Instant.EPOCH, "c1", "display", "{\"a\""),
+            new QueryEvent.ToolInputDelta(
+                "sess", state.runId(), 0, Instant.EPOCH, "c1", "display", ":1}")),
+        events);
+    assertEquals(List.of(call), streaming.outcome().toolCalls());
+  }
+
+  @Test
+  void interleavedCallsKeepTheirOwnToolNames() {
+    var streaming = newReader(events::add, CLOCK, Instant.EPOCH, true);
+
+    streaming.read(
+        ModelStreams.of(
+            new ModelChunk.ToolUseStart("c1", "first"),
+            new ModelChunk.ToolUseStart("c2", "second"),
+            new ModelChunk.ToolUseDelta("c1", "{"),
+            new ModelChunk.ToolUseDelta("c2", "["),
+            new ModelChunk.ToolUseDelta("c1", "}"),
+            new ModelChunk.ToolUseDelta("c2", "]"),
+            STOP));
+
+    assertEquals(
+        List.of("c1:first:{", "c2:second:[", "c1:first:}", "c2:second:]"),
+        events.stream()
+            .map(QueryEvent.ToolInputDelta.class::cast)
+            .map(e -> e.toolCallId() + ":" + e.toolName() + ":" + e.partialJson())
+            .toList());
+  }
+
+  @Test
+  void withToolInputDeltasOffNoFragmentIsEmitted() {
+    reader.read(
+        ModelStreams.of(
+            new ModelChunk.ToolUseStart("c1", "display"),
+            new ModelChunk.ToolUseDelta("c1", "{}"),
+            STOP));
+
+    assertEquals(List.of(), events);
+  }
+
+  @Test
+  void aFragmentOfACallThatNeverStartedIsIgnored() {
+    var streaming = newReader(events::add, CLOCK, Instant.EPOCH, true);
+
+    streaming.read(ModelStreams.of(new ModelChunk.ToolUseDelta("ghost", "{}"), STOP));
+
+    assertEquals(List.of(), events);
+    assertEquals(FinishReason.STOP, streaming.outcome().finishReason());
+  }
+
   /** A reader on {@link #clock} of an attempt that {@code started} then. */
   private TurnReader timedReader(Instant started) {
     return newReader(events::add, clock, started);
   }
 
   private TurnReader newReader(Consumer<QueryEvent> sink) {
-    return newReader(sink, CLOCK, Instant.EPOCH);
+    return newReader(sink, CLOCK, Instant.EPOCH, false);
   }
 
   private TurnReader newReader(Consumer<QueryEvent> sink, InstantSource clock, Instant started) {
+    return newReader(sink, clock, started, false);
+  }
+
+  private TurnReader newReader(
+      Consumer<QueryEvent> sink, InstantSource clock, Instant started, boolean toolInputDeltas) {
     var model =
         new BlockingModel() {
           @Override
@@ -485,7 +562,7 @@ final class TurnReaderTest {
                     s.sessionId(), s.runId(), s.currentTurnIndex(), s.cancellation(), model),
             clock,
             new SecretRegistry());
-    return new TurnReader(state, emitter, clock, started);
+    return new TurnReader(state, emitter, clock, started, toolInputDeltas);
   }
 
   /**

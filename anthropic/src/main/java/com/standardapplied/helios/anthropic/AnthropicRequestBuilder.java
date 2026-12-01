@@ -124,9 +124,10 @@ final class AnthropicRequestBuilder implements RequestFactory<StampedRequest> {
   @Override
   public StampedRequest build(
       List<Message> messages, List<Tool> tools, Map<String, Object> outputSchema) {
-    var system = withSchemaInstruction(AnthropicMessages.system(messages), outputSchema, tools);
+    var systemTexts =
+        withSchemaInstruction(AnthropicMessages.systemTexts(messages), outputSchema, tools);
     var toolDefinitions = AnthropicTools.of(tools, config);
-    var stamp = ReasoningReplay.stamp(system, toolDefinitions.all());
+    var stamp = ReasoningReplay.stamp(AnthropicMessages.joined(systemTexts), toolDefinitions.all());
     var reasoningFrom = ReasoningReplay.keptFrom(messages, stamp, bindsReasoning);
     var toolChoice = AnthropicTools.choice(config.toolChoice());
     var request =
@@ -145,7 +146,7 @@ final class AnthropicRequestBuilder implements RequestFactory<StampedRequest> {
     PromptCache.apply(
         cachePolicy,
         request,
-        system,
+        systemTexts,
         toolDefinitions,
         AnthropicMessages.entries(messages, reasoningFrom));
     return new StampedRequest(request.build(), stamp);
@@ -217,14 +218,15 @@ final class AnthropicRequestBuilder implements RequestFactory<StampedRequest> {
   }
 
   /**
-   * {@code system} followed by the instruction to answer with JSON matching {@code outputSchema}.
-   * With tools on offer the instruction allows tool calls first: an unconditional "respond with
-   * JSON" outshouts the deployer's "use tools first" guidance and the model skips its tools.
+   * {@code systemTexts} with the instruction to answer with JSON matching {@code outputSchema}
+   * appended to the last, or alone when there are none. With tools on offer the instruction allows
+   * tool calls first: an unconditional "respond with JSON" outshouts the deployer's "use tools
+   * first" guidance and the model skips its tools.
    */
-  private static String withSchemaInstruction(
-      String system, Map<String, Object> outputSchema, List<Tool> tools) {
+  private static List<String> withSchemaInstruction(
+      List<String> systemTexts, Map<String, Object> outputSchema, List<Tool> tools) {
     if (outputSchema == null) {
-      return system;
+      return systemTexts;
     }
     var schemaJson = serialize(outputSchema);
     var instruction =
@@ -237,7 +239,13 @@ final class AnthropicRequestBuilder implements RequestFactory<StampedRequest> {
                 + " it must be valid JSON matching this schema:\n"
                 + schemaJson
                 + "\nDo not wrap the JSON in markdown code blocks. Output only the raw JSON.";
-    return AnthropicMessages.appendSystemText(system, instruction);
+    var texts = new ArrayList<>(systemTexts);
+    if (texts.isEmpty()) {
+      texts.add(instruction);
+    } else {
+      texts.add(AnthropicMessages.appendSystemText(texts.removeLast(), instruction));
+    }
+    return List.copyOf(texts);
   }
 
   private static String serialize(Map<String, Object> outputSchema) {

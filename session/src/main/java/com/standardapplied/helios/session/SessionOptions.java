@@ -81,6 +81,11 @@ import java.util.Optional;
  * @param systemPrompt optional system-role message prepended to the conversation history before the
  *     first user message. Presets supply their strategy text here so the agent loop carries it to
  *     every model turn through the standard system-role channel
+ * @param dynamicSystemPrompt optional second system-role message, appended directly after the
+ *     system prompt: text that changes per user, per day or per request, kept out of the prefix
+ *     providers cache across sessions. Present only with a system prompt
+ * @param toolInputDeltas whether the session emits a {@link QueryEvent.ToolInputDelta} for every
+ *     fragment of a tool call's arguments the model streams; {@code false} by default
  * @param tokenCounter estimates what the provider has not reported yet: the messages added since
  *     its last report, or the whole history with no report. When the count crosses {@code 0.85} of
  *     {@link SessionLimits#maxContextTokens()}, the loop emits a {@link QueryEvent.ContextWarning
@@ -136,6 +141,8 @@ public record SessionOptions(
     boolean askUserQuestion,
     Optional<OutputSchema<?>> outputSchema,
     Optional<String> systemPrompt,
+    Optional<String> dynamicSystemPrompt,
+    boolean toolInputDeltas,
     TokenCounter tokenCounter,
     ContextCompactor contextCompactor,
     SecretRegistry secretRegistry,
@@ -156,7 +163,8 @@ public record SessionOptions(
    *     maxQueuedUserMessages} is not positive, {@code limits} sets a budget while {@code
    *     costCalculator} is {@link CostCalculator#ZERO}, {@code agentName} is blank, a key of {@code
    *     traceAttributes} does not start with {@code app.}, {@code subagents} break a rule of {@link
-   *     Builder#withSubagent}, or two skills share a name
+   *     Builder#withSubagent}, two skills share a name, or {@code dynamicSystemPrompt} is present
+   *     without {@code systemPrompt}
    */
   public SessionOptions {
     Objects.requireNonNull(model, "model must not be null");
@@ -174,6 +182,8 @@ public record SessionOptions(
     Objects.requireNonNull(executionProvider, "executionProvider must not be null");
     Objects.requireNonNull(outputSchema, "outputSchema must not be null");
     Objects.requireNonNull(systemPrompt, "systemPrompt must not be null");
+    Objects.requireNonNull(dynamicSystemPrompt, "dynamicSystemPrompt must not be null");
+    requireSystemPromptBeforeDynamic(systemPrompt, dynamicSystemPrompt);
     Objects.requireNonNull(tokenCounter, "tokenCounter must not be null");
     Objects.requireNonNull(contextCompactor, "contextCompactor must not be null");
     Objects.requireNonNull(secretRegistry, "secretRegistry must not be null");
@@ -194,6 +204,15 @@ public record SessionOptions(
       if (!names.add(skill.name())) {
         throw new IllegalArgumentException("duplicate skill name: " + skill.name());
       }
+    }
+  }
+
+  private static void requireSystemPromptBeforeDynamic(
+      Optional<String> systemPrompt, Optional<String> dynamicSystemPrompt) {
+    if (dynamicSystemPrompt.isPresent() && systemPrompt.isEmpty()) {
+      throw new IllegalArgumentException(
+          "a dynamic system prompt needs a system prompt before it; set"
+              + " SessionOptions.Builder.withSystemPrompt");
     }
   }
 
@@ -294,6 +313,9 @@ public record SessionOptions(
     if (askUserQuestion) {
       builder.withAskUserQuestion();
     }
+    if (toolInputDeltas) {
+      builder.withToolInputDeltas();
+    }
     return builder
         .withModel(model)
         .withSessionId(sessionId)
@@ -307,6 +329,7 @@ public record SessionOptions(
         .withCostCalculator(costCalculator)
         .withOutputSchema(outputSchema.orElse(null))
         .withSystemPrompt(systemPrompt.orElse(null))
+        .withDynamicSystemPrompt(dynamicSystemPrompt.orElse(null))
         .withTokenCounter(tokenCounter)
         .withContextCompactor(contextCompactor)
         .withSecretRegistry(secretRegistry)
@@ -336,6 +359,8 @@ public record SessionOptions(
     private final Wiring wiring = new Wiring();
     private OutputSchema<?> outputSchema;
     private String systemPrompt;
+    private String dynamicSystemPrompt;
+    private boolean toolInputDeltas;
     private TokenCounter tokenCounter = TokenCounter.charBased();
     private ContextCompactor contextCompactor;
     private SecretRegistry secretRegistry;
@@ -571,6 +596,11 @@ public record SessionOptions(
      * conversation history before the first user message, so every model turn sees the prompt
      * through the standard system-role channel.
      *
+     * <p>Keep this text identical across sessions so providers can reuse a cached prefix; put what
+     * changes per user, per day or per request in {@link #withDynamicSystemPrompt}. Caching is best
+     * effort and never guaranteed: it depends on the provider, on the prompt meeting the provider's
+     * minimum cacheable size, and on the cache lifetime. Helios only orders and marks the text.
+     *
      * <p>Presets supply their strategy text here. Stacking presets that both set a system prompt is
      * "later wins" — for layered behaviour, build the combined prompt externally and set it once.
      *
@@ -579,6 +609,43 @@ public record SessionOptions(
      */
     public Builder withSystemPrompt(String systemPrompt) {
       this.systemPrompt = Strings.isBlank(systemPrompt) ? null : systemPrompt;
+      return this;
+    }
+
+    /**
+     * Set (or clear) the session's dynamic system-role prompt: text that changes per user, per day
+     * or per request. Pass {@code null} or a blank string to clear. When present, the agent loop
+     * appends it as a second {@code Message.system} directly after the system prompt, so it is sent
+     * after that prompt and kept out of the cache prefix that sessions share. The skills catalogue
+     * stays part of the system prompt.
+     *
+     * <p>Caching is best effort and never guaranteed: it depends on the provider, on the prompt
+     * meeting the provider's minimum cacheable size, and on the cache lifetime. Helios only orders
+     * and marks the text.
+     *
+     * @param dynamicSystemPrompt nullable / blank-tolerant prompt text
+     * @return this builder
+     * @see #withSystemPrompt
+     */
+    public Builder withDynamicSystemPrompt(String dynamicSystemPrompt) {
+      this.dynamicSystemPrompt = Strings.isBlank(dynamicSystemPrompt) ? null : dynamicSystemPrompt;
+      return this;
+    }
+
+    /**
+     * Emit a {@link QueryEvent.ToolInputDelta} for every fragment of a tool call's arguments the
+     * model streams, so a host sees the arguments grow before {@link QueryEvent.ToolUse} reports
+     * the complete call. Off by default: no such event is emitted.
+     *
+     * <p>The fragments are raw model output. They arrive before {@code PreToolUse} hooks and
+     * permission rules run, so a call that is later blocked or changed has already been streamed,
+     * and they are not redacted, because partial JSON cannot be redacted by key. Turn this on only
+     * for tools whose arguments are safe to show as written.
+     *
+     * @return this builder
+     */
+    public Builder withToolInputDeltas() {
+      this.toolInputDeltas = true;
       return this;
     }
 
@@ -844,7 +911,7 @@ public record SessionOptions(
      * @throws IllegalArgumentException if the limits set a budget and no cost calculator is set;
      *     with subagents, if two share a name, a tool of the options is named {@code Agent}, or the
      *     limits set a budget and a subagent's cost calculator is {@link CostCalculator#ZERO}; if
-     *     two skills share a name
+     *     two skills share a name; if a dynamic system prompt is set and no system prompt is
      */
     public SessionOptions build() {
       if (model == null) {
@@ -870,6 +937,8 @@ public record SessionOptions(
           wiring.askUserQuestion,
           Optional.ofNullable(outputSchema),
           Optional.ofNullable(systemPrompt),
+          Optional.ofNullable(dynamicSystemPrompt),
+          toolInputDeltas,
           tokenCounter,
           compactor,
           secretRegistry != null ? secretRegistry : new SecretRegistry(),

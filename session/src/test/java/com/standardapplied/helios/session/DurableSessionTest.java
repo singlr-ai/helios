@@ -106,6 +106,46 @@ final class DurableSessionTest {
     assertEquals("two", reopened.getLast().content());
   }
 
+  @Test
+  void aResumedSessionSendsBothSystemMessagesFirstAndStoresNeitherTwice() {
+    var store = new InMemorySessionStore();
+    var first = ScriptedModel.newBuilder().withTextTurn("one").build();
+    var second = ScriptedModel.newBuilder().withTextTurn("two").build();
+
+    try (var session =
+        AgentSession.open(
+            options(first, store)
+                .withSystemPrompt("stable")
+                .withDynamicSystemPrompt("monday")
+                .build())) {
+      Await.value("run 1", session.send("first"));
+    }
+    try (var session =
+        AgentSession.open(
+            options(second, store)
+                .withSystemPrompt("stable")
+                .withDynamicSystemPrompt("tuesday")
+                .build())) {
+      Await.value("run 2", session.send("second"));
+    }
+
+    assertEquals(
+        List.of(
+            Message.system("stable"),
+            Message.system("tuesday"),
+            Message.user("first"),
+            Message.assistant("one"),
+            Message.user("second")),
+        second.calls().getFirst());
+    assertEquals(
+        List.of(
+            Message.user("first"),
+            Message.assistant("one"),
+            Message.user("second"),
+            Message.assistant("two")),
+        store.load(SID).history());
+  }
+
   // ── 2. write rule ────────────────────────────────────────────────────────
 
   @Test

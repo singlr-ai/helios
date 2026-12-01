@@ -137,7 +137,7 @@ class AnthropicRequestPartsTest {
     PromptCache.apply(
         CachePolicy.shortLived(),
         request,
-        null,
+        List.of(),
         AnthropicTools.of(List.of(), ModelConfig.of("k")),
         entries);
 

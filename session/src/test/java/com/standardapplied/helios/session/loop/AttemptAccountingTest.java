@@ -374,7 +374,8 @@ final class AttemptAccountingTest {
             emitter,
             new UsageAccounting(collaborators, emitter, built, oneMicroUsdAToken),
             built,
-            null);
+            null,
+            false);
     state.history().append(Message.user("go"));
     state.beginTurn();
     return call.stream(state, limits, List.of());

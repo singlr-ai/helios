@@ -92,7 +92,7 @@ final class LoopFixture {
       Model model,
       CostCalculator costs,
       OutputSchema<?> outputSchema) {
-    return new TurnRunner(collaborators, model, costs, outputSchema);
+    return new TurnRunner(collaborators, model, costs, outputSchema, false);
   }
 
   /** A loop over {@link #runner(LoopCollaborators, Model) a plain runner} of {@code model}. */

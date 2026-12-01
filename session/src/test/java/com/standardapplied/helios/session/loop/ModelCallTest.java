@@ -116,7 +116,8 @@ final class ModelCallTest {
         emitter,
         new UsageAccounting(collaborators, emitter, model, CostCalculator.ZERO),
         model,
-        OutputSchema.of(Answer.class));
+        OutputSchema.of(Answer.class),
+        false);
   }
 
   private ModelCall modelCall(StreamModel model) {

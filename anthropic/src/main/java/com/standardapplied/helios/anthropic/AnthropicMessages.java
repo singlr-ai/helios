@@ -14,23 +14,25 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * A conversation in the Messages API's shape: system messages joined into the system prompt, each
- * user and assistant turn one entry, and each run of tool results one user entry. An assistant turn
- * before the point {@link ReasoningReplay} names goes without its reasoning.
+ * A conversation in the Messages API's shape: system messages the system prompt, each user and
+ * assistant turn one entry, and each run of tool results one user entry. An assistant turn before
+ * the point {@link ReasoningReplay} names goes without its reasoning.
  */
 final class AnthropicMessages {
 
   private AnthropicMessages() {}
 
-  /** The system prompt of {@code messages}, their system messages joined, or {@code null}. */
-  static String system(List<Message> messages) {
-    String system = null;
-    for (var message : messages) {
-      if (message.role() == Role.SYSTEM) {
-        system = appendSystemText(system, message.content());
-      }
-    }
-    return system;
+  /** The text of each system message of {@code messages}, in order. */
+  static List<String> systemTexts(List<Message> messages) {
+    return messages.stream()
+        .filter(message -> message.role() == Role.SYSTEM)
+        .map(Message::content)
+        .toList();
+  }
+
+  /** {@code systemTexts} joined into one system prompt, or {@code null} when there are none. */
+  static String joined(List<String> systemTexts) {
+    return systemTexts.isEmpty() ? null : String.join("\n\n", systemTexts);
   }
 
   /**

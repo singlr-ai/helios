@@ -81,7 +81,11 @@ final class SessionWiring {
             spans);
     var turnRunner =
         new TurnRunner(
-            collaborators, model, options.costCalculator(), options.outputSchema().orElse(null));
+            collaborators,
+            model,
+            options.costCalculator(),
+            options.outputSchema().orElse(null),
+            options.toolInputDeltas());
     this.loop =
         new AgentLoop(
             collaborators,

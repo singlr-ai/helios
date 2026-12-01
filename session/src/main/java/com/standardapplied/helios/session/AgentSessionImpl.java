@@ -97,6 +97,9 @@ public final class AgentSessionImpl implements AgentSession {
         new SessionState(sessionId, cancellation, clock, parent.map(AgentTool.Parent::totals));
     SkillTool.systemPrompt(options)
         .ifPresent(prompt -> state.history().append(Message.system(prompt)));
+    options
+        .dynamicSystemPrompt()
+        .ifPresent(prompt -> state.history().append(Message.system(prompt)));
     var storedHistory =
         options
             .store()

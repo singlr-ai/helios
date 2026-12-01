@@ -15,8 +15,8 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Places a request's prompt-cache breakpoints under a {@link CachePolicy}: one on the system
- * prompt, one on the last client tool, and one each on the last two messages — Anthropic's
+ * Places a request's prompt-cache breakpoints under a {@link CachePolicy}: one on the first system
+ * block, one on the last client tool, and one each on the last two messages — Anthropic's
  * four-breakpoint budget on the canonical agent-loop shape.
  *
  * <p>The second-to-last message matters because Anthropic resolves each breakpoint within a
@@ -32,17 +32,17 @@ final class PromptCache {
   static void apply(
       CachePolicy policy,
       MessagesRequest.Builder request,
-      String system,
+      List<String> systemTexts,
       AnthropicTools tools,
       List<MessageEntry> messages) {
     var breakpoint = breakpoint(policy);
     if (breakpoint == null) {
-      request.withSystem(system);
+      request.withSystem(AnthropicMessages.joined(systemTexts));
       request.withTools(tools.all());
       request.withMessages(messages);
       return;
     }
-    request.withSystem(cachedSystem(system, breakpoint));
+    request.withSystem(cachedSystem(systemTexts, breakpoint));
     request.withTools(tools.followedByServerTools(withCachedTail(tools.client(), breakpoint)));
     var marked = new ArrayList<>(messages);
     markLastMessages(marked, breakpoint);
@@ -58,14 +58,20 @@ final class PromptCache {
   }
 
   /**
-   * A non-blank system prompt in the array shape, its one block carrying the breakpoint: the API
-   * honours {@code cache_control} only there, so the plain-string form would never hit the cache.
+   * The non-blank system texts in the array shape, one block each in order, the first carrying the
+   * breakpoint: the API honours {@code cache_control} only there, so the plain-string form would
+   * never hit the cache, and the later blocks stay outside the prefix the breakpoint covers.
    */
-  private static List<SystemContent> cachedSystem(String system, CacheControl breakpoint) {
-    if (Strings.isBlank(system)) {
+  private static List<SystemContent> cachedSystem(
+      List<String> systemTexts, CacheControl breakpoint) {
+    var texts = systemTexts.stream().filter(text -> !Strings.isBlank(text)).toList();
+    if (texts.isEmpty()) {
       return null;
     }
-    return List.of(SystemContent.text(system).withCacheControl(breakpoint));
+    var blocks = new ArrayList<SystemContent>();
+    blocks.add(SystemContent.text(texts.getFirst()).withCacheControl(breakpoint));
+    texts.subList(1, texts.size()).forEach(text -> blocks.add(SystemContent.text(text)));
+    return List.copyOf(blocks);
   }
 
   /** {@code tools} with the breakpoint on the last, which covers the whole tools section. */
