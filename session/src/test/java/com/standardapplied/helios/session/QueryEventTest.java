@@ -51,6 +51,67 @@ final class QueryEventTest {
     assertEquals("text must not be null", ex.getMessage());
   }
 
+  // ── ToolInputDelta ─────────────────────────────────────────────────────────
+
+  @Test
+  void toolInputDeltaConstructsAndExposesFields() {
+    var e = new QueryEvent.ToolInputDelta(SID, "run-1", TURN, TS, "c1", "display", "{\"a\"");
+    assertEquals(SID, e.sessionId());
+    assertEquals("run-1", e.runId());
+    assertEquals(TURN, e.turnIndex());
+    assertEquals(TS, e.timestamp());
+    assertEquals("c1", e.toolCallId());
+    assertEquals("display", e.toolName());
+    assertEquals("{\"a\"", e.partialJson());
+  }
+
+  @Test
+  void toolInputDeltaAllowsAnEmptyFragment() {
+    assertEquals(
+        "", new QueryEvent.ToolInputDelta(SID, "run-1", TURN, TS, "c1", "t", "").partialJson());
+  }
+
+  @Test
+  void toolInputDeltaRejectsNullAndBlankFields() {
+    assertEquals(
+        "toolCallId must not be null",
+        assertThrows(
+                NullPointerException.class,
+                () -> new QueryEvent.ToolInputDelta(SID, "run-1", TURN, TS, null, "t", "{"))
+            .getMessage());
+    assertEquals(
+        "toolCallId must not be blank",
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> new QueryEvent.ToolInputDelta(SID, "run-1", TURN, TS, " ", "t", "{"))
+            .getMessage());
+    assertEquals(
+        "toolName must not be null",
+        assertThrows(
+                NullPointerException.class,
+                () -> new QueryEvent.ToolInputDelta(SID, "run-1", TURN, TS, "c1", null, "{"))
+            .getMessage());
+    assertEquals(
+        "toolName must not be blank",
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> new QueryEvent.ToolInputDelta(SID, "run-1", TURN, TS, "c1", " ", "{"))
+            .getMessage());
+    assertEquals(
+        "partialJson must not be null",
+        assertThrows(
+                NullPointerException.class,
+                () -> new QueryEvent.ToolInputDelta(SID, "run-1", TURN, TS, "c1", "t", null))
+            .getMessage());
+  }
+
+  @Test
+  void toolInputDeltaValidatesTheCommonFields() {
+    assertThrows(
+        IllegalArgumentException.class,
+        () -> new QueryEvent.ToolInputDelta(SID, "run-1", -1, TS, "c1", "t", "{"));
+  }
+
   // ── Common-field validation (exercised through AssistantText) ─────────────
 
   @Test
@@ -543,9 +604,9 @@ final class QueryEventTest {
   // ── Sealed-hierarchy contract ─────────────────────────────────────────────
 
   @Test
-  void sealedInterfaceHasTwentyPermittedSubclasses() {
+  void sealedInterfaceHasTwentyOnePermittedSubclasses() {
     var permits = QueryEvent.class.getPermittedSubclasses();
-    assertEquals(20, permits.length);
+    assertEquals(21, permits.length);
   }
 
   // ── EventsDropped ─────────────────────────────────────────────────────────
@@ -642,6 +703,7 @@ final class QueryEventTest {
             case QueryEvent.AssistantText t -> "text";
             case QueryEvent.AssistantThinking t -> "thinking";
             case QueryEvent.AssistantCitations c -> "citations";
+            case QueryEvent.ToolInputDelta d -> "tool-input-delta";
             case QueryEvent.UserMessageReceived u -> "user";
             case QueryEvent.MessageBlocked b -> "msg-blocked";
             case QueryEvent.ContextWarning w -> "ctx-warn";

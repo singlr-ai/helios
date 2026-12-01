@@ -56,19 +56,25 @@ public final class TurnRunner {
   private final ToolRound toolRound;
   private final UsageAccounting accounting;
 
-  /** {@code outputSchema} is null for a session without a structured-output constraint. */
+  /**
+   * {@code outputSchema} is null for a session without a structured-output constraint; {@code
+   * toolInputDeltas} makes each turn emit a {@link QueryEvent.ToolInputDelta} per argument
+   * fragment.
+   */
   public TurnRunner(
       LoopCollaborators collaborators,
       Model model,
       CostCalculator costCalculator,
-      OutputSchema<?> outputSchema) {
+      OutputSchema<?> outputSchema,
+      boolean toolInputDeltas) {
     this.collaborators = collaborators;
     this.model = model;
     this.emitter = collaborators.emitter();
     var effects = new HookEffects(emitter, collaborators.steeringQueue());
     this.turnHooks = new TurnHooks(collaborators, emitter, effects);
     this.accounting = new UsageAccounting(collaborators, emitter, model, costCalculator);
-    this.modelCall = new ModelCall(collaborators, emitter, accounting, model, outputSchema);
+    this.modelCall =
+        new ModelCall(collaborators, emitter, accounting, model, outputSchema, toolInputDeltas);
     this.toolRound = new ToolRound(collaborators, emitter, effects);
   }
 

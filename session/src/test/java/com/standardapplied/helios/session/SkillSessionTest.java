@@ -78,6 +78,20 @@ final class SkillSessionTest {
   }
 
   @Test
+  void aDynamicSystemPromptFollowsTheCatalogInItsOwnMessage() {
+    var model = model(ScriptedModel.newBuilder().withTextTurn("done"));
+
+    run(model, options(model, PDF).withDynamicSystemPrompt("today is Monday"));
+
+    var seen = model.calls().getFirst();
+    assertEquals(3, seen.size());
+    assertTrue(seen.getFirst().content().startsWith("sys\n\n"));
+    assertTrue(seen.getFirst().content().contains("<available_skills>"));
+    assertEquals(Message.system("today is Monday"), seen.get(1));
+    assertEquals(Message.user("go"), seen.getLast());
+  }
+
+  @Test
   void withoutAHostPromptTheCatalogIsTheSystemMessage() {
     var model = model(ScriptedModel.newBuilder().withTextTurn("done"));
 

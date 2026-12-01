@@ -358,6 +358,26 @@ final class AgentSessionImplTest {
   }
 
   @Test
+  void aDynamicSystemPromptFollowsTheSystemPromptAsASecondSystemMessage() {
+    var model = ScriptedModel.newBuilder().withTextTurn("ok").build();
+    try (var s =
+        AgentSession.open(
+            SessionOptions.newBuilder()
+                .withModel(model)
+                .withSessionId(SID)
+                .withClock(CLOCK)
+                .withSystemPrompt("be terse")
+                .withDynamicSystemPrompt("today is Monday")
+                .build())) {
+      s.runBlocking(UserMessage.text("hi"));
+    }
+
+    assertEquals(
+        List.of(Message.system("be terse"), Message.system("today is Monday"), Message.user("hi")),
+        model.calls().getFirst());
+  }
+
+  @Test
   void multipleSubscribersAllReceiveEvents() throws Exception {
     try (var s = buildSession(textOnceModel("hello", FinishReason.STOP))) {
       var sub1 = new EventCollector();

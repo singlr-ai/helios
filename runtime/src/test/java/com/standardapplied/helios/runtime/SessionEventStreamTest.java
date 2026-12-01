@@ -74,6 +74,25 @@ final class SessionEventStreamTest {
   }
 
   @Test
+  void aToolInputDeltaIsEmittedWithItsCallIdToolNameAndRawFragment() {
+    var sink = new RecordingSink();
+
+    forward(
+        sink,
+        JsonBody.MAPPER,
+        new QueryEvent.ToolInputDelta(
+            "sess-1", "run-1", 0L, Instant.EPOCH, "c1", "display", "{\"a\":"));
+
+    assertEquals(
+        List.of(
+            "Ready:{}",
+            "ToolInputDelta:{\"sessionId\":\"sess-1\",\"runId\":\"run-1\",\"turnIndex\":0,"
+                + "\"timestamp\":\"1970-01-01T00:00:00Z\",\"toolCallId\":\"c1\","
+                + "\"toolName\":\"display\",\"partialJson\":\"{\\\"a\\\":\"}"),
+        sink.emitted);
+  }
+
+  @Test
   void aTimedOutCallStreamsItsOutcomeKindThroughTheRuntimesMapper() {
     var event =
         new QueryEvent.ToolResult(

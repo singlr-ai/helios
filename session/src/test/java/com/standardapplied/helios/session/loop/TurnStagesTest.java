@@ -65,7 +65,7 @@ final class TurnStagesTest {
             NoSpans.INSTANCE);
     state.history().append(Message.user("hello"));
     state.beginTurn();
-    return new TurnRunner(collaborators, model, CostCalculator.ZERO, null);
+    return new TurnRunner(collaborators, model, CostCalculator.ZERO, null, false);
   }
 
   private static HookContext context(SessionState s) {

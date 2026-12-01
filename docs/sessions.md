@@ -122,6 +122,15 @@ Each limit has its own terminal, and the next `send` starts a new run with fresh
 | `withStartTimeout(Duration)` | the execution provider's `onSessionStart` | 60 s |
 | `withMaxToolResultChars(int)` | characters of one tool result that enter history | 65,536 |
 
+**System prompt.** `withSystemPrompt(text)` is the one `SYSTEM` message that leads the history;
+keep it identical across sessions so providers can reuse a cached prefix. `withDynamicSystemPrompt(text)`
+is text that changes per user, per day or per request: it is sent as a second `SYSTEM` message
+directly after the first, so on Anthropic it sits in its own block after the cache breakpoint and
+the first block stays shared. The skills catalog stays in the first message, and a dynamic prompt
+without a system prompt fails `build()`. Neither is stored. Caching is best effort and never
+guaranteed: it depends on the provider, on the prompt meeting the provider's minimum cacheable
+size and on the cache lifetime; Helios only orders and marks the text.
+
 ## Events
 
 `events()` opens a new `EventStream` per call, spanning every run until the session closes, with
@@ -157,11 +166,21 @@ printer.join();
 ```
 
 The sealed `QueryEvent` interface covers everything the loop emits: `AssistantText`,
-`AssistantThinking`, `AssistantCitations`, `UserMessageReceived`, `MessageBlocked`,
+`AssistantThinking`, `AssistantCitations`, `ToolInputDelta`, `UserMessageReceived`, `MessageBlocked`,
 `ContextWarning`, `ContextEdited`, `TurnEnded`, `TurnRetried`, `ModelCallEnded`, `RunStarted`,
 `RunEnded`, `Error`, `ToolUse`, `ToolResult`, `ToolBlocked`, `ToolMutated`, `HookFired`,
 `QuestionAsked` and `EventsDropped`; see the [`QueryEvent`](../session/src/main/java/com/standardapplied/helios/session/QueryEvent.java)
 Javadoc.
+
+**Streamed tool input.** With `withToolInputDeltas()` the session emits a `ToolInputDelta` for every
+non-empty fragment of a tool call's arguments, carrying the call's id and tool name and the fragment
+as the provider sent it (not accumulated, not parsed); a call's fragments concatenate, in order, to
+its argument JSON, and arrive before `ToolUse` reports the complete call. Off by default. The
+fragments are raw model output: they arrive before `PreToolUse` hooks and permission rules run, so a
+call that is later blocked or changed has already been streamed, and they are not redacted, because
+partial JSON cannot be redacted by key. Turn it on only for tools whose arguments are safe to show
+as written. A retried turn attempt (`TurnRetried`) may have streamed fragments of calls that never
+complete.
 
 **Delivery.** The loop never waits for a reader on a routine event: a stream whose buffer is full
 misses it at once, so a slow or paused reader never stalls the loop. `RunEnded`, `QuestionAsked`

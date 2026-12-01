@@ -402,6 +402,16 @@ class GeminiModelTest extends BoundedErrorBodyContract {
   }
 
   @Test
+  void convertMessagesJoinsSeveralSystemMessagesInOrder() {
+    var messages =
+        List.of(Message.system("stable"), Message.system("today is Monday"), Message.user("Hi"));
+
+    assertEquals("stable\n\ntoday is Monday", GeminiConversation.of(messages).systemInstruction());
+    assertEquals(
+        "stable\n\ntoday is Monday", GeminiConversation.extractSystemInstruction(messages));
+  }
+
+  @Test
   void convertMessagesNoSystemInstruction() {
     var model = createModel();
     var messages = List.of(Message.user("Hi"));
@@ -781,9 +791,9 @@ class GeminiModelTest extends BoundedErrorBodyContract {
   }
 
   @Test
-  void extractSystemInstructionTakesLastSystemMessage() {
+  void extractSystemInstructionJoinsSystemMessagesAroundOthers() {
     var messages = List.of(Message.system("First"), Message.user("Hi"), Message.system("Second"));
-    assertEquals("Second", GeminiConversation.extractSystemInstruction(messages));
+    assertEquals("First\n\nSecond", GeminiConversation.extractSystemInstruction(messages));
   }
 
   @Test

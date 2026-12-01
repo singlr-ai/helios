@@ -373,6 +373,118 @@ class PromptCacheTest {
   }
 
   @Test
+  void twoSystemMessagesBecomeTwoBlocksWithTheBreakpointOnTheFirstOnly() {
+    var request =
+        requests(AnthropicModelId.CLAUDE_SONNET_5_5, ModelConfig.of("sk"))
+            .build(
+                List.of(
+                    Message.system("stable"),
+                    Message.system("today is Monday"),
+                    Message.user("hi")),
+                List.of(),
+                null)
+            .body();
+
+    @SuppressWarnings("unchecked")
+    var blocks = (List<com.standardapplied.helios.anthropic.api.SystemContent>) request.system();
+    assertEquals(List.of("stable", "today is Monday"), blocks.stream().map(b -> b.text()).toList());
+    assertNotNull(blocks.getFirst().cacheControl());
+    assertNull(blocks.getLast().cacheControl());
+  }
+
+  @Test
+  void aBlankSystemMessageNeverBecomesABlock() {
+    var request =
+        requests(AnthropicModelId.CLAUDE_SONNET_5_5, ModelConfig.of("sk"))
+            .build(
+                List.of(Message.system("stable"), Message.system("  "), Message.user("hi")),
+                List.of(),
+                null)
+            .body();
+
+    @SuppressWarnings("unchecked")
+    var blocks = (List<com.standardapplied.helios.anthropic.api.SystemContent>) request.system();
+    assertEquals(List.of("stable"), blocks.stream().map(b -> b.text()).toList());
+  }
+
+  @Test
+  void twoSystemMessagesStayWithinTheFourBreakpointBudget() {
+    var tool =
+        Tool.newBuilder()
+            .withName("only")
+            .withDescription("only tool")
+            .withExecutor((args, ctx) -> ToolResult.success(""))
+            .build();
+    var request =
+        requests(AnthropicModelId.CLAUDE_SONNET_5_5, ModelConfig.of("sk"))
+            .build(
+                List.of(
+                    Message.system("stable"),
+                    Message.system("today is Monday"),
+                    Message.user("one"),
+                    Message.assistant("two"),
+                    Message.user("three")),
+                List.of(tool),
+                null)
+            .body();
+
+    @SuppressWarnings("unchecked")
+    var systemBlocks =
+        (List<com.standardapplied.helios.anthropic.api.SystemContent>) request.system();
+    var breakpoints =
+        systemBlocks.stream().filter(b -> b.cacheControl() != null).count()
+            + request.tools().stream().filter(t -> t.cacheControl() != null).count()
+            + request.messages().stream()
+                .filter(m -> m.content() instanceof List<?>)
+                .flatMap(m -> ((List<?>) m.content()).stream())
+                .filter(b -> ((ContentBlock) b).cacheControl() != null)
+                .count();
+    assertEquals(4, breakpoints);
+  }
+
+  @Test
+  void withCachingDisabledTwoSystemMessagesAreOneJoinedString() {
+    var request =
+        requests(AnthropicModelId.CLAUDE_SONNET_5_5, ModelConfig.of("sk"), CachePolicy.disabled())
+            .build(
+                List.of(
+                    Message.system("stable"),
+                    Message.system("today is Monday"),
+                    Message.user("hi")),
+                List.of(),
+                null)
+            .body();
+
+    assertEquals("stable\n\ntoday is Monday", request.system());
+  }
+
+  @Test
+  void theSchemaInstructionJoinsTheLastSystemBlockAndOpensOneWhenThereIsNoSystemMessage() {
+    var schema = Map.<String, Object>of("type", "object");
+    var requests = requests(AnthropicModelId.CLAUDE_SONNET_5_5, ModelConfig.of("sk"));
+
+    var two =
+        requests
+            .build(
+                List.of(Message.system("stable"), Message.system("dynamic"), Message.user("hi")),
+                List.of(),
+                schema)
+            .body();
+    var none = requests.build(List.of(Message.user("hi")), List.of(), schema).body();
+
+    @SuppressWarnings("unchecked")
+    var twoBlocks = (List<com.standardapplied.helios.anthropic.api.SystemContent>) two.system();
+    @SuppressWarnings("unchecked")
+    var noneBlocks = (List<com.standardapplied.helios.anthropic.api.SystemContent>) none.system();
+    assertEquals(2, twoBlocks.size());
+    assertEquals("stable", twoBlocks.getFirst().text());
+    assertTrue(
+        twoBlocks.getLast().text().startsWith("dynamic\n\nYou must respond with valid JSON"));
+    assertEquals(1, noneBlocks.size());
+    assertTrue(noneBlocks.getFirst().text().startsWith("You must respond with valid JSON"));
+  }
+
+  @Test
   void promptCachingSingleTurnUsesThreeBreakpoints() {
     // First-turn shape (no prior conversation): system + tools + last-message = 3 breakpoints.
     // No penultimate to annotate, so we stay one under the 4-breakpoint budget.

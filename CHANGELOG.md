@@ -4,6 +4,30 @@ All notable changes to Helios are documented here. Versions follow [SemVer](http
 
 ## Unreleased
 
+### Added
+
+- `SessionOptions.Builder.withDynamicSystemPrompt(String)`: text that changes per user, per day or
+  per request, sent as a second system message directly after the system prompt. On Anthropic with
+  caching on, each system message is its own block and only the first carries the cache
+  breakpoint, so the stable prompt stays a shared prefix; the output-schema instruction joins the
+  last block. A dynamic system prompt without a system prompt fails `build()`; neither is stored.
+  Caching stays best effort.
+- `QueryEvent.ToolInputDelta` and `SessionOptions.Builder.withToolInputDeltas()` (off by default):
+  one event per non-empty fragment of a tool call's arguments as the provider streams it, with the
+  call id and tool name, before `ToolUse` reports the complete call. The fragments are raw and
+  unredacted and arrive before `PreToolUse` hooks and permission rules.
+
+### Fixed
+
+- Gemini kept only the last of several system messages; it now joins them in order with a blank
+  line, as OpenAI and Anthropic do.
+
+### Compatibility
+
+- Add a case to a `switch` without `default` over `QueryEvent` (`ToolInputDelta`).
+- `SessionOptions` has two new components, `dynamicSystemPrompt` and `toolInputDeltas`, after
+  `systemPrompt`; build options through the builder.
+
 ## [3.1.4] — 2026-11-28 — Gemini 4 Neon and Hydrogen, ScriptedTool, closest-tool hints
 
 ### Added

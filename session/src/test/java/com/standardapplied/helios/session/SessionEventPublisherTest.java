@@ -91,6 +91,20 @@ final class SessionEventPublisherTest {
   }
 
   @Test
+  void aToolInputDeltaIsRoutineSoAFullStreamMissesItAndCountsItInEventsDropped() {
+    var publisher = new SessionEventPublisher(SID);
+    var stream = publisher.open();
+    var fragment = new QueryEvent.ToolInputDelta(SID, "run-1", 0, AT, "c1", "display", "{");
+    emit(publisher, Collections.nCopies(CAPACITY + 2, fragment).toArray(QueryEvent[]::new));
+    publisher.close();
+
+    var read = readToEnd(stream);
+
+    assertEquals(Collections.nCopies(CAPACITY, fragment), read.subList(0, CAPACITY));
+    assertEquals(List.of(dropped(fragment, 2)), read.subList(CAPACITY, read.size()));
+  }
+
+  @Test
   void aStreamsFirstMissIsAWarningItsLaterMissesAreFineAndAnotherStreamWarnsOnItsOwn() {
     var publisher = new SessionEventPublisher(SID);
     publisher.open();

@@ -45,6 +45,7 @@ import java.util.Map;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.NullSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 final class SessionOptionsTest {
@@ -114,6 +115,7 @@ final class SessionOptionsTest {
         "executionProvider",
         "outputSchema",
         "systemPrompt",
+        "dynamicSystemPrompt",
         "tokenCounter",
         "contextCompactor",
         "secretRegistry",
@@ -254,6 +256,59 @@ final class SessionOptionsTest {
   void withSystemPromptIsThreadedThroughToBuilder() {
     var opts = SessionOptions.newBuilder().withModel(stubModel()).withSystemPrompt("ctx").build();
     assertEquals("ctx", opts.toBuilder().build().systemPrompt().orElseThrow());
+  }
+
+  @Test
+  void builderDefaultsDynamicSystemPromptToEmptyOptional() {
+    var opts = SessionOptions.newBuilder().withModel(stubModel()).build();
+    assertTrue(opts.dynamicSystemPrompt().isEmpty());
+  }
+
+  @Test
+  void withDynamicSystemPromptRetainsValueAndRoundTripsThroughToBuilder() {
+    var opts =
+        SessionOptions.newBuilder()
+            .withModel(stubModel())
+            .withSystemPrompt("stable")
+            .withDynamicSystemPrompt("today is Monday")
+            .build();
+    assertEquals("today is Monday", opts.dynamicSystemPrompt().orElseThrow());
+    assertEquals("today is Monday", opts.toBuilder().build().dynamicSystemPrompt().orElseThrow());
+  }
+
+  @ParameterizedTest
+  @NullSource
+  @ValueSource(strings = {"", "   "})
+  void withDynamicSystemPromptClearsOnNullOrBlank(String cleared) {
+    var opts =
+        SessionOptions.newBuilder()
+            .withModel(stubModel())
+            .withSystemPrompt("stable")
+            .withDynamicSystemPrompt("seed")
+            .withDynamicSystemPrompt(cleared)
+            .build();
+    assertTrue(opts.dynamicSystemPrompt().isEmpty());
+  }
+
+  @Test
+  void aDynamicSystemPromptWithoutASystemPromptFailsTheBuild() {
+    var builder =
+        SessionOptions.newBuilder().withModel(stubModel()).withDynamicSystemPrompt("today");
+    var ex = assertThrows(IllegalArgumentException.class, builder::build);
+    assertEquals(
+        "a dynamic system prompt needs a system prompt before it; set"
+            + " SessionOptions.Builder.withSystemPrompt",
+        ex.getMessage());
+  }
+
+  @Test
+  void builderDefaultsToolInputDeltasOffAndWithToolInputDeltasRoundTrips() {
+    var plain = SessionOptions.newBuilder().withModel(stubModel()).build();
+    var on = SessionOptions.newBuilder().withModel(stubModel()).withToolInputDeltas().build();
+    assertFalse(plain.toolInputDeltas());
+    assertFalse(plain.toBuilder().build().toolInputDeltas());
+    assertTrue(on.toolInputDeltas());
+    assertTrue(on.toBuilder().build().toolInputDeltas());
   }
 
   @Test
