@@ -483,6 +483,23 @@ class AnthropicModelIntegrationTest extends ModelIntegrationContract {
                 + " AnthropicStreamTranscriptTest \"server-tool\" covers the raw-content echo");
   }
 
+  /**
+   * {@code response} as an accepted text reply. A model now and then calls a tool the request never
+   * offered, a misspelt server tool; that turn says nothing about the container, so the test is
+   * skipped.
+   */
+  private static Response<Void> replyCallingNoTool(Response<Void> response, String turn) {
+    assumeTrue(
+        response.finishReason() != FinishReason.TOOL_CALLS,
+        () ->
+            "claude-sonnet-5-5 called "
+                + response.toolCalls()
+                + ", which the request never offered, on the "
+                + turn
+                + " turn; CodeContainerTest covers the container");
+    return Accepted.textReply(response);
+  }
+
   @Test
   void theNextTurnRunsCodeInTheContainerTheLastTurnRanCodeIn() {
     var config =
@@ -499,7 +516,7 @@ class AnthropicModelIntegrationTest extends ModelIntegrationContract {
                   Message.user(
                       "Search the web for the population of Lima, Peru, and from your code write"
                           + " it to /tmp/lima.txt. Answer in one line.")));
-      var first = Accepted.textReply(sonnet.chat(history, List.of()));
+      var first = replyCallingNoTool(sonnet.chat(history, List.of()), "first");
       var container = first.metadata().get(CodeContainer.ID_KEY);
       assumeTrue(
           container != null,
@@ -509,7 +526,7 @@ class AnthropicModelIntegrationTest extends ModelIntegrationContract {
       history.add(
           Message.user("Without searching, print /tmp/lima.txt from code. Answer in one line."));
 
-      var second = Accepted.textReply(sonnet.chat(history, List.of()));
+      var second = replyCallingNoTool(sonnet.chat(history, List.of()), "second");
 
       assumeTrue(
           second.metadata().containsKey(CodeContainer.ID_KEY),
