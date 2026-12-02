@@ -15,6 +15,7 @@ import java.time.Duration;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -144,7 +145,7 @@ final class SubagentTest {
   void onlyAnAgentCallNamingASubagentRunsUnderThatSubagentsLimits() {
     var limits = SessionLimits.newBuilder().withMaxWallClock(Duration.ofMinutes(7)).build();
     var matching = new Subagent("matching", "finds a match", options().withLimits(limits).build());
-    var tool = new AgentTool(List.of(matching), SessionLimits.defaults());
+    var tool = new AgentTool(List.of(matching), SessionLimits.defaults(), Optional.empty());
 
     assertEquals(limits, tool.childLimits(call("Agent", "matching")).orElseThrow());
     assertTrue(tool.childLimits(call("Agent", "nobody")).isEmpty());

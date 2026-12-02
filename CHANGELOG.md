@@ -7,7 +7,8 @@ All notable changes to Helios are documented here. Versions follow [SemVer](http
 ### Added
 
 - `core.cloak`: reversible cloaking of sensitive values in what a model is sent.
-  `Cloak.newBuilder().withDetector(...).build().wrap(model)` gives a `Model` that sends each value
+  `SessionOptions.withCloak(cloak)` cloaks a session and the subagents that set no cloak of their
+  own, and `cloak.wrap(model)` gives any `Model` that sends each value
   its detectors find as a placeholder such as `[EMAIL_1]` and restores it in the streamed answer:
   text, thinking and tool-call arguments. It keeps no state between calls, numbers placeholders per
   request by first appearance, and fails closed with a `CloakException` when a detector throws or a
@@ -18,6 +19,10 @@ All notable changes to Helios are documented here. Versions follow [SemVer](http
   plus `withPattern` for a custom identifier with an optional check.
 - `SecretDetector`: the values of a `SecretRegistry` as a `Detector`, so a cloak keeps a registered
   secret out of user messages and the system prompt, which secret redaction does not cover.
+- `Model.structured(Response<Void>, OutputSchema<T>)`: the typed form of a response to a structured
+  call, parsed through the model's own JSON binding; `StreamingModel` and `ScriptedModel` implement
+  it, and a cloaked model's blocking structured `chat` parses its restored answer through it. The
+  default throws.
 - `Redactor.occurrences(String)` and `Redactor.Occurrence`: where each registered secret stands in
   a text.
 - `core.cloak.DetectorProvider`, `DetectorConfig` and `LoadedDetector`: the `ServiceLoader` extension
@@ -33,6 +38,7 @@ All notable changes to Helios are documented here. Versions follow [SemVer](http
 ### Changed
 
 - `OnnxEmbeddingException` is renamed `OnnxModelException`, since a detector model throws it too.
+- `helios-onnx` runs on ONNX Runtime 1.32.0 (was 1.22.0).
 
 ## [3.1.6] — 2026-12-02 — Typed run result, Retry-After outside the session, Gemini and OpenAI prices, retired models removed
 

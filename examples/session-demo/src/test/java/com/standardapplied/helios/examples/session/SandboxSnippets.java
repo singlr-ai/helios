@@ -84,6 +84,6 @@ final class SandboxSnippets {
             .withDetector(PatternDetector.standard())
             .withDetector(new CachingDetector(gliner, 1_000_000))
             .build();
-    var options = SessionOptions.newBuilder().withModel(cloak.wrap(model)).build();
+    var options = SessionOptions.newBuilder().withModel(model).withCloak(cloak).build();
   }
 }

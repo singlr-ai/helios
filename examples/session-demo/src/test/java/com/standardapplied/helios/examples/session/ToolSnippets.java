@@ -153,6 +153,6 @@ final class ToolSnippets {
             .withObserver(counts -> LOGGER.info(() -> "cloaked " + counts))
             .build();
 
-    var options = SessionOptions.newBuilder().withModel(cloak.wrap(model)).build();
+    var options = SessionOptions.newBuilder().withModel(model).withCloak(cloak).build();
   }
 }

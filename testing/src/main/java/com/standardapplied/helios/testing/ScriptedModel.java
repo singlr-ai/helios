@@ -74,7 +74,12 @@ public final class ScriptedModel implements Model {
   public <T> Response<T> chat(
       List<Message> messages, List<Tool> tools, OutputSchema<T> outputSchema) {
     Objects.requireNonNull(outputSchema, "outputSchema must not be null");
-    return typed(script.nextResponse(messages, outputSchema), outputSchema);
+    return structured(script.nextResponse(messages, outputSchema), outputSchema);
+  }
+
+  @Override
+  public <T> Response<T> structured(Response<Void> response, OutputSchema<T> outputSchema) {
+    return typed(response, outputSchema);
   }
 
   /** Consumes the next turn now; a response turn is yielded from the stream's first read. */

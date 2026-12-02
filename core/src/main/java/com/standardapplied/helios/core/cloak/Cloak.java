@@ -31,9 +31,8 @@ import java.util.function.Consumer;
  *       sent.
  *   <li><b>Structured output.</b> A cloaked value is a string: the provider checks the cloaked
  *       answer against the schema, and a rejected attempt is kept as the model wrote it. The
- *       blocking {@link Model#chat(List, List,
- *       com.standardapplied.helios.core.schema.OutputSchema)} of a wrapped model throws, since a
- *       parsed value cannot be restored; its stream is restored as JSON text.
+ *       restored answer is then parsed by the wrapped model's {@link Model#structured}, so a parsed
+ *       value and a submit validator see real values.
  * </ul>
  *
  * <p>Detection decides what a provider sees: a value no detector finds is sent as it is. A cloak is

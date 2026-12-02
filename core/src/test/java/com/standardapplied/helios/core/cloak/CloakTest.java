@@ -16,6 +16,7 @@ import com.standardapplied.helios.core.model.ModelChunk.MessageStop;
 import com.standardapplied.helios.core.model.ModelChunk.TextDelta;
 import com.standardapplied.helios.core.model.ModelChunk.ThinkingDelta;
 import com.standardapplied.helios.core.model.ModelChunk.ToolUseStop;
+import com.standardapplied.helios.core.model.Response;
 import com.standardapplied.helios.core.model.Response.Usage;
 import com.standardapplied.helios.core.model.ToolCall;
 import com.standardapplied.helios.core.schema.OutputSchema;
@@ -60,6 +61,14 @@ class CloakTest {
         List<Message> messages, List<Tool> tools, OutputSchema<?> outputSchema) {
       schemas.add(outputSchema);
       return chatStream(messages, tools);
+    }
+
+    @Override
+    public <T> Response<T> structured(Response<Void> response, OutputSchema<T> outputSchema) {
+      return Response.newBuilder(outputSchema.type())
+          .withContent(response.content())
+          .withParsed(outputSchema.type().cast(new Answer(response.content())))
+          .build();
     }
 
     @Override
@@ -163,20 +172,24 @@ class CloakTest {
   }
 
   @Test
-  void theBlockingStructuredChatIsRefusedBeforeAnythingIsSent() {
-    var model = new Recording(STOP);
-    var wrapped = cloak().wrap(model);
+  void theBlockingStructuredChatHasTheWrappedModelParseTheRestoredAnswer() {
+    var model = new Recording(new TextDelta("{\"who\":\"[NAME_1]\"}"), STOP);
 
-    var ex =
-        assertThrows(
-            UnsupportedOperationException.class,
-            () -> wrapped.chat(List.of(Message.user("Bo")), List.of(), SCHEMA));
+    var response = cloak().wrap(model).chat(List.of(Message.user("Bo")), List.of(), SCHEMA);
 
-    assertEquals(
-        "A cloaked model cannot restore a parsed value: read chatStream(messages, tools,"
-            + " outputSchema) and parse its restored text",
-        ex.getMessage());
-    assertEquals(List.of(), model.requests);
+    assertEquals(new Answer("{\"who\":\"Bo\"}"), response.parsed());
+    assertEquals("{\"who\":\"Bo\"}", response.content());
+    assertEquals(List.of(SCHEMA), model.schemas);
+    assertEquals(List.of(List.of(Message.user("[NAME_1]"))), model.requests);
+  }
+
+  @Test
+  void aModelWithoutStructuredOutputRefusesTheStructuredFormOfAnAnswer() {
+    var response = Response.newBuilder().withContent("{}").build();
+
+    assertThrows(
+        UnsupportedOperationException.class,
+        () -> cloak().wrap(new Echo()).structured(response, SCHEMA));
   }
 
   @Test

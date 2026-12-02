@@ -132,7 +132,7 @@ var cloak =
         .withDetector(PatternDetector.standard())
         .withDetector(new CachingDetector(gliner, 1_000_000))
         .build();
-var options = SessionOptions.newBuilder().withModel(cloak.wrap(model)).build();
+var options = SessionOptions.newBuilder().withModel(model).withCloak(cloak).build();
 ```
 
 The detector holds the model until you close it. The model takes about 1.1 GB on disk and about

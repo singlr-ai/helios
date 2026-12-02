@@ -40,8 +40,8 @@ token out of what the agent reads back.
 ## Cloaking sensitive values
 
 `core.cloak.Cloak` keeps personal data, health and financial identifiers out of what a model
-provider receives, without losing them from the conversation. `cloak.wrap(model)` gives a `Model`
-that replaces every value its detectors find with a placeholder such as `[EMAIL_1]` before a
+provider receives, without losing them from the conversation. A session built `withCloak(cloak)`
+sends its model a request in which the cloak replaces every value its detectors find with a placeholder such as `[EMAIL_1]` before a
 request is sent, and puts the value back wherever the answer uses the placeholder: in streamed
 text, in thinking and in tool-call arguments. **The model sees placeholders; tools, events, results
 and the stored history hold the real values.**
@@ -61,7 +61,7 @@ var cloak =
         .withObserver(counts -> LOGGER.info(() -> "cloaked " + counts))
         .build();
 
-var options = SessionOptions.newBuilder().withModel(cloak.wrap(model)).build();
+var options = SessionOptions.newBuilder().withModel(model).withCloak(cloak).build();
 ```
 
 - **Detectors.** A `Detector` returns where the sensitive values stand in a text. Every text goes
@@ -96,13 +96,14 @@ What a cloak does not do:
 
 - **It is not anonymisation.** A value no detector finds is sent as it is. Patterns find structured
   identifiers, not names or free-text addresses.
-- **It is per model.** A subagent has its own options and a `SummarizingCompactor` its own summary
-  model: wrap each model that must be cloaked.
+- **A compactor's model is its own.** `withCloak` covers the session's turns, the model its hooks
+  are handed and every subagent that sets no cloak of its own. A `SummarizingCompactor` calls the
+  summary model it was built with: build it over `cloak.wrap(summaryModel)`. Outside a session,
+  `cloak.wrap(model)` is the same cloak on any `Model`.
 - **Structured output is checked cloaked.** The provider validates the answer before it is
   restored, so a schema `format` or `enum` on a cloaked field can reject it; a rejected attempt
-  stays in history as the model wrote it. The blocking `chat(messages, tools, outputSchema)` of a
-  wrapped model throws, since a parsed value cannot be restored; a session reads the stream and is
-  not affected.
+  stays in history as the model wrote it. The restored answer is then parsed again, so the typed
+  value and a submit validator see real values.
 - **Traces and stores hold real values**, as the session does: set a redactor on `PgConfig` and
   protect the session store as the data requires.
 
