@@ -11,9 +11,11 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.standardapplied.helios.core.model.TransientStreamException;
+import com.standardapplied.helios.core.test.Await;
 import java.io.IOException;
 import java.time.Duration;
 import java.util.Optional;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
@@ -442,21 +444,30 @@ class RetryPolicyTest {
   }
 
   @Test
-  void executeRetriesATransientStreamFailureAfterItsRetryAfter() throws Exception {
+  void executeRetriesATransientStreamFailureAfterItsRetryAfter() {
     var policy = policyWith(Backoff.fixed(Duration.ofMinutes(10)));
     var attempts = new AtomicInteger(0);
     var instant = new TransientStreamException("busy", null, "test", Optional.of(Duration.ZERO));
+    var outcome = new CompletableFuture<String>();
 
-    var result =
-        policy.execute(
+    Thread.ofVirtual()
+        .start(
             () -> {
-              if (attempts.incrementAndGet() < 2) {
-                throw instant;
+              try {
+                outcome.complete(
+                    policy.execute(
+                        () -> {
+                          if (attempts.incrementAndGet() < 2) {
+                            throw instant;
+                          }
+                          return "recovered";
+                        }));
+              } catch (Exception e) {
+                outcome.completeExceptionally(e);
               }
-              return "recovered";
             });
 
-    assertEquals("recovered", result);
+    assertEquals("recovered", Await.value("the retried call", outcome));
     assertEquals(2, attempts.get());
   }
 }

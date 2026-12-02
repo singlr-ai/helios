@@ -25,6 +25,13 @@ All notable changes to Helios are documented here. Versions follow [SemVer](http
   (`GeminiPricing.calculator()`, `pricing(GeminiModelId)`, `AS_OF`), with thought tokens charged
   once at the output rate and cached tokens once at the cached rate. `gemini-3.7-flash` has no
   published price and throws, as does an id outside the catalogue.
+- `OpenAIPricing`: OpenAI's Standard processing list prices as a `CostCalculator`
+  (`OpenAIPricing.calculator()`, `pricing(OpenAIModelId)`, `AS_OF`). A request whose prompt is over
+  272,000 tokens is priced whole at the model's long-context rates where it has them (the page does
+  not say whether only the excess is; the whole-request reading errs high); cache writes, reported
+  on gpt-5.6 and later, are priced at the 30-minute-retention rate. `gpt-5.6`, `gpt-4.1-nano` and
+  `o4-mini` have no published price and throw, as does an id outside the catalogue, a dated
+  snapshot included.
 
 ### Changed
 

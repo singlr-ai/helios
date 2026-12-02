@@ -18,9 +18,9 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  * com.standardapplied.helios.core.model.Response.Usage} shape so downstream cost accounting is
  * unambiguous.
  *
- * <p>OpenAI does not premium cache writes (writes bill at the base input rate); only cache reads
- * carry a discount. So no {@code cache_creation} field is reported, and the Helios {@code
- * cacheCreationInputTokens} stays zero for this provider.
+ * <p>Cache reads carry a discount. Cache writes are reported as {@code cache_write_tokens} on
+ * gpt-5.6 and later, and bill at a premium there; the Helios {@code cacheCreationInputTokens} is
+ * zero for earlier models.
  *
  * @param inputTokens TOTAL number of prompt tokens (cached + uncached)
  * @param outputTokens number of output tokens generated
