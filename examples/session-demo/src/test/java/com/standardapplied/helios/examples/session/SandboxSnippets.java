@@ -1,11 +1,17 @@
 /* Copyright (c) 2026 Standard Applied Intelligence Labs | SPDX-License-Identifier: MIT */
 package com.standardapplied.helios.examples.session;
 
+import com.standardapplied.helios.core.cloak.CachingDetector;
+import com.standardapplied.helios.core.cloak.Cloak;
+import com.standardapplied.helios.core.cloak.DetectorConfig;
+import com.standardapplied.helios.core.cloak.DetectorProvider;
+import com.standardapplied.helios.core.cloak.PatternDetector;
 import com.standardapplied.helios.core.embedding.EmbeddingConfig;
 import com.standardapplied.helios.core.embedding.EmbeddingModel;
 import com.standardapplied.helios.core.embedding.EmbeddingProvider;
 import com.standardapplied.helios.core.model.Model;
 import com.standardapplied.helios.core.tool.ParameterType;
+import com.standardapplied.helios.onnx.OnnxDetectorModelId;
 import com.standardapplied.helios.onnx.OnnxModelId;
 import com.standardapplied.helios.repl.ReplConfig;
 import com.standardapplied.helios.repl.execution.JShellExecutionProvider;
@@ -65,5 +71,19 @@ final class SandboxSnippets {
     model.embedQuery(
         query, "Instruct: Given a brief professional summary, find the matching profile\nQuery: ");
     model.embedDocument(doc, null);
+  }
+
+  static void glinerDetector(Model model) {
+    var config =
+        DetectorConfig.newBuilder()
+            .withLabels(List.of("person", "street address", "medical record number"))
+            .build();
+    var gliner = DetectorProvider.resolve(OnnxDetectorModelId.GLINER_2_5_MULTI.id(), config);
+    var cloak =
+        Cloak.newBuilder()
+            .withDetector(PatternDetector.standard())
+            .withDetector(new CachingDetector(gliner, 1_000_000))
+            .build();
+    var options = SessionOptions.newBuilder().withModel(cloak.wrap(model)).build();
   }
 }

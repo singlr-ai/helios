@@ -1,0 +1,76 @@
+{
+ "version": "1.0",
+ "truncation": null,
+ "padding": null,
+ "added_tokens": [
+  {
+   "id": 0,
+   "content": "[UNK]",
+   "single_word": false,
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "special": true
+  },
+  {
+   "id": 3,
+   "content": "[P]",
+   "single_word": false,
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "special": true
+  },
+  {
+   "id": 4,
+   "content": "[E]",
+   "single_word": false,
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "special": true
+  },
+  {
+   "id": 5,
+   "content": "[SEP_TEXT]",
+   "single_word": false,
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "special": true
+  }
+ ],
+ "normalizer": {
+  "type": "Replace",
+  "pattern": {
+   "String": "~"
+  },
+  "content": ""
+ },
+ "pre_tokenizer": {
+  "type": "WhitespaceSplit"
+ },
+ "post_processor": null,
+ "decoder": null,
+ "model": {
+  "type": "WordLevel",
+  "vocab": {
+   "[UNK]": 0,
+   "(": 1,
+   ")": 2,
+   "[P]": 3,
+   "[E]": 4,
+   "[SEP_TEXT]": 5,
+   "entities": 6,
+   "person": 7,
+   ".": 8,
+   "!": 9,
+   "?": 10,
+   "alice": 11,
+   "met": 12,
+   "bob": 13,
+   "email": 14
+  },
+  "unk_token": "[UNK]"
+ }
+}

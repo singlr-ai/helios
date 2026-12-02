@@ -8,9 +8,9 @@ package com.standardapplied.helios.onnx;
 import ai.djl.huggingface.tokenizers.HuggingFaceTokenizer;
 import java.io.IOException;
 import java.nio.file.Path;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.regex.Pattern;
 
 /**
  * Internal metadata for known ONNX models — revision, architecture, dimensions, and prefixes.
@@ -41,8 +41,6 @@ record OnnxModelSpec(
     ENCODER,
     DECODER
   }
-
-  private static final Pattern COMMIT_SHA = Pattern.compile("[0-9a-f]{40}");
 
   private static final Map<String, OnnxModelSpec> KNOWN_MODELS =
       Map.of(
@@ -90,10 +88,7 @@ record OnnxModelSpec(
               ""));
 
   OnnxModelSpec {
-    if (revision == null || !COMMIT_SHA.matcher(revision).matches()) {
-      throw new IllegalArgumentException(
-          "revision must be a 40-character lowercase hex commit SHA, got: " + revision);
-    }
+    OnnxFileSelection.requireCommitSha(revision);
   }
 
   static Optional<OnnxModelSpec> lookup(String modelName) {
@@ -104,9 +99,16 @@ record OnnxModelSpec(
     return KNOWN_MODELS.containsKey(modelName);
   }
 
-  HuggingFaceTokenizer tokenizer(Path tokenizerPath) throws IOException {
+  OnnxFileSelection fileSelection() {
+    return new OnnxFileSelection(revision, onnxSubfolder, List.of(onnxFilenamePrefix));
+  }
+
+  Map<String, String> tokenizerOptions() {
     var limit = String.valueOf(sequenceLength);
-    return HuggingFaceTokenizer.newInstance(
-        tokenizerPath, Map.of("maxLength", limit, "modelMaxLength", limit));
+    return Map.of("maxLength", limit, "modelMaxLength", limit);
+  }
+
+  HuggingFaceTokenizer tokenizer(Path tokenizerPath) throws IOException {
+    return HuggingFaceTokenizer.newInstance(tokenizerPath, tokenizerOptions());
   }
 }

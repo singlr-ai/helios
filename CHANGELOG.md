@@ -20,6 +20,12 @@ All notable changes to Helios are documented here. Versions follow [SemVer](http
   secret out of user messages and the system prompt, which secret redaction does not cover.
 - `Redactor.occurrences(String)` and `Redactor.Occurrence`: where each registered secret stands in
   a text.
+- `core.cloak.DetectorProvider`, `DetectorConfig` and `LoadedDetector`: the `ServiceLoader` extension
+  point for a model-backed detector, parallel to `EmbeddingProvider`. `helios-onnx` provides
+  `OnnxDetectorProvider` for `OnnxDetectorModelId.GLINER_2_5_MULTI` (Fastino GLiNER 2.5, pinned
+  ONNX export): the labels you choose, such as `person` or `medical record number`, found on the
+  CPU in a text of any length, reported as `PERSON`-style labels with UTF-16 offsets. It matches the
+  official `gliner2` package on its golden inputs.
 
 ## [3.1.6] — 2026-12-02 — Typed run result, Retry-After outside the session, Gemini and OpenAI prices, retired models removed
 

@@ -6,8 +6,9 @@
 /**
  * Helios - ONNX Embedding Provider Module.
  *
- * <p>Implements the EmbeddingProvider SPI for local ONNX Runtime inference. Downloads models from
- * HuggingFace and runs embedding generation locally.
+ * <p>Implements the EmbeddingProvider and DetectorProvider SPIs for local ONNX Runtime inference.
+ * Downloads models from HuggingFace and runs embedding generation and sensitive-value detection
+ * locally.
  */
 module com.standardapplied.helios.onnx {
   requires transitive com.standardapplied.helios.core;
@@ -19,6 +20,8 @@ module com.standardapplied.helios.onnx {
 
   exports com.standardapplied.helios.onnx;
 
+  provides com.standardapplied.helios.core.cloak.DetectorProvider with
+      com.standardapplied.helios.onnx.OnnxDetectorProvider;
   provides com.standardapplied.helios.core.embedding.EmbeddingProvider with
       com.standardapplied.helios.onnx.OnnxEmbeddingProvider;
 }

@@ -73,6 +73,11 @@ var options = SessionOptions.newBuilder().withModel(cloak.wrap(model)).build();
     for IPv4), and `withPattern` adds your own identifiers with an optional check.
   - `SecretDetector` finds the values of a `SecretRegistry`, which closes the gap above: with it a
     registered secret is cloaked in user messages and the system prompt too.
+  - A model-backed detector finds what a shape cannot, such as names and free-text addresses, for
+    labels you choose. `helios-onnx` provides GLiNER 2.5 through `DetectorProvider` (see
+    [PII detection with GLiNER](sandbox-and-embeddings.md#pii-detection-with-gliner)); chain it
+    after `PatternDetector` inside a `CachingDetector`. Its recall depends on the labels and the
+    text, so it narrows the gap rather than closing it.
 - **What is cloaked.** The text of every message, the system prompt included, and every string
   value in the arguments of the tool calls in history. Tool definitions, an output schema, map
   keys, numbers and provider metadata are sent as they are.

@@ -6,9 +6,9 @@
 package com.standardapplied.helios.onnx;
 
 /**
- * Unchecked exception for ONNX embedding initialization failures: thrown when an embedding model
- * cannot be created because its model or tokenizer file is missing after the download, or the
- * download or ONNX Runtime failed.
+ * Unchecked exception for ONNX model failures: thrown when an embedding or detector model cannot be
+ * created because its model or tokenizer file is missing after the download, or the download or
+ * ONNX Runtime failed, and when a detector's model fails to run.
  */
 public class OnnxEmbeddingException extends RuntimeException {
 

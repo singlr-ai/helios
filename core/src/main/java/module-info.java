@@ -45,6 +45,7 @@ module com.standardapplied.helios.core {
   exports com.standardapplied.helios.core.schema;
   exports com.standardapplied.helios.core.tool;
 
+  uses com.standardapplied.helios.core.cloak.DetectorProvider;
   uses com.standardapplied.helios.core.embedding.EmbeddingProvider;
   uses com.standardapplied.helios.core.model.ModelProvider;
 }
