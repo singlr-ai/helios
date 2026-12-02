@@ -13,7 +13,8 @@ All notable changes to Helios are documented here. Versions follow [SemVer](http
   text, thinking and tool-call arguments. It keeps no state between calls, numbers placeholders per
   request by first appearance, and fails closed with a `CloakException` when a detector throws or a
   message carries an attachment (`AttachmentPolicy.SEND_UNCLOAKED` sends it). `withObserver`
-  receives the distinct values cloaked per label for each request.
+  receives the distinct values cloaked per label for each request. A value found once is cloaked
+  wherever else it stands in that message and in later ones.
 - `PatternDetector` and `StandardPattern`: deterministic detection of `EMAIL`, `PHONE`, `SSN`,
   `PAYMENT_CARD` (Luhn), `IBAN` (mod-97), `ROUTING_NUMBER` (ABA checksum) and `IP_ADDRESS` (IPv4),
   plus `withPattern` for a custom identifier with an optional check and `withValue` for a value

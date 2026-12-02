@@ -88,6 +88,10 @@ var options = SessionOptions.newBuilder().withModel(model).withCloak(cloak).buil
   model serves any number of sessions, and a history that only grows renders to the same text each
   turn, which prompt caching and signed reasoning need. An answer restores only placeholders its
   own request issued; text that already looks like a placeholder is cloaked as `[LITERAL_n]`.
+- **Found once, cloaked from there on.** A value any detector finds is also cloaked wherever else
+  it stands in that message and in every later one (four characters or more, and not inside a
+  longer word), so a name a model detector catches in a contract's preamble does not slip through
+  in clause 14. Earlier messages are not changed, which keeps the history's prefix stable.
 - **Fails closed.** A detector that throws fails the call with a `CloakException` before anything
   is sent. So does a message with an inline file or a file reference, which a cloak cannot scan,
   unless the cloak is built with `AttachmentPolicy.SEND_UNCLOAKED`.

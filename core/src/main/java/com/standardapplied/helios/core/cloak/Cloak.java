@@ -26,6 +26,10 @@ import java.util.function.Consumer;
  *       grows is cloaked to the same text each time, which a provider's prompt cache and its signed
  *       reasoning need. Text that already looks like a placeholder is cloaked too, as {@code
  *       [LITERAL_n]}, so an answer never restores what the request did not issue.
+ *   <li><b>A value found once is cloaked from there on.</b> Once any detector finds a value, every
+ *       other place it stands, in that text and in every later one of the request, is cloaked too,
+ *       where the value is at least four characters and not part of a longer word. Earlier texts
+ *       are left as they were sent before, so a growing history keeps its prefix.
  *   <li><b>Failing closed.</b> A detector that throws, or an attachment under {@link
  *       AttachmentPolicy#REFUSE}, fails the call with a {@link CloakException} before anything is
  *       sent.

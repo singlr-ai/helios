@@ -14,11 +14,16 @@ import java.util.Map;
 final class Vault {
 
   private final Map<String, String> placeholdersByValue = new HashMap<>();
+  private final Map<String, String> labelsByValue = new LinkedHashMap<>();
   private final Map<String, String> valuesByPlaceholder = new LinkedHashMap<>();
   private final Map<String, Integer> countsByLabel = new LinkedHashMap<>();
 
   String placeholderFor(String value, String label) {
     return placeholdersByValue.computeIfAbsent(value, v -> issue(v, label));
+  }
+
+  Map<String, String> labelsByValue() {
+    return Collections.unmodifiableMap(labelsByValue);
   }
 
   Map<String, String> valuesByPlaceholder() {
@@ -31,6 +36,7 @@ final class Vault {
 
   private String issue(String value, String label) {
     var placeholder = "[" + label + "_" + countsByLabel.merge(label, 1, Integer::sum) + "]";
+    labelsByValue.put(value, label);
     valuesByPlaceholder.put(placeholder, value);
     return placeholder;
   }
