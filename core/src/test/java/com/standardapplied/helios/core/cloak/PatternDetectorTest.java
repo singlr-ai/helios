@@ -477,6 +477,7 @@ class PatternDetectorTest {
             span(text, "+1 415 555 2671", StandardPattern.PHONE),
             span(text, "078-05-1120", StandardPattern.SSN),
             span(text, "4111 1111 1111 1111", StandardPattern.PAYMENT_CARD),
+            new Detection(91, 95, "ACCOUNT_NUMBER"),
             span(text, "GB82 WEST 1234 5698 7654 32", StandardPattern.IBAN),
             span(text, "021000021", StandardPattern.ROUTING_NUMBER),
             span(text, "8.8.8.8", StandardPattern.IP_ADDRESS));
@@ -651,7 +652,10 @@ class PatternDetectorTest {
         Arguments.of(StandardPattern.PAYMENT_CARD, "1 ", "4111 1111 1111 1111"),
         Arguments.of(StandardPattern.IBAN, "AB12 ", "GB82 WEST 1234 5698 7654 32"),
         Arguments.of(StandardPattern.ROUTING_NUMBER, "021000022 ", "021000021"),
-        Arguments.of(StandardPattern.IP_ADDRESS, "1.", "8.8.8.8"));
+        Arguments.of(StandardPattern.IP_ADDRESS, "1.", "8.8.8.8"),
+        Arguments.of(StandardPattern.URL, "www.", "https://portal.example.com/a"),
+        Arguments.of(StandardPattern.TAX_ID, "12-", "12-3456789"),
+        Arguments.of(StandardPattern.DATE, "March ", "March 14, 1987"));
   }
 
   @ParameterizedTest

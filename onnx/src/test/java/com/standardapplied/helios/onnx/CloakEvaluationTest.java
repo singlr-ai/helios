@@ -12,6 +12,7 @@ import com.standardapplied.helios.core.cloak.DetectorConfig;
 import com.standardapplied.helios.core.cloak.DetectorProvider;
 import com.standardapplied.helios.core.cloak.LoadedDetector;
 import com.standardapplied.helios.core.cloak.PatternDetector;
+import com.standardapplied.helios.core.cloak.StandardPattern;
 import com.standardapplied.helios.onnx.CloakScorer.DocumentScore;
 import java.io.IOException;
 import java.net.URISyntaxException;
@@ -62,32 +63,12 @@ class CloakEvaluationTest {
           .flatMap(List::stream)
           .toList();
 
-  private static final Map<String, String> DESCRIPTIONS =
-      Map.ofEntries(
-          Map.entry("person", "the full or partial name of an individual"),
-          Map.entry("organization", "a company, clinic, law firm or insurer by name"),
-          Map.entry("street address", "a street, city or postal code where someone lives or works"),
-          Map.entry("date", "a date of birth, admission, service, signing or an incident"),
-          Map.entry("phone number", "a telephone or fax number"),
-          Map.entry("email", "an email address"),
-          Map.entry("url", "a web address of a person, portal or private party"),
-          Map.entry("social security number", "a United States Social Security number"),
-          Map.entry("medical record number", "the number a clinic gives a patient"),
-          Map.entry("health plan number", "an insurance member, group or policy number"),
-          Map.entry("bank account number", "a bank account number or IBAN"),
-          Map.entry("tax identification number", "an employer or taxpayer identification number"),
-          Map.entry("license number", "a professional, driver or passport licence number"),
-          Map.entry("case number", "a court docket, claim or matter number"),
-          Map.entry("serial number", "a device serial number or vehicle identifier"),
-          Map.entry("password", "a password, API key or access token"));
-
   private static final double DEFAULT = DetectorConfig.DEFAULT_THRESHOLD;
   private static final int HEADER_LINES = 15;
   private static final int CACHE_CHARACTERS = 16 << 20;
   private static final double RELAXED = 0.3;
-  private static final double LOOSE = 0.2;
 
-  private record GlinerSpec(List<String> labels, double threshold, boolean described) {}
+  private record GlinerSpec(List<String> labels, double threshold) {}
 
   private static final Map<GlinerSpec, Detector> MODELS = new HashMap<>();
   private static final Map<GlinerSpec, LoadedDetector> OPEN = new HashMap<>();
@@ -102,11 +83,7 @@ class CloakEvaluationTest {
   }
 
   private static GlinerSpec gliner(List<String> labels, double threshold) {
-    return new GlinerSpec(labels, threshold, false);
-  }
-
-  private static GlinerSpec glinerDescribed() {
-    return new GlinerSpec(WIDE, DEFAULT, true);
+    return new GlinerSpec(labels, threshold);
   }
 
   private static Detector model(GlinerSpec spec) {
@@ -115,11 +92,7 @@ class CloakEvaluationTest {
 
   private static Detector load(GlinerSpec spec) {
     var config = DetectorConfig.newBuilder().withThreshold(spec.threshold());
-    if (spec.described()) {
-      spec.labels().forEach(label -> config.withLabel(label, DESCRIPTIONS.get(label)));
-    } else {
-      config.withLabels(spec.labels());
-    }
+    config.withLabels(spec.labels());
     var loaded = (LoadedDetector) DetectorProvider.resolve(GLINER, config.build());
     OPEN.put(spec, loaded);
     return new CachingDetector(loaded, CACHE_CHARACTERS);
@@ -146,14 +119,18 @@ class CloakEvaluationTest {
     return fixed(PatternDetector.standard());
   }
 
-  private static Source extendedPatterns() {
-    return fixed(ExtendedPatterns.detector());
+  private static Source dates() {
+    return fixed(PatternDetector.newBuilder().withStandardPattern(StandardPattern.DATE).build());
   }
 
   private static Source knownParties() {
     return document -> {
-      var builder = ExtendedPatterns.builder();
-      headerParties(document).forEach(party -> builder.withValue(party.getKey(), party.getValue()));
+      var parties = headerParties(document);
+      if (parties.isEmpty()) {
+        return text -> List.of();
+      }
+      var builder = PatternDetector.newBuilder();
+      parties.forEach(party -> builder.withValue(party.getKey(), party.getValue()));
       return builder.build();
     };
   }
@@ -173,30 +150,22 @@ class CloakEvaluationTest {
     return new Configuration(name, null, deterministic, models);
   }
 
+  private static final List<Source> PATTERNS_AND_DATES = List.of(standardPatterns(), dates());
+
   private static final List<Configuration> CONFIGURATIONS =
       List.of(
           configuration("patterns", List.of(standardPatterns()), List.of()),
-          configuration("extended-patterns", List.of(extendedPatterns()), List.of()),
+          configuration("patterns+dates", PATTERNS_AND_DATES, List.of()),
           configuration("gliner-wide", List.of(), List.of(gliner(WIDE, DEFAULT))),
-          configuration(
-              "patterns+gliner-wide", List.of(standardPatterns()), List.of(gliner(WIDE, DEFAULT))),
-          configuration(
-              "patterns+gliner-described", List.of(standardPatterns()), List.of(glinerDescribed())),
-          configuration("patterns+gliner-grouped", List.of(standardPatterns()), grouped(DEFAULT)),
-          configuration("extended+gliner-grouped", List.of(extendedPatterns()), grouped(DEFAULT)),
+          configuration("patterns+dates+gliner-grouped", PATTERNS_AND_DATES, grouped(DEFAULT)),
+          configuration("patterns+dates+gliner-grouped@0.3", PATTERNS_AND_DATES, grouped(RELAXED)),
           new Configuration(
-              "extended+gliner-grouped+known",
+              "patterns+dates+gliner-grouped+known",
               "uses gold metadata: the gold PERSON and ORGANIZATION values of the first "
                   + HEADER_LINES
                   + " lines of each document",
-              List.of(knownParties()),
-              grouped(DEFAULT)),
-          configuration(
-              "patterns+gliner-grouped@0.3", List.of(standardPatterns()), grouped(RELAXED)),
-          configuration(
-              "extended+gliner-grouped@0.3", List.of(extendedPatterns()), grouped(RELAXED)),
-          configuration(
-              "patterns+gliner-grouped@0.2", List.of(standardPatterns()), grouped(LOOSE)));
+              List.of(standardPatterns(), dates(), knownParties()),
+              grouped(DEFAULT)));
 
   @AfterAll
   static void closeModels() {

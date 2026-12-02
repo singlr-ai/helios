@@ -67,12 +67,21 @@ var options = SessionOptions.newBuilder().withModel(model).withCloak(cloak).buil
 - **Detectors.** A `Detector` returns where the sensitive values stand in a text. Every text goes
   to each detector in the order added, and overlapping findings become one placeholder, so a
   deterministic pass and a model pass chain by adding both.
-  - `PatternDetector` finds what a strict shape and a checksum identify:
-    `PatternDetector.standard()` covers every `StandardPattern` (`EMAIL`, `PHONE`, `SSN`,
-    `PAYMENT_CARD` by Luhn, `IBAN` by mod-97, `ROUTING_NUMBER` by the ABA checksum, `IP_ADDRESS`
-    for IPv4), `withPattern` adds your own identifiers with an optional check, and `withValue`
-    adds a value you already know, such as the name of a party to a contract, found whatever its
-    case and white space.
+  - `PatternDetector` finds what a strict shape, a checksum or a cue phrase identifies.
+    `PatternDetector.standard()` covers every `StandardPattern` except `DATE` (`EMAIL`, `PHONE`,
+    `SSN`, `PAYMENT_CARD` by Luhn, `IBAN` by mod-97, `ROUTING_NUMBER` by the ABA checksum,
+    `IP_ADDRESS` for IPv4, `URL`, and the US employer number `TAX_ID`) and every
+    `StandardIdentifier`: a value that looks like any other token and is recognised by the phrase
+    before it, such as `MRN`, `Member ID`, `Case No.`, `License`, `Account`, `Serial` or
+    `password` (`MEDICAL_RECORD_NUMBER`, `HEALTH_PLAN_ID`, `CASE_NUMBER`, `LICENSE_NUMBER`,
+    `ACCOUNT_NUMBER`, `TAX_ID`, `DEVICE_ID`, `SECRET`). Only the value is cloaked, not the cue.
+    `DATE` is opt-in, `withStandardPattern(StandardPattern.DATE)`, because a model often has to
+    reason about dates (deadlines, ages, notice periods) and a cloaked date cannot be reasoned
+    about. `withStandardIdentifier` adds one identifier to a builder, `withIdentifierAfter` your
+    own cue phrases (`withIdentifierAfter("BOOKING", "booking ref", "pnr")` finds `AB12CD` in
+    `Booking ref: AB12CD`), `withPattern` your own identifiers with an optional check, and
+    `withValue` a value you already know, such as the name of a party to a contract, found
+    whatever its case and white space.
   - `SecretDetector` finds the values of a `SecretRegistry`, which closes the gap above: with it a
     registered secret is cloaked in user messages and the system prompt too.
   - A model-backed detector finds what a shape cannot, such as names and free-text addresses, for

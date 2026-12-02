@@ -19,6 +19,12 @@ All notable changes to Helios are documented here. Versions follow [SemVer](http
   `PAYMENT_CARD` (Luhn), `IBAN` (mod-97), `ROUTING_NUMBER` (ABA checksum) and `IP_ADDRESS` (IPv4),
   plus `withPattern` for a custom identifier with an optional check and `withValue` for a value
   known in advance, such as a party's name, found whatever its case and white space.
+  `StandardPattern` also has `URL` and `TAX_ID` (a US EIN), and the opt-in `DATE` (numeric and
+  written-out, English and Spanish), which `standard()` leaves out because a cloaked date cannot be
+  reasoned about. `StandardIdentifier` (`MEDICAL_RECORD_NUMBER`, `HEALTH_PLAN_ID`, `CASE_NUMBER`,
+  `LICENSE_NUMBER`, `ACCOUNT_NUMBER`, `TAX_ID`, `DEVICE_ID`, `SECRET`) finds an identifier by the
+  cue phrase before it, and `standard()` includes all of them; `withStandardIdentifier` adds one
+  and `withIdentifierAfter(label, cues...)` your own cue phrases. The scan is linear in the text.
 - `SecretDetector`: the values of a `SecretRegistry` as a `Detector`, so a cloak keeps a registered
   secret out of user messages and the system prompt, which secret redaction does not cover.
 - `Model.structured(Response<Void>, OutputSchema<T>)`: the typed form of a response to a structured

@@ -2,13 +2,15 @@
 
 package com.standardapplied.helios.core.cloak;
 
+import java.util.List;
 import java.util.function.Predicate;
 import java.util.regex.Pattern;
 
 /**
- * The structured identifiers {@link PatternDetector} recognises on its own. Each is found by a
- * strict shape and, where one exists, a checksum. None matches when glued to an adjacent ASCII
- * letter or digit.
+ * The structured values {@link PatternDetector} recognises on its own. Each is found by a strict
+ * shape and, where one exists, a checksum. None matches when glued to an adjacent letter or digit
+ * (or, for an IP address, a dotted number). Identifiers that only a cue phrase before them reveals
+ * are {@link StandardIdentifier}.
  */
 public enum StandardPattern {
 
@@ -81,19 +83,54 @@ public enum StandardPattern {
       Pattern.compile(
           "(?<![A-Za-z0-9])(?<!\\d\\.)"
               + "(?:(?:25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.){3}"
-              + "(?:25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)(?![A-Za-z0-9])(?!\\.\\d)"));
+              + "(?:25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)(?![A-Za-z0-9])(?!\\.\\d)")),
 
-  final Pattern pattern;
-  final Predicate<String> accepts;
+  /**
+   * A web address: {@code http://}, {@code https://} or {@code www.} followed by up to 500
+   * characters that are not white space, angle brackets or quotes, without the trailing punctuation
+   * {@code . , ; : ! ? ) ] }}. It is not found inside an email address or glued to a letter, digit
+   * or {@code .}.
+   */
+  URL(
+      Pattern.compile(
+          "(?<![\\p{L}\\p{N}@.])(?:https?://|www\\.)[^\\s<>\"']{1,500}(?<![.,;:!?)\\]}])",
+          Pattern.CASE_INSENSITIVE)),
+
+  /**
+   * A US employer identification number written {@code NN-NNNNNNN}, not glued to a letter, digit or
+   * hyphen.
+   */
+  TAX_ID(Pattern.compile("(?<![\\p{L}\\p{N}\\-])\\d{2}-\\d{7}(?![\\p{L}\\p{N}]|-\\d)")),
+
+  /**
+   * A calendar date: numeric ({@code 03/14/1987}, {@code 3/4/87}, {@code 14.03.1987}, {@code
+   * 1987-03-14}, {@code 03-14-1987}, {@code 19870314}) or written out in English or Spanish ({@code
+   * March 14, 1987}, {@code 14th of March 1987}, {@code 14 de marzo de 1987}, {@code August 2026}),
+   * with a possible month and day and a plausible year (1900 to 2099) where one is given. A bare
+   * year or month is not a date.
+   *
+   * <p>It is not part of {@link PatternDetector#standard()}: a model often has to reason about
+   * dates, such as deadlines, ages and notice periods, and a cloaked date cannot be reasoned about.
+   * Add it with {@link PatternDetector.Builder#withStandardPattern} when the dates themselves
+   * identify a person.
+   */
+  DATE(DateShapes.all());
+
+  final List<Shape> shapes;
 
   StandardPattern(Pattern pattern) {
     this(pattern, text -> true);
   }
 
   StandardPattern(Pattern pattern, Predicate<String> accepts) {
-    this.pattern = pattern;
-    this.accepts = accepts;
+    this(List.of(new Shape(pattern, accepts)));
   }
+
+  StandardPattern(List<Shape> shapes) {
+    this.shapes = shapes;
+  }
+
+  record Shape(Pattern pattern, Predicate<String> accepts) {}
 
   private static Pattern phone() {
     var nxx = "[2-9]\\d{2}";
