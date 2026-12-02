@@ -16,7 +16,8 @@ All notable changes to Helios are documented here. Versions follow [SemVer](http
   receives the distinct values cloaked per label for each request.
 - `PatternDetector` and `StandardPattern`: deterministic detection of `EMAIL`, `PHONE`, `SSN`,
   `PAYMENT_CARD` (Luhn), `IBAN` (mod-97), `ROUTING_NUMBER` (ABA checksum) and `IP_ADDRESS` (IPv4),
-  plus `withPattern` for a custom identifier with an optional check.
+  plus `withPattern` for a custom identifier with an optional check and `withValue` for a value
+  known in advance, such as a party's name, found whatever its case and white space.
 - `SecretDetector`: the values of a `SecretRegistry` as a `Detector`, so a cloak keeps a registered
   secret out of user messages and the system prompt, which secret redaction does not cover.
 - `Model.structured(Response<Void>, OutputSchema<T>)`: the typed form of a response to a structured

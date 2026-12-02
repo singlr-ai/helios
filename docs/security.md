@@ -70,7 +70,9 @@ var options = SessionOptions.newBuilder().withModel(model).withCloak(cloak).buil
   - `PatternDetector` finds what a strict shape and a checksum identify:
     `PatternDetector.standard()` covers every `StandardPattern` (`EMAIL`, `PHONE`, `SSN`,
     `PAYMENT_CARD` by Luhn, `IBAN` by mod-97, `ROUTING_NUMBER` by the ABA checksum, `IP_ADDRESS`
-    for IPv4), and `withPattern` adds your own identifiers with an optional check.
+    for IPv4), `withPattern` adds your own identifiers with an optional check, and `withValue`
+    adds a value you already know, such as the name of a party to a contract, found whatever its
+    case and white space.
   - `SecretDetector` finds the values of a `SecretRegistry`, which closes the gap above: with it a
     registered secret is cloaked in user messages and the system prompt too.
   - A model-backed detector finds what a shape cannot, such as names and free-text addresses, for

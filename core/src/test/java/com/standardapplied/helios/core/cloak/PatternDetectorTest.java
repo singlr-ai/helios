@@ -721,4 +721,46 @@ class PatternDetectorTest {
             .build()
             .detect("abab"));
   }
+
+  @Test
+  void aKnownValueIsFoundWhateverItsCaseAndWhiteSpace() {
+    var detector = PatternDetector.newBuilder().withValue("PARTY", "  Acme Health,  Inc. ").build();
+
+    assertEquals(
+        List.of(new Detection(8, 25, "PARTY"), new Detection(30, 48, "PARTY")),
+        detector.detect("between ACME HEALTH, INC. and acme health,\n inc."));
+  }
+
+  @Test
+  void aKnownValueIsNotFoundInsideALongerWordOrNumber() {
+    var detector =
+        PatternDetector.newBuilder().withValue("PARTY", "Acme").withValue("PLAN", "88").build();
+
+    assertEquals(
+        List.of(new Detection(0, 4, "PARTY"), new Detection(27, 29, "PLAN")),
+        detector.detect("Acme, Acmes, MacAcme, 188, 88."));
+  }
+
+  @Test
+  void aKnownValueIsMatchedLiterallyNotAsAPattern() {
+    var detector = PatternDetector.newBuilder().withValue("PARTY", "A.B (US)").build();
+
+    assertEquals(
+        List.of(new Detection(4, 12, "PARTY")), detector.detect("AxB A.B (US) and A.B  (us)x"));
+  }
+
+  @Test
+  void aKnownValueNextToAnAccentedLetterIsPartOfALongerWord() {
+    var detector = PatternDetector.newBuilder().withValue("PARTY", "Ren").build();
+
+    assertEquals(List.of(new Detection(5, 8, "PARTY")), detector.detect("René REN"));
+  }
+
+  @Test
+  void aBlankKnownValueIsRefused() {
+    var builder = PatternDetector.newBuilder();
+
+    assertThrows(IllegalArgumentException.class, () -> builder.withValue("PARTY", " "));
+    assertThrows(NullPointerException.class, () -> builder.withValue("PARTY", null));
+  }
 }

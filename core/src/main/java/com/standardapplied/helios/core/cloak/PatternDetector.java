@@ -2,13 +2,16 @@
 
 package com.standardapplied.helios.core.cloak;
 
+import com.standardapplied.helios.core.common.Validate;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.Predicate;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 /**
  * A {@link Detector} for values that a pattern, often with a checksum, identifies exactly: email
@@ -105,6 +108,9 @@ public final class PatternDetector implements Detector {
   /** Builds a {@link PatternDetector}. */
   public static final class Builder {
 
+    private static final String NOT_AFTER_WORD = "(?<![\\p{L}\\p{N}])";
+    private static final String NOT_BEFORE_WORD = "(?![\\p{L}\\p{N}])";
+
     private final List<Rule> rules = new ArrayList<>();
 
     private Builder() {}
@@ -149,6 +155,28 @@ public final class PatternDetector implements Detector {
     public Builder withPattern(String label, Pattern pattern, Predicate<String> accepts) {
       rules.add(new Rule(label, pattern, accepts));
       return this;
+    }
+
+    /**
+     * Adds a value known in advance, such as the name of a party to a contract: every occurrence of
+     * it is a detection, whatever its case, with any run of white space where the value has white
+     * space, and not as part of a longer word or number.
+     *
+     * @param label the kind of value, as for {@link Detection#label()}
+     * @param value the value to find; not blank
+     * @return this builder
+     * @throws NullPointerException if an argument is null
+     * @throws IllegalArgumentException if {@code label} is not a valid detection label or {@code
+     *     value} is blank
+     */
+    public Builder withValue(String label, String value) {
+      var words = Validate.notBlank("value", value).strip().split("\\s+");
+      var body = Arrays.stream(words).map(Pattern::quote).collect(Collectors.joining("\\s+"));
+      return withPattern(
+          label,
+          Pattern.compile(
+              NOT_AFTER_WORD + body + NOT_BEFORE_WORD,
+              Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE));
     }
 
     /**
