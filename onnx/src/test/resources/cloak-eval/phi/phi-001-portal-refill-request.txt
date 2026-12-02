@@ -1,0 +1,5 @@
+# id: phi-001 | kind: patient portal message | language: en | difficulty: easy
+Subject: Refill request for lisinopril
+Hello Dr. [[PERSON|Okafor]], this is [[PERSON|Marguerite Delacroix]] (DOB [[DATE|04/17/1958]], MRN [[MEDICAL_RECORD_NUMBER|4471902]]). My lisinopril 10 mg runs out on Friday. Please send the refill to [[ORGANIZATION|Harbor Lane Pharmacy]] and call me at [[PHONE|(617) 555-0188]] if you need anything.
+Thank you,
+[[PERSON|Marguerite Delacroix]]

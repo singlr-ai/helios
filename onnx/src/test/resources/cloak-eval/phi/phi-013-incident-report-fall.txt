@@ -1,0 +1,4 @@
+# id: phi-013 | kind: incident report | language: en | difficulty: medium
+INCIDENT REPORT no. [[CASE_NUMBER|IR-2026-0457]]  Facility: [[ORGANIZATION|Lakeshore General]], 2 East
+Event date [[DATE|10/22/2026]] 21:15. Patient [[PERSON|Ruth Abernathy]], MRN [[MEDICAL_RECORD_NUMBER|3390815]], found on the floor beside the bed in room 214. No injury on assessment; Morse Fall Scale 55.
+Reported by RN [[PERSON|Camille Duarte]]. Son [[PERSON|Gordon]] notified by phone at 21:50. Bed alarm was on standby; reviewed with the unit manager.

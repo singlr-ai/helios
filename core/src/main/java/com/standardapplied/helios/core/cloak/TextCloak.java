@@ -4,12 +4,14 @@ package com.standardapplied.helios.core.cloak;
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.function.UnaryOperator;
 
 /**
  * Cloaks the texts of one message: pools what the detectors and the literal-placeholder rule find,
- * merges overlapping detections into spans and swaps each span for its placeholder.
+ * adds every other place a value found so far in the request stands, in this text or an earlier
+ * one, merges overlapping detections into spans and swaps each span for its placeholder.
  */
 final class TextCloak implements UnaryOperator<String> {
 
@@ -34,12 +36,12 @@ final class TextCloak implements UnaryOperator<String> {
     if (text.isEmpty()) {
       return text;
     }
-    var detections = pool(text);
-    if (detections.isEmpty()) {
-      return text;
-    }
-    detections.sort(BY_START_THEN_LONGEST);
-    return replace(text, detections);
+    var found = merged(pool(text));
+    var known = new LinkedHashMap<>(vault.labelsByValue());
+    found.forEach(
+        span -> known.putIfAbsent(text.substring(span.start(), span.end()), span.label()));
+    found.addAll(KnownValues.in(text, known));
+    return found.isEmpty() ? text : replace(text, merged(found));
   }
 
   private List<Detection> pool(String text) {
@@ -79,21 +81,30 @@ final class TextCloak implements UnaryOperator<String> {
     return cause == null ? new CloakException(message) : new CloakException(message, cause);
   }
 
-  private String replace(String text, List<Detection> sorted) {
-    var out = new StringBuilder(text.length());
-    var copiedTo = 0;
+  private static List<Detection> merged(List<Detection> detections) {
+    detections.sort(BY_START_THEN_LONGEST);
+    var spans = new ArrayList<Detection>();
     var index = 0;
-    while (index < sorted.size()) {
-      var first = sorted.get(index);
+    while (index < detections.size()) {
+      var first = detections.get(index);
       var end = first.end();
       index++;
-      while (index < sorted.size() && sorted.get(index).start() < end) {
-        end = Math.max(end, sorted.get(index).end());
+      while (index < detections.size() && detections.get(index).start() < end) {
+        end = Math.max(end, detections.get(index).end());
         index++;
       }
-      out.append(text, copiedTo, first.start());
-      out.append(vault.placeholderFor(text.substring(first.start(), end), first.label()));
-      copiedTo = end;
+      spans.add(new Detection(first.start(), end, first.label()));
+    }
+    return spans;
+  }
+
+  private String replace(String text, List<Detection> spans) {
+    var out = new StringBuilder(text.length());
+    var copiedTo = 0;
+    for (var span : spans) {
+      out.append(text, copiedTo, span.start());
+      out.append(vault.placeholderFor(text.substring(span.start(), span.end()), span.label()));
+      copiedTo = span.end();
     }
     return out.append(text, copiedTo, text.length()).toString();
   }

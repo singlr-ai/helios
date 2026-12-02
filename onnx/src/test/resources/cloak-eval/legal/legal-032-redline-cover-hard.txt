@@ -1,0 +1,19 @@
+# id: legal-032 | kind: redline cover email | language: en | difficulty: medium
+From: [[PERSON|Jordan Pike]] <[[EMAIL|jpike@ostranderhale.example]]>
+To: [[PERSON|Beatrice Lund]]; [[PERSON|Samuel Oyelaran]]
+Cc: [[PERSON|Tomas Ibarra]]
+Date: [[DATE|Mon, 30 Nov 2026]]
+Subject: [[ORGANIZATION|Rosewood]] / [[ORGANIZATION|Pinecrest]] - sublease redline v3
+
+[[PERSON|Beatrice]], [[PERSON|Samuel]],
+
+Attached is v3. Changes since v2: (1) the sublease term now ends with the Prime Lease; (2) [[ORGANIZATION|Pinecrest]] takes the HVAC repair obligation up to $5,000 per event; (3) we deleted the personal guaranty from Dr. [[PERSON|Oyelaran]].
+
+[[ORGANIZATION|Rosewood]] has also asked that notices go to [[ADDRESS|4100 Summit Parkway, Suite 220, Denver, CO 80202]] rather than the old address. Please confirm.
+
+Can we do a call Wednesday? My cell is [[PHONE|720-555-0124]].
+
+Thanks,
+[[PERSON|Jordan]]
+
+[[PERSON|Jordan Pike]] / Associate / [[ORGANIZATION|Ostrander Hale LLP]]

@@ -1,0 +1,66 @@
+# id: legal-040 | kind: data processing addendum | language: en | difficulty: easy
+DATA PROCESSING ADDENDUM
+
+This Data Processing Addendum ("DPA") forms part of the Services Agreement between [[ORGANIZATION|Zephyr Cloud Storage Inc.]], a Delaware corporation ("[[ORGANIZATION|Zephyr]]" or "Processor"), and [[ORGANIZATION|Marigold Staffing Corp.]], a Florida corporation ("[[ORGANIZATION|Marigold]]" or "Controller").
+
+1. DEFINITIONS
+1.1 "Applicable Data Protection Law" means the GDPR, the UK GDPR and the California Consumer Privacy Act, as applicable.
+1.2 "Personal Data", "Processing", "Data Subject" and "Supervisory Authority" have the meanings in the GDPR.
+1.3 "Security Incident" means a breach of security leading to accidental or unlawful destruction, loss or disclosure of Personal Data.
+
+2. ROLES AND SCOPE
+2.1 [[ORGANIZATION|Marigold]] is the Controller and [[ORGANIZATION|Zephyr]] is the Processor of the Personal Data described in Annex I.
+2.2 [[ORGANIZATION|Zephyr]] shall process Personal Data only on [[ORGANIZATION|Marigold]]'s documented instructions.
+2.3 The subject matter is hosting of staffing records. The duration is the term of the Services Agreement.
+
+3. PROCESSOR OBLIGATIONS
+3.1 [[ORGANIZATION|Zephyr]] shall ensure that persons authorised to process Personal Data are bound by confidentiality.
+3.2 [[ORGANIZATION|Zephyr]] shall implement the technical and organisational measures in Annex II.
+3.3 [[ORGANIZATION|Zephyr]] shall assist [[ORGANIZATION|Marigold]] in responding to Data Subject requests within ten (10) days.
+3.4 [[ORGANIZATION|Zephyr]] shall delete or return Personal Data at the end of the Services.
+
+4. SUB-PROCESSORS
+4.1 [[ORGANIZATION|Marigold]] authorises the sub-processors in Annex III.
+4.2 [[ORGANIZATION|Zephyr]] shall give thirty (30) days' notice of changes, and [[ORGANIZATION|Marigold]] may object on reasonable grounds.
+4.3 [[ORGANIZATION|Zephyr]] remains liable for its sub-processors.
+
+5. SECURITY INCIDENTS
+5.1 [[ORGANIZATION|Zephyr]] shall notify [[ORGANIZATION|Marigold]] without undue delay and within forty-eight (48) hours.
+5.2 The notice shall go to [[PERSON|Grace Holloway]] at [[EMAIL|privacy@marigoldstaffing.example]] and by telephone to [[PHONE|(813) 555-0156]].
+5.3 The notice shall describe the nature of the incident, the categories of data and the measures taken.
+
+6. AUDIT
+6.1 [[ORGANIZATION|Zephyr]] shall make available information needed to demonstrate compliance.
+6.2 [[ORGANIZATION|Marigold]] may audit once per year on thirty (30) days' notice.
+
+7. INTERNATIONAL TRANSFERS
+7.1 Transfers of Personal Data outside the EEA and the United Kingdom are subject to the Standard Contractual Clauses.
+7.2 The UK Addendum issued by the Information Commissioner's Office applies to UK transfers.
+
+8. LIABILITY
+8.1 Liability under this DPA is subject to the limits in the Services Agreement.
+
+9. GOVERNING LAW
+9.1 This DPA is governed by the law of the State of Delaware, except that the Standard Contractual Clauses are governed by Irish law.
+
+10. CONTACTS
+10.1 Data protection officer of [[ORGANIZATION|Zephyr]]: [[PERSON|Aoife Ní Bhriain]], [[EMAIL|dpo@zephyrcloud.example]], [[PHONE|+353 1 555 0182]].
+10.2 Postal address of [[ORGANIZATION|Zephyr]]: [[ADDRESS|14 Quay Street]], [[ADDRESS|Dublin 2, D02 X285]].
+10.3 Postal address of [[ORGANIZATION|Marigold]]: [[ADDRESS|2750 Palm Boulevard]], [[ADDRESS|Tampa, FL 33602]].
+10.4 Website: [[URL|https://www.zephyrcloud.example/trust]].
+
+ANNEX I - DETAILS OF PROCESSING
+Categories of Data Subjects: candidates and temporary workers.
+Categories of Personal Data: names, contact details, licence numbers, payroll data.
+Sensitive data: none, except health screening results processed under Section 2.
+Frequency: continuous.
+
+ANNEX II - SECURITY MEASURES
+Encryption at rest (AES-256) and in transit (TLS 1.2 or higher); role-based access; annual penetration test; incident response plan.
+
+ANNEX III - SUB-PROCESSORS
+Regional hosting provider; email delivery provider; monitoring provider.
+
+SIGNATURES
+For [[ORGANIZATION|Zephyr Cloud Storage Inc.]]: [[PERSON|Aoife Ní Bhriain]], Data Protection Officer. Signed [[DATE|November 3, 2026]].
+For [[ORGANIZATION|Marigold Staffing Corp.]]: [[PERSON|Bill Okonkwo]], Chief Executive Officer. Signed [[DATE|November 5, 2026]].

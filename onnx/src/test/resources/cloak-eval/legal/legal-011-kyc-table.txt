@@ -1,0 +1,7 @@
+# id: legal-011 | kind: vendor onboarding form | language: en | difficulty: hard
+Legal name        / [[ORGANIZATION|Kestrel Analytics GmbH]]
+Contact           / [[PERSON|Søren Lindqvist]], Head of Finance
+EIN/Tax ID        / [[TAX_ID|98-7654321]]
+IBAN              / [[ACCOUNT_NUMBER|DE89 3704 0044 0532 0130 00]]
+Phone             / [[PHONE|+49 30 5550 0171]]
+Registered office / [[ADDRESS|Linienstrasse 14, 10115 Berlin]]

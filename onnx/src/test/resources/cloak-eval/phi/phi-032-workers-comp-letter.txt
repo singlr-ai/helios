@@ -1,0 +1,21 @@
+# id: phi-032 | kind: legal and claim letter | language: en | difficulty: hard
+[[ORGANIZATION|Dunleavy and Park LLP]]
+[[ADDRESS|1200 Commerce Street, Suite 900, Dallas, TX 75202]]
+[[DATE|November 23, 2026]]
+
+Attn: [[PERSON|Gloria Vance]], claims adjuster, [[ORGANIZATION|Cornerstone Casualty]]
+via email [[EMAIL|g.vance@cornerstonecasualty.example]]
+
+Re: [[PERSON|Perez]] v. [[ORGANIZATION|Ironbridge]], claim [[CASE_NUMBER|WC-26-0441829]], policy [[HEALTH_PLAN_ID|WCP 8820114]]
+
+Dear Ms. [[PERSON|Vance]],
+
+This firm represents [[PERSON|Alberto Perez]], a press operator injured on [[DATE|08/17/2026]] while employed by [[ORGANIZATION|Ironbridge Steelworks LLC]] His treating physician, Dr. [[PERSON|Salma Haddad]], diagnosed a crush injury to the right hand and recommends two further surgeries. Your carrier's utilization review denied the second procedure on [[DATE|11/02/2026]].
+
+We request a contested-case hearing before the State Division of Workers' Compensation, which has jurisdiction under Texas Labor Code chapter 410. Please preserve all peer-review notes and the adjuster file.
+
+Mr. [[PERSON|Perez]] was born on [[DATE|1/6/1981]]; his driver's license on file is [[LICENSE_NUMBER|34817265]]. Please direct all contact through counsel at [[PHONE|(214) 555-0147]].
+
+Very truly yours,
+[[PERSON|Daniel R. Park]]
+State Bar No. [[LICENSE_NUMBER|24056103]]

@@ -1,0 +1,5 @@
+# id: legal-014 | kind: counsel email | language: en/es | difficulty: hard
+Asunto: Acuerdo de confidencialidad - firma
+Estimado [[PERSON|José Alvarez-Peña]]: adjunto el NDA para [[ORGANIZATION|San Anselmo Community Health]]. Por favor firme y devuélvalo antes del viernes; la fecha de firma debe ser [[DATE|3 de diciembre de 2026]].
+Please note the confidentiality term is three years. Mi número directo es [[PHONE|+1 415 555 0129]]; escríbame a [[EMAIL|lmendoza@mendozalowry.example]].
+Saludos, [[PERSON|Lucía Mendoza]], [[ORGANIZATION|Mendoza Lowry & Pike PC]]

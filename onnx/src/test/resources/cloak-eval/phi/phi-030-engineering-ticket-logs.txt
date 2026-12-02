@@ -1,0 +1,19 @@
+# id: phi-030 | kind: engineering ticket | language: en | difficulty: hard
+ENG-3140: patient search returns the wrong chart when two patients share a birth date
+Priority P2, component search-api, release 7.3.1
+
+Repro from production logs (shared by support, please do not paste elsewhere):
+{"level":"INFO","path":"/api/patients/search","q":"[[PERSON|tran]]","dob":"[[DATE|1987-03-04]]","client":"[[IP_ADDRESS|198.51.100.23]]","user":"[[EMAIL|rn.alvarez@stjohnsish.example]]"}
+{"level":"INFO","hit":{"name":"[[PERSON|Tran, Minh]]","mrn":"[[MEDICAL_RECORD_NUMBER|0044718]]","ssn":"[[SSN|219-09-9999]]","dob":"[[DATE|1987-03-04]]"}}
+{"level":"INFO","hit":{"name":"[[PERSON|Tran, Mai]]","mrn":"[[MEDICAL_RECORD_NUMBER|0044719]]","dob":"[[DATE|1987-03-04]]"}}
+{"level":"WARN","msg":"ambiguous match, returning first","count":2,"elapsed_ms":88}
+{"level":"DEBUG","auth":"Bearer [[SECRET|eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1MTIifQ.c2lnbmF0dXJlX3Rlc3Q]]"}
+
+Expected: both candidates are shown and the clerk must pick one.
+Actual: the first hit is opened directly. A nurse charted a medication on the wrong patient before noticing.
+Suspect: the sort key falls back to insertion order when dob ties (see SearchRanker.java).
+Action items:
+1. Return all ties above the score threshold.
+2. Mask ssn and strip the Authorization header from debug logs.
+3. Rotate the token above; it was valid at the time of capture.
+Owner: [[PERSON|Henrik Solberg]]. Reviewer: [[PERSON|Aiko Tanabe]]. Reported by support agent [[PERSON|Nia Okoye]].

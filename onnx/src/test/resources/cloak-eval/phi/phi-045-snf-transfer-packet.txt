@@ -1,0 +1,89 @@
+# id: phi-045 | kind: skilled nursing transfer packet | language: en | difficulty: easy
+[[ORGANIZATION|Greystone Skilled Nursing and Rehabilitation]]
+[[ADDRESS|215 Millrace Road, Hartford, CT 06105]]
+Admissions: [[PHONE|(860) 555-0124]]   Fax: [[PHONE|(860) 555-0125]]
+
+INTERFACILITY TRANSFER FORM
+Transfer date: [[DATE|11/27/2026]]
+Transferring facility: [[ORGANIZATION|Wexford Memorial Hospital]], 4 East
+Sending nurse: [[PERSON|Alicia Fontaine]], RN, phone [[PHONE|(216) 555-0171]]
+Sending physician: Dr. [[PERSON|Marcus Oyelaran]]
+
+RESIDENT INFORMATION
+Name: [[PERSON|Dorothea Kingsley]]
+Date of birth: [[DATE|02/14/1942]]
+Social Security number: [[SSN|457-55-5462]]
+Medicare number: [[HEALTH_PLAN_ID|9KQ2-NH4-TW67]]
+Medical record number: [[MEDICAL_RECORD_NUMBER|WM-0402256]]
+Preferred name: [[PERSON|Dot]]
+Language: English
+Religion: Methodist
+Home address before admission: [[ADDRESS|9 Quaker Lane, West Hartford, CT 06107]]
+
+HOSPITAL STAY
+Admitted [[DATE|11/18/2026]] after a fall at home with a left hip fracture.
+Left hemiarthroplasty on [[DATE|11/20/2026]]. Course complicated by postoperative delirium, resolved, and urinary tract infection treated with 5 days of nitrofurantoin.
+Discharged [[DATE|11/27/2026]] to skilled nursing for physical therapy and wound care.
+
+DIAGNOSES
+1. Closed left femoral neck fracture, status post hemiarthroplasty (S72.002D)
+2. Atrial fibrillation on anticoagulation
+3. Hypertension
+4. Osteoporosis
+5. Mild cognitive impairment
+6. Parkinson disease, early stage, on carbidopa-levodopa
+
+MEDICATIONS ON TRANSFER
+Apixaban 5 mg twice daily
+Metoprolol tartrate 25 mg twice daily
+Amlodipine 5 mg daily
+Carbidopa-levodopa 25/100 one tablet three times daily
+Acetaminophen 650 mg every 6 hours
+Oxycodone 2.5 mg every 6 hours as needed for severe pain
+Senna 8.6 mg nightly
+Calcium carbonate and vitamin D daily
+Last dose times are on the attached medication administration record.
+
+ALLERGIES
+Penicillin (hives). Latex (rash).
+
+FUNCTIONAL STATUS
+Transfers: one-person assist with walker
+Ambulation: 25 feet with rolling walker and contact guard
+Bathing and dressing: moderate assist
+Feeding: independent after setup
+Continence: occasional urinary urgency, no catheter
+Weight bearing: as tolerated on the left leg; posterior hip precautions for 12 weeks
+
+SKIN AND WOUNDS
+Left lateral hip surgical incision, staples in place, clean and dry. Remove staples on [[DATE|12/04/2026]] per orthopedics.
+Sacrum: intact. Heels: intact, offload with pillows.
+
+DIET
+Regular consistency, 2 gram sodium, thin liquids. Encourage fluids. Weight 61 kg.
+
+CODE STATUS
+Full code. Health care proxy on file: daughter [[PERSON|Lorraine Kingsley-Dunn]].
+
+CONTACTS
+Daughter and health care proxy: [[PERSON|Lorraine Kingsley-Dunn]], [[PHONE|(860) 555-0190]], [[EMAIL|lorraine.kd@mailbox.example]]
+Son: [[PERSON|Peter Kingsley]], [[PHONE|(203) 555-0147]]
+Primary care physician: Dr. [[PERSON|Yolanda Pierce]], [[ORGANIZATION|Elmwood Family Practice]]
+
+THERAPY GOALS
+Physical therapy 5 days per week. Goal: walk 150 feet with a walker and manage 4 stairs to reach her bedroom.
+Occupational therapy 5 days per week. Goal: independent dressing with adaptive equipment.
+Speech therapy screen for cognition on admission.
+
+IMMUNIZATIONS
+Influenza given [[DATE|10/05/2026]]. Pneumococcal conjugate vaccine 2023. COVID-19 booster given [[DATE|10/05/2026]].
+
+FOLLOW-UP
+Orthopedics, Dr. [[PERSON|Teodor Marinescu]], on [[DATE|12/11/2026]] at 9:15 AM, [[PHONE|(860) 555-0138]]
+Neurology in 3 months
+
+PAYER
+Medicare Part A 3-day qualifying stay met. Secondary: Medigap policy [[HEALTH_PLAN_ID|MG-2210-558-04]] with [[ORGANIZATION|Nutmeg Senior Benefits]].
+
+RECEIVING NURSE SIGNATURE: [[PERSON|Colleen Abara]], RN     [[DATE|11/27/2026]] 15:30
+Report given by phone to the unit nurse before departure.

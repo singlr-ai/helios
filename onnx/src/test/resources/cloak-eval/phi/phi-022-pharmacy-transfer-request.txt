@@ -1,0 +1,16 @@
+# id: phi-022 | kind: pharmacy message | language: en | difficulty: medium
+PRESCRIPTION TRANSFER REQUEST
+From: [[ORGANIZATION|Maple Court Pharmacy]], [[ADDRESS|3301 Lakeview Drive, Madison, WI 53704]], phone [[PHONE|608-555-0119]]
+To: [[ORGANIZATION|Willow Run Drugs]], phone [[PHONE|608-555-0188]]
+Date: [[DATE|11/27/2026]]
+
+Patient: [[PERSON|Teresa Nakamura-Boyd]]
+DOB: [[DATE|02/29/1976]]
+Address: [[ADDRESS|58 Oak Street, Fitchburg, WI 53711]]
+Medication: levothyroxine 88 mcg tablets, 1 daily, qty 90, 2 refills remaining
+Prescriber: Dr. [[PERSON|Kwame Asante]], NPI [[LICENSE_NUMBER|1948219930]]
+Allergies: sulfa drugs (hives)
+Reason: patient moved closer to the new store; transfer approved by the patient by phone
+Insurance: BIN 610014, PCN MEDDADV, member [[HEALTH_PLAN_ID|WDX-4471-6620]]
+
+Controlled substances are not included in this transfer. Pharmacist on duty: [[PERSON|Joel Fitzgerald]], RPh.

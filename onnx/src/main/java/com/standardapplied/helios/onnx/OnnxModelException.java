@@ -6,18 +6,18 @@
 package com.standardapplied.helios.onnx;
 
 /**
- * Unchecked exception for ONNX embedding initialization failures: thrown when an embedding model
- * cannot be created because its model or tokenizer file is missing after the download, or the
- * download or ONNX Runtime failed.
+ * Unchecked exception for ONNX model failures: thrown when an embedding or detector model cannot be
+ * created because its model or tokenizer file is missing after the download, or the download or
+ * ONNX Runtime failed, and when a detector's model fails to run.
  */
-public class OnnxEmbeddingException extends RuntimeException {
+public class OnnxModelException extends RuntimeException {
 
   /**
    * Creates the exception for a failure with no underlying exception, such as a missing file.
    *
    * @param message what failed, naming the file or model concerned
    */
-  public OnnxEmbeddingException(String message) {
+  public OnnxModelException(String message) {
     super(message);
   }
 
@@ -28,7 +28,7 @@ public class OnnxEmbeddingException extends RuntimeException {
    * @param message what failed
    * @param cause the exception that caused the failure; may be {@code null}
    */
-  public OnnxEmbeddingException(String message, Throwable cause) {
+  public OnnxModelException(String message, Throwable cause) {
     super(message, cause);
   }
 }

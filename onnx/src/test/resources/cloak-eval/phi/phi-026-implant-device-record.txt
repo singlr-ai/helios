@@ -1,0 +1,20 @@
+# id: phi-026 | kind: implanted device record | language: en | difficulty: medium
+IMPLANTED CARDIAC DEVICE RECORD
+Facility: [[ORGANIZATION|Harlow Valley Hospital]], cardiac catheterization laboratory
+Patient: [[PERSON|Eleanor Fitzsimmons]]          DOB: [[DATE|01/30/1944]]          MRN: [[MEDICAL_RECORD_NUMBER|HV-1076523]]
+Procedure date: [[DATE|10/14/2026]]
+Procedure: dual-chamber pacemaker implantation (CPT 33208) for sick sinus syndrome (I49.5)
+Operator: Dr. [[PERSON|Vikram Choudhury]], NPI [[LICENSE_NUMBER|1786579759]]
+Anesthesia: local with moderate sedation
+
+COMPONENTS IMPLANTED
+Generator      Corvane Assurity MRI PM2272        serial [[DEVICE_ID|PZK412907H]]
+RA lead        Corvane CapSureFix 5076-52         serial [[DEVICE_ID|LFN8830412]]
+RV lead        Corvane CapSureFix 5076-58         serial [[DEVICE_ID|LFN8830977]]
+Home monitor   Corvane CareLink MN-2208           serial [[DEVICE_ID|MN-2208-557341]]
+
+Conditional for MRI at 1.5 T and 3 T with scan restrictions. Programmed DDDR, lower rate 60, upper sensor rate 130. Lead thresholds acceptable at implant: RA 0.7 V at 0.4 ms, RV 0.6 V at 0.4 ms.
+Wound closed with 4-0 Monocryl and skin adhesive. Chest x-ray shows no pneumothorax.
+Device ID card given to Mrs. [[PERSON|Fitzsimmons]] and her son [[PERSON|Callum]]. Remote monitoring enrolled; first transmission due in 2 weeks.
+Registered with the manufacturer on [[DATE|10/15/2026]] by implant coordinator [[PERSON|Shauna Brightwell]].
+Follow-up in device clinic in 10 days for wound check.

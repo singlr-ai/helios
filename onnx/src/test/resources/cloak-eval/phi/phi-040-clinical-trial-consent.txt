@@ -1,0 +1,63 @@
+# id: phi-040 | kind: research consent form | language: en | difficulty: medium
+INFORMED CONSENT TO PARTICIPATE IN A RESEARCH STUDY
+Study title: A Phase 2 Study of Once-Weekly Semaglutide in Adults With Type 2 Diabetes and Chronic Kidney Disease
+Protocol number: CT-2026-114
+Sponsor: [[ORGANIZATION|Verdant Therapeutics Inc]]
+Study site: [[ORGANIZATION|Eastlake Clinical Research Unit]], [[ADDRESS|400 University Circle, Ann Arbor, MI 48109]]
+Principal investigator: Dr. [[PERSON|Naomi Feldstein]]
+Study phone number, 24 hours: [[PHONE|(734) 555-0145]]
+
+1. WHY ARE YOU BEING ASKED TO TAKE PART?
+You are being asked to join this study because you have type 2 diabetes and reduced kidney function.
+About 240 people will take part at 18 sites in the United States.
+Taking part is voluntary. You may stop at any time without losing the care you would normally receive.
+
+2. WHAT IS THE PURPOSE OF THE STUDY?
+The purpose is to find out whether the study drug slows the decline of kidney function.
+The study drug is approved for diabetes at other doses, but not for this use.
+
+3. WHAT WILL HAPPEN?
+Screening takes up to 4 weeks and includes blood and urine tests, an ECG and a kidney ultrasound.
+You will be assigned by chance to the study drug or a placebo, like flipping a coin.
+Neither you nor the study team will know which one you receive until the study ends.
+You will give yourself one injection each week for 52 weeks.
+You will visit the unit 9 times and receive 4 phone calls from the study nurse.
+
+4. WHAT ARE THE RISKS?
+The most common side effects are nausea, diarrhea and vomiting.
+Less common but serious risks include pancreatitis, gallbladder disease and low blood sugar when taken with insulin.
+The study drug may harm an unborn baby. Women who can become pregnant must use birth control.
+There may be risks that are not yet known.
+
+5. WHAT ARE THE BENEFITS?
+You may not benefit directly. Information from this study may help future patients.
+
+6. WHAT ABOUT YOUR PRIVACY?
+Your health information is protected by HIPAA. By signing, you authorize the study team, the sponsor, the Institutional Review Board and the Food and Drug Administration to review your records.
+Your name will not be used in any report. Study records are coded and the key is kept at the site in a locked cabinet.
+Data may be shared with research partners in coded form only.
+You may withdraw this authorization in writing; information already collected may still be used.
+
+7. WILL YOU BE PAID?
+You will receive $75 per completed visit by prepaid card. Payments over $600 in a year are reported to the Internal Revenue Service and we will ask for your Social Security number for that purpose.
+
+8. WHAT IF YOU ARE INJURED?
+Medical care for a study-related injury will be provided. The sponsor will pay reasonable costs not covered by your insurance.
+To report an injury call the study number above. You do not give up any legal rights by signing.
+
+9. WHO CAN YOU CALL WITH QUESTIONS?
+Questions about the study: Dr. [[PERSON|Feldstein]] at [[PHONE|(734) 555-0145]].
+Questions about your rights as a participant: the Institutional Review Board at [[PHONE|(734) 555-0100]].
+
+SIGNATURES
+Participant name: [[PERSON|Raymond Achterberg]]
+Participant date of birth: [[DATE|12/14/1958]]
+Participant signature date: [[DATE|11/18/2026]]
+Participant phone: [[PHONE|(734) 555-0156]]
+Participant email: [[EMAIL|ray.achterberg@mailbox.example]]
+Legally authorized representative: not applicable
+Person obtaining consent: [[PERSON|Ofelia Brandt]], RN, research coordinator
+Date consent obtained: [[DATE|11/18/2026]]
+Investigator signature: Dr. [[PERSON|Naomi Feldstein]], [[DATE|11/18/2026]]
+A copy of this signed form has been given to the participant.
+Version 3.2 dated 2026. IRB approval stamp valid through 2027.

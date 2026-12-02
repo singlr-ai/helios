@@ -1,0 +1,26 @@
+# id: legal-021 | kind: vendor onboarding form | language: en | difficulty: medium
+VENDOR ONBOARDING FORM - SECTION A
+
+Vendor legal name: [[ORGANIZATION|Marigold Staffing Corp.]]
+Doing business as: [[ORGANIZATION|Marigold Health Staffing]]
+Entity type: S corporation, incorporated in Florida
+Federal EIN: [[TAX_ID|59-3341872]]
+Primary contact: [[PERSON|Grace Holloway]], Accounts Manager
+Contact email: [[EMAIL|grace.holloway@marigoldstaffing.example]]
+Contact phone: [[PHONE|(813) 555-0156]]
+Fax: [[PHONE|(813) 555-0157]]
+Remit-to address: [[ADDRESS|2750 Palm Boulevard, Tampa, FL 33602]]
+Website: [[URL|https://www.marigoldstaffing.example]]
+
+SECTION B - BANKING
+Bank name: [[ORGANIZATION|Gulfshore Savings Bank]]
+Routing number: [[ROUTING_NUMBER|111000025]]
+Account number: [[ACCOUNT_NUMBER|003392017744]]
+Account type: Checking
+
+SECTION C - COMPLIANCE
+Beneficial owner: [[PERSON|Bill Okonkwo]], 60% ownership, date of birth [[DATE|1971-04-19]]
+Professional licence (Florida staffing agency): [[LICENSE_NUMBER|SA-2210984]]
+Has the vendor been excluded from any federal health care program (OIG LEIE)? No
+
+Certified correct by [[PERSON|Grace Holloway]] on [[DATE|November 9, 2026]].

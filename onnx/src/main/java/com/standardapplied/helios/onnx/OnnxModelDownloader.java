@@ -46,7 +46,7 @@ final class OnnxModelDownloader implements AutoCloseable {
   private static final String FAILED = "Failed to %s %s: %s";
 
   private final String modelName;
-  private final OnnxModelSpec spec;
+  private final OnnxFileSelection selection;
   private final HttpClient httpClient;
   private final Path localModelDir;
   private final URI hub;
@@ -54,6 +54,10 @@ final class OnnxModelDownloader implements AutoCloseable {
 
   OnnxModelDownloader(String modelName, EmbeddingConfig config, OnnxModelSpec spec) {
     this(modelName, config, spec, HUGGING_FACE, REQUEST_TIMEOUT);
+  }
+
+  OnnxModelDownloader(String modelName, String workingDirectory, OnnxFileSelection selection) {
+    this(modelName, workingDirectory, selection, HUGGING_FACE, REQUEST_TIMEOUT);
   }
 
   /**
@@ -65,16 +69,26 @@ final class OnnxModelDownloader implements AutoCloseable {
       OnnxModelSpec spec,
       URI hub,
       Duration requestTimeout) {
+    this(modelName, config.workingDirectory(), spec.fileSelection(), hub, requestTimeout);
+  }
+
+  /** Downloads the files {@code selection} names from {@code hub}. Visible for tests. */
+  OnnxModelDownloader(
+      String modelName,
+      String workingDirectory,
+      OnnxFileSelection selection,
+      URI hub,
+      Duration requestTimeout) {
     this.hub = hub;
     this.requestTimeout = requestTimeout;
     this.modelName = modelName;
-    this.spec = spec;
+    this.selection = selection;
     this.httpClient = HttpClientFactory.createForDownloads();
 
     var parts = modelName.split("/");
     var owner = parts.length == 2 ? parts[0] : modelName;
     var shortName = parts.length == 2 ? parts[1] : modelName;
-    this.localModelDir = Paths.get(config.workingDirectory(), owner, shortName, spec.revision());
+    this.localModelDir = Paths.get(workingDirectory, owner, shortName, selection.revision());
   }
 
   /**
@@ -85,7 +99,7 @@ final class OnnxModelDownloader implements AutoCloseable {
   ModelFiles downloadModel() throws IOException {
     var downloaded =
         new ModelFiles(
-            localModelDir.resolve(spec.onnxFilenamePrefix() + ".onnx"),
+            localModelDir.resolve(selection.onnxFilenamePrefixes().getFirst() + ".onnx"),
             localModelDir.resolve(TOKENIZER_FILE));
     if (Files.exists(localModelDir.resolve(FINISHED_MARKER))) {
       LOGGER.info("Model already downloaded at: %s".formatted(localModelDir));
@@ -105,8 +119,8 @@ final class OnnxModelDownloader implements AutoCloseable {
   }
 
   private Listing listFiles() throws IOException {
-    var revision = spec.revision();
-    var subfolder = spec.onnxSubfolder();
+    var revision = selection.revision();
+    var subfolder = selection.onnxSubfolder();
     if (Strings.isBlank(subfolder)) {
       var files = fetchFileList(revision);
       return new Listing(files, files.stream().filter(not(this::isSelectedOnnxFile)).toList(), "");
@@ -117,7 +131,8 @@ final class OnnxModelDownloader implements AutoCloseable {
 
   private List<ModelFile> chooseFiles(Listing listing) throws IOException {
     var onnxFiles = listing.onnxCandidates().stream().filter(this::isSelectedOnnxFile).toList();
-    if (onnxFiles.stream().noneMatch(file -> file.toLowerCase().endsWith(".onnx"))) {
+    if (!selection.onnxFilenamePrefixes().stream()
+        .allMatch(prefix -> hasModelFile(onnxFiles, prefix))) {
       throw new IOException("Model is not available in ONNX format");
     }
     var chosen = new ArrayList<ModelFile>();
@@ -169,15 +184,21 @@ final class OnnxModelDownloader implements AutoCloseable {
   }
 
   private boolean isSelectedOnnxFile(String filePath) {
-    var name = filePath;
-    var slash = name.lastIndexOf('/');
-    if (slash >= 0) {
-      name = name.substring(slash + 1);
-    }
-    var prefix = spec.onnxFilenamePrefix();
-    return name.equals(prefix + ".onnx")
-        || name.equals(prefix + ".onnx_data")
-        || name.startsWith(prefix + ".onnx_data_");
+    var name = fileName(filePath);
+    return selection.onnxFilenamePrefixes().stream()
+        .anyMatch(
+            prefix ->
+                name.equals(prefix + ".onnx")
+                    || name.equals(prefix + ".onnx_data")
+                    || name.startsWith(prefix + ".onnx_data_"));
+  }
+
+  private static boolean hasModelFile(List<String> onnxFiles, String prefix) {
+    return onnxFiles.stream().anyMatch(file -> fileName(file).equals(prefix + ".onnx"));
+  }
+
+  private static String fileName(String filePath) {
+    return filePath.substring(filePath.lastIndexOf('/') + 1);
   }
 
   private List<String> fetchFileList(String treePath) throws IOException {
@@ -194,7 +215,7 @@ final class OnnxModelDownloader implements AutoCloseable {
       LOGGER.info("Skipping (already present): %s".formatted(destination.getFileName()));
       return;
     }
-    var url = "%s/%s/resolve/%s/%s".formatted(hub, modelName, spec.revision(), filePath);
+    var url = "%s/%s/resolve/%s/%s".formatted(hub, modelName, selection.revision(), filePath);
     var response = get(DOWNLOAD, url, HttpResponse.BodyHandlers.ofInputStream());
     try (InputStream body = response.body()) {
       if (response.statusCode() != 200) {

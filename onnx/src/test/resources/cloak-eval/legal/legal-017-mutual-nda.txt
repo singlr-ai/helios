@@ -1,0 +1,20 @@
+# id: legal-017 | kind: mutual NDA | language: en | difficulty: easy
+MUTUAL NON-DISCLOSURE AGREEMENT
+
+This Mutual Non-Disclosure Agreement (the "Agreement") is entered into as of the Effective Date of December 1, 2026 between [[ORGANIZATION|Tallgrass Foods, Inc.]], a Delaware corporation ("[[ORGANIZATION|Tallgrass]]"), and [[ORGANIZATION|Mirabel Labs LLC]], a California limited liability company ("[[ORGANIZATION|Mirabel]]").
+
+1. Purpose. [[ORGANIZATION|Tallgrass]] and [[ORGANIZATION|Mirabel]] (each a "Party") wish to evaluate a possible supply arrangement (the "Purpose").
+
+2. Confidential Information. "Confidential Information" means non-public information disclosed by a Disclosing Party to a Receiving Party. It does not include information that is public through no fault of the Receiving Party.
+
+3. Obligations. The Receiving Party shall use Confidential Information only for the Purpose and protect it with reasonable care. [[ORGANIZATION|Mirabel]] shall not disclose [[ORGANIZATION|Tallgrass]]'s formulations to any third party.
+
+4. Term. The obligations survive for three (3) years from the Effective Date.
+
+5. Governing Law. This Agreement is governed by the laws of the State of New York, without regard to conflicts principles. Disputes go to the state or federal courts located in New York.
+
+6. Notices. Notices to [[ORGANIZATION|Tallgrass]]: Attn: [[PERSON|Rose Tanaka]], General Counsel, [[ADDRESS|2200 Mill Road, Suite 9]], [[ADDRESS|Albany, NY 12207]], [[EMAIL|rtanaka@tallgrassfoods.example]]. Notices to [[ORGANIZATION|Mirabel]]: Attn: Chief Executive Officer, [[ADDRESS|85 Bayview Avenue, Oakland, CA 94607]].
+
+EXECUTED:
+[[ORGANIZATION|Tallgrass Foods, Inc.]]    By: [[PERSON|Rose Tanaka]]    Signed: [[DATE|December 2, 2026]]
+[[ORGANIZATION|Mirabel Labs LLC]]    By: [[PERSON|Bill Okonkwo]], Managing Member    Signed: [[DATE|December 2, 2026]]

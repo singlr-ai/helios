@@ -1,0 +1,17 @@
+# id: phi-019 | kind: prior-authorisation letter | language: en | difficulty: medium
+To: Utilization Review, [[ORGANIZATION|Summit Valley Health Plan]]
+From: [[ORGANIZATION|Alder Orthopedics PC]], tax ID [[TAX_ID|47-1829364]]
+Date: [[DATE|10/05/2026]]
+Request reference [[CASE_NUMBER|PA-2026-118842]]
+
+Re: [[PERSON|Imani Washington]], member ID [[HEALTH_PLAN_ID|SVH310882745]], group [[HEALTH_PLAN_ID|0045-A]], born [[DATE|1979-11-03]]
+
+I am writing to request authorization for a right total knee arthroplasty (CPT 27447) for the above member, scheduled for [[DATE|11/10/2026]] at [[ORGANIZATION|Pinecrest Surgical Center]]. Ms. [[PERSON|Washington]] has Kellgren-Lawrence grade 4 osteoarthritis (M17.11) and has failed 9 months of conservative care: NSAIDs, two corticosteroid injections, hyaluronic acid injections and physical therapy. Her BMI is 33 and her HbA1c is 6.4%, within our surgical thresholds.
+
+The procedure meets the plan's published medical policy criteria. Imaging and therapy notes are attached.
+
+Please respond by fax to [[PHONE|(303) 555-0142]] or call [[PHONE|(303) 555-0140]] and ask for [[PERSON|Dolores]].
+
+Sincerely,
+Dr. [[PERSON|Marcus Teller]], MD
+NPI [[LICENSE_NUMBER|1131860912]]

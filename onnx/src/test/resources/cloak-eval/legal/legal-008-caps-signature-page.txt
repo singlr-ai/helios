@@ -1,0 +1,7 @@
+# id: legal-008 | kind: signature page | language: en | difficulty: hard
+SIGNATURE PAGE TO MASTER SERVICES AGREEMENT
+[[ORGANIZATION|LUMEN RIDGE SOFTWARE LTD]]          [[ORGANIZATION|PINECREST PEDIATRICS PLLC]]
+BY: ____________________          BY: ____________________
+NAME: [[PERSON|AOIFE NÍ BHRIAIN]]            NAME: DR. [[PERSON|SAMUEL OYELARAN]]
+TITLE: DIRECTOR                   TITLE: MANAGING MEMBER
+DATE: [[DATE|12 NOVEMBER 2026]]            DATE: [[DATE|14 NOVEMBER 2026]]

@@ -9,15 +9,16 @@ import ai.onnxruntime.OrtSession;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Map;
 import java.util.function.Consumer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
- * The native resources one ONNX embedding model holds: its tokenizer, the options its session was
- * created with, and the session. Opening releases whatever it already opened when a later step
- * fails; closing releases all three, logging an exception from any that fails to close and throwing
- * an {@link Error} once all three were released.
+ * The native resources one ONNX model holds: its tokenizer, the options its session was created
+ * with, and the session. Opening releases whatever it already opened when a later step fails;
+ * closing releases all three, logging an exception from any that fails to close and throwing an
+ * {@link Error} once all three were released.
  *
  * @param tokenizer the model's tokenizer
  * @param options the options the session was created with, closed after the session
@@ -31,8 +32,13 @@ record NativeModel(
 
   static NativeModel open(OnnxModelSpec spec, Path tokenizerPath, Path modelPath)
       throws IOException, OrtException {
+    return open(tokenizerPath, spec.tokenizerOptions(), modelPath);
+  }
+
+  static NativeModel open(Path tokenizerPath, Map<String, String> tokenizerOptions, Path modelPath)
+      throws IOException, OrtException {
     LOGGER.info("Loading tokenizer from: %s".formatted(tokenizerPath));
-    var tokenizer = spec.tokenizer(tokenizerPath);
+    var tokenizer = HuggingFaceTokenizer.newInstance(tokenizerPath, tokenizerOptions);
     try {
       var options = new OrtSession.SessionOptions();
       try {

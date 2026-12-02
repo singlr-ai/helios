@@ -1,0 +1,76 @@
+# id: legal-033 | kind: HIPAA business associate agreement | language: en | difficulty: medium
+BUSINESS ASSOCIATE AGREEMENT
+
+This Business Associate Agreement (this "BAA") is entered into as of the Effective Date stated in the Services Agreement by and between [[ORGANIZATION|Northfield Regional Medical Center]], a Delaware nonprofit corporation ("[[ORGANIZATION|Northfield]]" or "Covered Entity"), and [[ORGANIZATION|Bellweather Transcription Inc.]], a Texas corporation ("[[ORGANIZATION|Bellweather]]" or "Business Associate").
+
+RECITALS
+A. [[ORGANIZATION|Northfield]] is a Covered Entity under the Health Insurance Portability and Accountability Act of 1996 ("HIPAA").
+B. [[ORGANIZATION|Bellweather]] provides medical transcription services to [[ORGANIZATION|Northfield]] under a Services Agreement and will receive Protected Health Information ("PHI").
+C. The parties wish to comply with 45 C.F.R. Parts 160 and 164 and the HITECH Act.
+
+1. DEFINITIONS
+1.1 Terms used but not defined in this BAA have the meanings in 45 C.F.R. § 160.103 and § 164.501.
+1.2 "Breach" has the meaning in 45 C.F.R. § 164.402.
+1.3 "Secretary" means the Secretary of the U.S. Department of Health and Human Services.
+
+2. OBLIGATIONS OF BUSINESS ASSOCIATE
+2.1 [[ORGANIZATION|Bellweather]] shall not use or disclose PHI other than as permitted by this BAA or required by law.
+2.2 [[ORGANIZATION|Bellweather]] shall use appropriate safeguards and comply with Subpart C of 45 C.F.R. Part 164 with respect to electronic PHI.
+2.3 [[ORGANIZATION|Bellweather]] shall report to [[ORGANIZATION|Northfield]] any use or disclosure not provided for by this BAA of which it becomes aware, including Breaches of Unsecured PHI, without unreasonable delay and in no case later than ten (10) business days after discovery.
+2.4 [[ORGANIZATION|Bellweather]] shall ensure that any subcontractor that creates, receives, maintains or transmits PHI on its behalf agrees in writing to the same restrictions.
+2.5 [[ORGANIZATION|Bellweather]] shall make PHI available to [[ORGANIZATION|Northfield]] within fifteen (15) days of a request so that [[ORGANIZATION|Northfield]] can meet its obligations under 45 C.F.R. § 164.524.
+2.6 [[ORGANIZATION|Bellweather]] shall make its internal practices, books and records available to the Secretary for purposes of determining compliance.
+
+3. PERMITTED USES
+3.1 [[ORGANIZATION|Bellweather]] may use PHI solely to perform the transcription services described in Exhibit A.
+3.2 [[ORGANIZATION|Bellweather]] may use PHI for its proper management and administration as permitted by 45 C.F.R. § 164.504(e)(4).
+3.3 [[ORGANIZATION|Bellweather]] may not de-identify PHI except as [[ORGANIZATION|Northfield]] directs in writing.
+
+4. OBLIGATIONS OF COVERED ENTITY
+4.1 [[ORGANIZATION|Northfield]] shall notify [[ORGANIZATION|Bellweather]] of any limitation in its notice of privacy practices that affects [[ORGANIZATION|Bellweather]]'s use of PHI.
+4.2 [[ORGANIZATION|Northfield]] shall not request that [[ORGANIZATION|Bellweather]] use PHI in any manner that would violate Subpart E if done by [[ORGANIZATION|Northfield]].
+
+5. TERM AND TERMINATION
+5.1 This BAA is effective on the Effective Date and continues until all PHI is returned or destroyed.
+5.2 [[ORGANIZATION|Northfield]] may terminate this BAA and the Services Agreement if [[ORGANIZATION|Bellweather]] materially breaches it and does not cure within thirty (30) days of written notice.
+5.3 On termination, [[ORGANIZATION|Bellweather]] shall return or destroy all PHI, and if infeasible shall extend the protections of this BAA to that PHI.
+
+6. INDEMNIFICATION
+6.1 [[ORGANIZATION|Bellweather]] shall indemnify [[ORGANIZATION|Northfield]] against third-party claims and regulatory penalties up to $2,000,000 arising from [[ORGANIZATION|Bellweather]]'s breach of this BAA.
+6.2 Neither party is liable for consequential damages except as stated in Section 6.1.
+
+7. MISCELLANEOUS
+7.1 Governing law. This BAA is governed by the laws of the State of Delaware and applicable federal law, including HIPAA.
+7.2 Amendment. The parties shall amend this BAA as necessary to comply with changes to HIPAA.
+7.3 Interpretation. Any ambiguity is resolved in favor of a meaning that permits compliance with HIPAA.
+7.4 No third-party beneficiaries.
+
+8. NOTICES
+8.1 Notices to [[ORGANIZATION|Northfield]]:
+    Attn: [[PERSON|Priya Raman]], Privacy Officer
+    [[ADDRESS|1800 Lakeshore Drive]]
+    [[ADDRESS|Suite 400]]
+    [[ADDRESS|Wilmington, DE 19801]]
+    Email: [[EMAIL|privacy@northfieldrmc.example]]
+8.2 Notices to [[ORGANIZATION|Bellweather]]:
+    Attn: [[PERSON|Chidi Okafor]], General Counsel
+    [[ADDRESS|5500 Greenway Boulevard]]
+    [[ADDRESS|Houston, TX 77056]]
+    Email: [[EMAIL|cokafor@bellweathertx.example]]
+    Fax: [[PHONE|(713) 555-0190]]
+
+IN WITNESS WHEREOF, the parties have executed this BAA.
+
+[[ORGANIZATION|NORTHFIELD REGIONAL MEDICAL CENTER]]
+By: /s/ [[PERSON|Priya Raman]]
+Title: Chief Compliance Officer
+Date signed: [[DATE|December 2, 2026]]
+
+[[ORGANIZATION|BELLWEATHER TRANSCRIPTION INC.]]
+By: /s/ [[PERSON|Chidi Okafor]]
+Title: General Counsel
+Date signed: [[DATE|December 3, 2026]]
+Federal EIN: [[TAX_ID|74-2290516]]
+
+EXHIBIT A - SERVICES
+Transcription of dictated clinical notes from the departments identified in the Services Agreement. Turnaround time is twenty-four (24) hours.

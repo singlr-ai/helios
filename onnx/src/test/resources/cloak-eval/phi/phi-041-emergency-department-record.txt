@@ -1,0 +1,62 @@
+# id: phi-041 | kind: emergency department record | language: en | difficulty: medium
+[[ORGANIZATION|Coronado Valley Medical Center]] - Emergency Department
+Encounter record
+
+Patient: [[PERSON|José Luis Ramírez Ortega]]
+DOB: [[DATE|05/30/1972]]
+MRN: [[MEDICAL_RECORD_NUMBER|CV-5538201]]
+Arrival: [[DATE|11/28/2026]] 19:42 by private vehicle
+Preferred language: Spanish; interpreter used for the entire visit
+Address: [[ADDRESS|2307 Palo Verde Court, Chula Vista, CA 91910]]
+Phone: [[PHONE|(619) 555-0158]]
+Coverage: Medi-Cal, ID [[HEALTH_PLAN_ID|91827364C]]
+Employer: [[ORGANIZATION|Rancho Verde Landscaping]]
+
+TRIAGE (RN [[PERSON|Beatrice Lombardi]], 19:50)
+Chief complaint: red, swollen, painful left foot for 4 days
+Vitals: temperature 38.4 C, HR 108, BP 148/90, RR 18, SpO2 98 percent, pain 8 of 10
+ESI level 3
+Allergies: none known
+Medications: metformin 1000 mg twice daily; does not take insulin
+Triage note: Patient works outdoors and stepped on a nail 10 days ago. Did not seek care because he could not miss work.
+
+HISTORY (Dr. [[PERSON|Anita Raghavan]], 20:15)
+Mr. [[PERSON|Ramírez]] is a 54-year-old man with type 2 diabetes for 12 years who presents with a left plantar wound with spreading redness and drainage.
+He reports chills but no vomiting. No prior foot ulcers.
+His wife [[PERSON|Marisol]] is at the bedside and confirms the history.
+Last HbA1c about 9 percent, per the patient.
+Tetanus status unknown.
+
+EXAMINATION
+Left foot: 2 cm plantar puncture wound at the first metatarsal head with purulent drainage, surrounding erythema extending to the midfoot, warmth, tenderness. Pedal pulses palpable. Monofilament sensation reduced.
+No crepitus. Probe to bone negative.
+Remainder of examination unremarkable.
+
+RESULTS
+White blood cell count 16.2 K/uL with left shift
+Glucose 342 mg/dL, bicarbonate 22 mmol/L, anion gap 12
+C-reactive protein 148 mg/L
+Lactate 1.4 mmol/L
+Blood cultures drawn before antibiotics
+X-ray left foot: soft tissue swelling and gas-free, no osteomyelitis, no foreign body
+MRI recommended if no improvement in 48 hours
+
+ED COURSE
+Tdap vaccine given. Wound irrigated and incised; 5 mL of pus drained and sent for culture.
+Piperacillin-tazobactam 4.5 g IV given at 20:50. Insulin lispro given for glucose 342.
+Podiatry consulted by phone: agrees with admission for IV antibiotics and observation.
+Patient and wife agreed with the plan through the interpreter.
+
+DISPOSITION
+Admitted to the medical floor under Dr. [[PERSON|Henry Oyelowo]], observation status. Condition guarded but stable.
+
+INTERPRETER
+Telephone interpreter, vendor [[ORGANIZATION|Clearvoice Language Services]], interpreter ID [[LICENSE_NUMBER|CV-44821]], connected 19:55 to 21:10.
+
+INSTRUCCIONES PARA LA FAMILIA
+El señor [[PERSON|Ramírez]] quedará hospitalizado para recibir antibióticos por la vena. Su esposa puede acompañarlo durante la noche. Por favor traiga una lista de sus medicinas y su tarjeta del seguro. Si la fiebre sube o el dolor empeora, avise a la enfermera de inmediato. El trabajador social hablará con ustedes mañana sobre su permiso de trabajo y la ayuda con los gastos. Para preguntas, llame al [[PHONE|(619) 555-0100]].
+
+Social work note: patient is the sole earner and worries about missing work. Referral to the state disability insurance office and to the hospital's financial counseling team.
+Patient was given a copy of his rights and the Notice of Privacy Practices in Spanish.
+Discharge planning will begin tomorrow.
+Signed: Dr. [[PERSON|Raghavan]], [[DATE|11/28/2026]] 22:30

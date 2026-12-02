@@ -1,0 +1,5 @@
+# id: legal-015 | kind: board consent signatures | language: en | difficulty: hard
+The undersigned, being all of the directors of [[ORGANIZATION|Ironbark Capital Partners LP]] general partner, adopt the foregoing resolutions by unanimous written consent under Section 141(f) of the Delaware General Corporation Law.
+/s/ [[PERSON|Hannah Brook]], Director - signed [[DATE|October 27, 2026]]
+/s/ [[PERSON|Olga Petrov]], Director - signed [[DATE|October 28, 2026]]
+Attest: [[PERSON|Wei Zhang]], Secretary

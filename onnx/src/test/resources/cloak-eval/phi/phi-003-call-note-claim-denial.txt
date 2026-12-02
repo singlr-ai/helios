@@ -1,0 +1,5 @@
+# id: phi-003 | kind: call-centre note | language: en | difficulty: medium
+CALL NOTE [[DATE|11/03/2026]] 14:52, agent [[PERSON|Priya Nair]], queue Member Services
+Caller is the daughter of member [[PERSON|Walter Brandt]]; verified with DOB [[DATE|1949-08-02]] and ZIP [[ADDRESS|55419]].
+She asked why claim [[CASE_NUMBER|CL-20261029-7731]] from [[ORGANIZATION|Northstar Imaging]] was denied. Explained denial code CO-197 (no prior authorization on file).
+Member ID [[HEALTH_PLAN_ID|NHP884420931]], group [[HEALTH_PLAN_ID|G-20417]]. Callback number [[PHONE|(612) 555-0161]]. Escalated to appeals; caller agreed to wait 30 days.

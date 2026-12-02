@@ -1,0 +1,64 @@
+# id: phi-048 | kind: call-centre transcript | language: en | difficulty: easy
+CALL TRANSCRIPT - Member Services, [[ORGANIZATION|Cascadia Health Plan]]
+Call date: [[DATE|11/30/2026]]   Duration: 11 minutes   Recording ID: CALL-88214
+Agent: [[PERSON|Stephanie Okonjo]]
+
+Agent: Thank you for calling [[ORGANIZATION|Cascadia Health Plan]], this is [[PERSON|Stephanie]]. May I have your name please?
+Caller: Yes, my name is [[PERSON|Ronald Fairchild]].
+Agent: Thank you Mr. [[PERSON|Fairchild]]. For security, can you confirm your date of birth?
+Caller: It is [[DATE|March 3, 1957]].
+Agent: And the address on your account?
+Caller: [[ADDRESS|1847 Juniper Street, Bend, OR 97701]].
+Agent: Thank you, you are verified. How can I help you today?
+Caller: I got a bill from [[ORGANIZATION|Highdesert Physical Therapy]] and I think it should have been covered.
+Agent: I can look into that. What is your member ID?
+Caller: It is [[HEALTH_PLAN_ID|CHP6620418837]].
+Agent: And the group number?
+Caller: [[HEALTH_PLAN_ID|44019]].
+Agent: Thank you. I see the claim here, number [[CASE_NUMBER|CHP-26-1104775]], for services on [[DATE|10/19/2026]].
+Caller: That sounds right.
+Agent: It was denied because the visit limit of 20 visits per year was reached. Did you have prior visits this year?
+Caller: Yes, I had about 18 visits for my knee after surgery.
+Agent: Our records show 20 visits, including 2 visits billed under your wife's plan by mistake.
+Caller: My wife is [[PERSON|Diane Fairchild]]. She is not on this plan.
+Agent: I understand. I can open a review to correct the visit count. Is there a phone number where we can reach you?
+Caller: Yes, [[PHONE|(541) 555-0167]]. And my email is [[EMAIL|ron.fairchild@mailbox.example]].
+Agent: Thank you. I will note both. The review takes up to 30 days and you will get a letter.
+Caller: Okay. Meanwhile should I pay the bill?
+Agent: I recommend waiting. I will send a hold request to the provider's billing office.
+Caller: Thank you. One more thing, I want to set up automatic payment for my monthly premium.
+Agent: I can do that. Would you like to use a bank account or a card?
+Caller: A card please. It is a Visa, [[PAYMENT_CARD|4111 1111 1111 1111]].
+Agent: Thank you. And the billing zip code for the card?
+Caller: [[ADDRESS|97701]].
+Agent: The first automatic payment will be taken on the first of next month. The premium is $412.50.
+Caller: That is fine.
+Agent: You will receive a confirmation email. Is there anything else?
+Caller: Can you tell me if my knee brace is covered? Dr. [[PERSON|Alvarez]] ordered it.
+Agent: I need the order details. Do you have the name of the supplier?
+Caller: [[ORGANIZATION|Summit Orthotics]], I think.
+Agent: Let me check the in-network list. Yes, they are in network.
+Agent: Durable medical equipment requires prior authorization under your plan. I will fax the form to the supplier.
+Caller: Do you need their fax number?
+Agent: Yes please.
+Caller: [[PHONE|(541) 555-0133]].
+Agent: Thank you. I have your authorization request started under reference [[CASE_NUMBER|PA-26-557120]].
+Caller: How long will that take?
+Agent: Usually 3 to 5 business days.
+Caller: Great.
+Agent: Mr. [[PERSON|Fairchild]], I will also send you the visit count review letter to the address we verified.
+Caller: That works.
+Agent: To summarize: the claim review is open, a hold was requested, your automatic premium payment is set up, and the brace authorization is in progress.
+Caller: Yes, that is everything.
+Agent: Thank you for calling [[ORGANIZATION|Cascadia Health Plan]]. Please keep this reference. Have a good afternoon.
+Caller: You too, goodbye.
+Agent: Goodbye.
+[End of call]
+Agent notes: caller verified with date of birth and address. Review opened. Hold requested. Autopay enrolled. PA started.
+Quality review: passed. Call recording retained for 7 years per policy.
+Disposition: resolved with follow-up.
+Agent: [[PERSON|Stephanie Okonjo]], team lead [[PERSON|Marta Eklund]]
+Supervisor review date: [[DATE|12/01/2026]]
+Compliance script read: HIPAA verification complete.
+Transcript generated automatically and reviewed by a human.
+End of transcript.

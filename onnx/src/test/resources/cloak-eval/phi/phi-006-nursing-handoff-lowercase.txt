@@ -1,0 +1,3 @@
+# id: phi-006 | kind: nursing handoff | language: en | difficulty: hard
+night to day handoff 4 west. bed 12 is mr [[PERSON|okonkwo-bell]], dob [[DATE|3/9/47]], pod 2 right hip, pain 4/10 on tylenol and oxycodone prn, band [[MEDICAL_RECORD_NUMBER|00918837]].
+wife [[PERSON|jean]] at bedside overnight, she works nights at [[ORGANIZATION|brightline logistics]] so call her after 2pm on [[PHONE|312 555 0194]]. rn [[PERSON|hannah]] did the dressing change, pt walked 40 ft with walker, foley out at 0600.

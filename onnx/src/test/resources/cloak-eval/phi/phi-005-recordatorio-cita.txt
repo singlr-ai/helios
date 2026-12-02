@@ -1,0 +1,4 @@
+# id: phi-005 | kind: appointment reminder (Spanish) | language: es | difficulty: medium
+Recordatorio: [[PERSON|Carmen Ordóñez]] tiene cita con la Dra. [[PERSON|Villanueva]] el [[DATE|15 de diciembre de 2026]] a las 10:00 en [[ORGANIZATION|Clínica Santa Lucía]], [[ADDRESS|Calle Mayor 45, Laredo, TX 78040]].
+Su número de expediente es [[MEDICAL_RECORD_NUMBER|HX-228174]]. Para cambiar la cita llame al [[PHONE|(956) 555-0134]]. Traiga su tarjeta de Medicaid y una identificación con foto.
+Appointment confirmed in English on request. No-shows after two reminders are returned to the scheduling queue.

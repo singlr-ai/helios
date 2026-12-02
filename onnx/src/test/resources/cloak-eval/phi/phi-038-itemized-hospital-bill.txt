@@ -1,0 +1,63 @@
+# id: phi-038 | kind: itemized hospital bill | language: en | difficulty: easy
+[[ORGANIZATION|Marlowe County General Hospital]]
+[[ADDRESS|600 Medical Park Drive, Raleigh, NC 27609]]
+Patient Financial Services [[PHONE|(919) 555-0150]]   Tax ID [[TAX_ID|56-0912384]]
+
+ITEMIZED STATEMENT OF CHARGES
+Statement date: [[DATE|12/01/2026]]
+Account number: [[ACCOUNT_NUMBER|HAR-00927741]]
+Patient: [[PERSON|Cassandra Obi]]
+Guarantor: [[PERSON|Emeka Obi]] (spouse)
+Admission: [[DATE|11/09/2026]]    Discharge: [[DATE|11/12/2026]]
+Attending: Dr. [[PERSON|Linda Farrow]]
+Insurance: [[ORGANIZATION|Blue Heron Health]], ID [[HEALTH_PLAN_ID|BHH-5521-0098-3]]
+Guarantor address: [[ADDRESS|88 Cypress Landing, Cary, NC 27511]]
+
+Date          Rev code   Description                          Qty    Charge
+[[DATE|11/09/2026]]    0110       Room and board, semi-private          1      $2,450.00
+[[DATE|11/09/2026]]    0250       Pharmacy, general                      1      $186.40
+[[DATE|11/09/2026]]    0300       Laboratory, chemistry panel            1      $212.00
+[[DATE|11/09/2026]]    0300       Laboratory, complete blood count       1      $96.00
+[[DATE|11/09/2026]]    0450       Emergency room, level 4                1      $1,880.00
+[[DATE|11/09/2026]]    0320       CT abdomen and pelvis with contrast    1      $3,240.00
+[[DATE|11/10/2026]]    0110       Room and board, semi-private          1      $2,450.00
+[[DATE|11/10/2026]]    0360       Operating room, appendectomy 44970     1      $6,900.00
+[[DATE|11/10/2026]]    0370       Anesthesia, general                    1      $1,120.00
+[[DATE|11/10/2026]]    0250       Pharmacy, IV antibiotics               1      $412.75
+[[DATE|11/10/2026]]    0272       Sterile supplies                       1      $538.20
+[[DATE|11/10/2026]]    0710       Recovery room                          1      $760.00
+[[DATE|11/11/2026]]    0110       Room and board, semi-private          1      $2,450.00
+[[DATE|11/11/2026]]    0250       Pharmacy, general                      1      $141.10
+[[DATE|11/11/2026]]    0300       Laboratory, basic metabolic panel      1      $78.50
+[[DATE|11/11/2026]]    0420       Physical therapy evaluation            1      $164.00
+[[DATE|11/12/2026]]    0250       Pharmacy, discharge medications        1      $54.30
+[[DATE|11/12/2026]]    0990       Discharge teaching                     1      $0.00
+
+Total charges                                                          $22,934.25
+Insurance payment received [[DATE|11/28/2026]]                           $17,650.10
+Contractual adjustment                                                 $3,880.40
+Patient responsibility                                                 $1,403.75
+  Deductible                                                           $1,250.00
+  Coinsurance                                                          $153.75
+
+PAYMENT OPTIONS
+Pay by phone at [[PHONE|1-866-555-0163]] or online at [[URL|https://pay.marlowegeneral.example/har]]
+Pay by credit card: [[PAYMENT_CARD|4012888888881881]]
+Bank transfer (ACH): routing [[ROUTING_NUMBER|121000248]], account [[ACCOUNT_NUMBER|88120417705]], account holder [[PERSON|Emeka Obi]]
+Mail checks to [[ORGANIZATION|Marlowe County General Hospital]], Patient Financial Services.
+
+FINANCIAL ASSISTANCE
+If you cannot pay in full, you may qualify for assistance under our charity care policy.
+Applications are available at the registration desk or by calling [[PHONE|(919) 555-0151]].
+You may request a payment plan with monthly payments as low as $50.00.
+Interest is not charged while an application is pending.
+
+NO SURPRISES
+You are protected from balance billing for emergency services under the No Surprises Act.
+Ms. [[PERSON|Obi]] was seen by an in-network emergency physician and an in-network surgeon.
+If you believe you have been wrongly billed, contact the federal help desk.
+
+This account has not been referred to a collection agency.
+Dear Mr. [[PERSON|Obi]], please keep this statement for your tax records. Eligible out-of-pocket expenses may be deductible.
+Thank you for choosing [[ORGANIZATION|Marlowe County General]].
+Page 1 of 1

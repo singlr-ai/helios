@@ -1,0 +1,72 @@
+# id: legal-045 | kind: services agreement (English/Spanish) | language: en/es | difficulty: hard
+SERVICES AGREEMENT / CONTRATO DE SERVICIOS
+
+This Services Agreement is made between [[ORGANIZATION|San Anselmo Community Health]] ("[[ORGANIZATION|San Anselmo]]") and [[ORGANIZATION|Mirabel Labs LLC]] ("[[ORGANIZATION|Mirabel]]") for laboratory interpretation services for Spanish-speaking patients.
+Este Contrato se celebra entre [[ORGANIZATION|San Anselmo Community Health]] y [[ORGANIZATION|Mirabel Labs LLC]] para servicios de interpretación de resultados de laboratorio.
+
+1. SCOPE / ALCANCE
+1.1 [[ORGANIZATION|Mirabel]] shall provide bilingual interpretation of laboratory reports within one (1) business day.
+1.1 [[ORGANIZATION|Mirabel]] prestará la interpretación bilingüe de los informes de laboratorio dentro de un (1) día hábil.
+1.2 Services are limited to the facilities listed in Exhibit A.
+
+2. PERSONAL / PERSONAL
+2.1 The lead interpreter is [[PERSON|José Alvarez-Peña]], who holds certificate no. [[LICENSE_NUMBER|CCHI-4471209]].
+2.2 El coordinador de [[ORGANIZATION|San Anselmo]] es [[PERSON|Lucía Mendoza]]; su teléfono es [[PHONE|(415) 555-0129]].
+2.3 Cada parte puede reemplazar a su representante con aviso escrito.
+
+3. CONFIDENTIALITY / CONFIDENCIALIDAD
+3.1 [[ORGANIZATION|Mirabel]] shall treat all patient information as protected under HIPAA.
+3.2 [[ORGANIZATION|Mirabel]] se obliga a no divulgar información de pacientes, salvo lo exigido por la ley.
+3.3 Any breach must be reported to [[ORGANIZATION|San Anselmo]] within five (5) business days.
+3.4 Toda violación debe notificarse a [[ORGANIZATION|San Anselmo]] dentro de cinco (5) días hábiles.
+
+4. FEES / HONORARIOS
+4.1 [[ORGANIZATION|San Anselmo]] shall pay $55 per interpreted report, invoiced monthly.
+4.2 Los pagos se harán por transferencia a la cuenta de [[ORGANIZATION|Mirabel]]: banco [[ORGANIZATION|Pacific Harbor Bank]], ABA [[ROUTING_NUMBER|121000248]], cuenta [[ACCOUNT_NUMBER|4402 8817 366]].
+4.3 Late payments bear interest at the rate in Section 10.
+4.4 Los honorarios no incluyen impuestos.
+
+5. TERM / VIGENCIA
+5.1 The initial term is two (2) years.
+5.2 La vigencia inicial es de dos (2) años y se renueva automáticamente.
+5.3 Either party may terminate on sixty (60) days' notice.
+
+6. DATA SECURITY / SEGURIDAD
+6.1 [[ORGANIZATION|Mirabel]] shall use encryption for all transfers of reports.
+6.2 Los informes se transmitirán por el portal [[URL|https://portal.mirabellabs.example/sanansel]] con autenticación de dos factores.
+6.3 The initial portal password for the coordinator is [[SECRET|Tr0ub4dor&3x]] and must be changed at first login.
+6.4 La contraseña inicial debe cambiarse al primer inicio de sesión.
+
+7. LIABILITY / RESPONSABILIDAD
+7.1 Neither party is liable for indirect damages.
+7.2 Ninguna parte será responsable por daños indirectos.
+7.3 Total liability is capped at fees paid in the preceding twelve (12) months.
+
+8. GOVERNING LAW / LEY APLICABLE
+8.1 This Agreement is governed by California law.
+8.2 Este Contrato se rige por las leyes del Estado de California.
+8.3 Disputes shall be resolved in the courts of the State of California.
+
+9. NOTICES / NOTIFICACIONES
+9.1 To [[ORGANIZATION|San Anselmo]]: Attn: [[PERSON|José Alvarez-Peña]], Director Ejecutivo,
+    [[ADDRESS|210 Laurel Way]]
+    [[ADDRESS|San Anselmo, CA 94960]]
+9.2 To [[ORGANIZATION|Mirabel]]: Attn: [[PERSON|Bill Okonkwo]], Managing Member,
+    [[ADDRESS|85 Bayview Avenue]]
+    [[ADDRESS|Oakland, CA 94607]]
+9.3 Las notificaciones por correo electrónico se enviarán a [[EMAIL|jalvarez@sananselmochc.example]] y [[EMAIL|bokonkwo@mirabellabs.example]].
+
+10. GENERAL / DISPOSICIONES GENERALES
+10.1 Interest on late payments is 1% per month.
+10.2 Este Contrato constituye el acuerdo íntegro entre las partes.
+10.3 Amendments must be written and signed by both parties.
+10.4 [[ORGANIZATION|Mirabel]]'s federal EIN is [[TAX_ID|94-3318276]].
+
+FIRMAS / SIGNATURES
+[[ORGANIZATION|SAN ANSELMO COMMUNITY HEALTH]]
+Por: [[PERSON|José Alvarez-Peña]]    Fecha de firma: [[DATE|2 de diciembre de 2026]]
+
+[[ORGANIZATION|MIRABEL LABS LLC]]
+Por: [[PERSON|Bill Okonkwo]]    Fecha de firma: [[DATE|1 de diciembre de 2026]]
+
+EXHIBIT A / ANEXO A: Clinics served. Clínicas atendidas: seis (6).

@@ -1,0 +1,16 @@
+# id: legal-029 | kind: intake notes | language: en | difficulty: hard
+CLIENT INTAKE - NEW MATTER (typed from voice memo, unedited)
+
+so the client is a nurse practitioner name of [[PERSON|grace holloway]] [[PERSON|h-o-l-l-o-w-a-y]] she works at [[ORGANIZATION|aspen grove home health]] and got a letter from the state board saying her license np [[LICENSE_NUMBER|88-14520]] is under review after a patient complaint on [[DATE|11 august 2026]]
+her date of birth is [[DATE|june 3 1979]] and the board file number is [[CASE_NUMBER|2026-NP-00731]] and she wont give her ssn on the phone
+employer counsel is [[ORGANIZATION|mendoza lowry and pike]] and the contact there is [[PERSON|lucia mendoza]] at [[PHONE|415 555 0129]]
+we need to reply to the board by the thirtieth day so calendar it
+client lives at [[ADDRESS|902 birchwood terrace unit 12 scottsdale az 85251]] and prefers email [[EMAIL|grace.h@proton-mail.example]]
+conflict search: no hit on [[ORGANIZATION|aspen grove]] or on the complainant mr [[PERSON|strong]]
+next steps: send engagement letter, request the complaint file from the board, check whether [[ORGANIZATION|aspen grove]] carries malpractice cover with [[ORGANIZATION|dunmore]]
+[[PERSON|grace]] says the patient was a long-term client and that the chart is clean
+she mentioned an earlier complaint in 2019 that was closed without action
+need her malpractice policy number, she thinks it is [[HEALTH_PLAN_ID|mp-7730-1188]]
+possible hipaa angle: the complainant says she posted about the visit on a public forum
+callback scheduled, ask [[PERSON|lucia]] to join
+privilege reminder: do not forward these notes outside the firm

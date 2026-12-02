@@ -1,0 +1,17 @@
+# id: legal-020 | kind: data processing addendum | language: en | difficulty: easy
+DATA PROCESSING ADDENDUM
+
+This Addendum supplements the Master Services Agreement between [[ORGANIZATION|Zephyr Cloud Storage Inc.]] ("[[ORGANIZATION|Zephyr]]", the Processor) and [[ORGANIZATION|Pinecrest Pediatrics PLLC]] ("[[ORGANIZATION|Pinecrest]]", the Controller).
+
+1. Instructions. [[ORGANIZATION|Zephyr]] shall process Personal Data only on documented instructions from [[ORGANIZATION|Pinecrest]], consistent with Regulation (EU) 2016/679 (GDPR) Article 28.
+2. Sub-processors. [[ORGANIZATION|Zephyr]] engages [[ORGANIZATION|Kestrel Analytics GmbH]] for log analytics. [[ORGANIZATION|Pinecrest]] may object within 30 days of notice.
+3. Security. The measures in Annex II apply. Incidents shall be reported within 48 hours to the Controller's privacy contact, [[PERSON|Samuel Oyelaran]], at [[EMAIL|privacy@pinecrestpeds.example]].
+4. Data protection contact for Processor: [[PERSON|Aoife Ní Bhriain]], [[PHONE|+353 1 555 0182]].
+5. Transfers. Transfers outside the European Economic Area rely on the Standard Contractual Clauses (Commission Decision 2021/914).
+6. Processor address: [[ADDRESS|14 Quay Street]], [[ADDRESS|Dublin 2, D02 X285]].
+7. Controller address: [[ADDRESS|310 Elm Street, Columbus, OH 43215]].
+8. Audit. [[ORGANIZATION|Pinecrest]] may audit [[ORGANIZATION|Zephyr]]'s compliance once per year on thirty (30) days' notice.
+9. Deletion. On termination, [[ORGANIZATION|Zephyr]] shall delete Personal Data within sixty (60) days unless law requires retention.
+10. Liability. Liability under this Addendum is subject to Section 8 of the Master Services Agreement.
+11. Governing law. This Addendum is governed by the laws of Ireland.
+Signed for [[ORGANIZATION|Zephyr]] by [[PERSON|Aoife Ní Bhriain]] on [[DATE|November 4, 2026]]; signed for [[ORGANIZATION|Pinecrest]] by [[PERSON|Samuel Oyelaran]] on [[DATE|November 5, 2026]].

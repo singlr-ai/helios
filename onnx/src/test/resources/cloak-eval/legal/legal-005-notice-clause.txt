@@ -1,0 +1,7 @@
+# id: legal-005 | kind: notice clause | language: en | difficulty: easy
+12.4 Notices. All notices under this Agreement shall be in writing and delivered to the Covered Entity at:
+[[ORGANIZATION|Northfield Regional Medical Center]]
+Attn: General Counsel
+[[ADDRESS|1800 Lakeshore Drive]]
+[[ADDRESS|Suite 400, Wilmington, DE 19801]]
+with a copy by email to [[EMAIL|legal@northfieldrmc.example]]. Notices are effective on receipt under Section 12.6.

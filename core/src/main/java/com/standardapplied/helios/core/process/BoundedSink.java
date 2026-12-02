@@ -91,10 +91,10 @@ final class BoundedSink {
     truncated = true;
   }
 
-  synchronized byte[] bytes(Redactor redactor) {
+  synchronized byte[] bytes(Redactor redactor, boolean killed) {
     var raw = out.toByteArray();
     if (!truncated) {
-      return raw;
+      return killed ? redactor.trimPartialSecret(raw) : raw;
     }
     raw = redactor.trimPartialSecret(raw);
     var combined = new byte[raw.length + TRUNCATION_MARKER.length];

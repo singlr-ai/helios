@@ -13,10 +13,18 @@ All notable changes to Helios are documented here. Versions follow [SemVer](http
   text, thinking and tool-call arguments. It keeps no state between calls, numbers placeholders per
   request by first appearance, and fails closed with a `CloakException` when a detector throws or a
   message carries an attachment (`AttachmentPolicy.SEND_UNCLOAKED` sends it). `withObserver`
-  receives the distinct values cloaked per label for each request.
+  receives the distinct values cloaked per label for each request. A value found once is cloaked
+  wherever else it stands in that message and in later ones.
 - `PatternDetector` and `StandardPattern`: deterministic detection of `EMAIL`, `PHONE`, `SSN`,
   `PAYMENT_CARD` (Luhn), `IBAN` (mod-97), `ROUTING_NUMBER` (ABA checksum) and `IP_ADDRESS` (IPv4),
-  plus `withPattern` for a custom identifier with an optional check.
+  plus `withPattern` for a custom identifier with an optional check and `withValue` for a value
+  known in advance, such as a party's name, found whatever its case and white space.
+  `StandardPattern` also has `URL` and `TAX_ID` (a US EIN), and the opt-in `DATE` (numeric and
+  written-out, English and Spanish), which `standard()` leaves out because a cloaked date cannot be
+  reasoned about. `StandardIdentifier` (`MEDICAL_RECORD_NUMBER`, `HEALTH_PLAN_ID`, `CASE_NUMBER`,
+  `LICENSE_NUMBER`, `ACCOUNT_NUMBER`, `TAX_ID`, `DEVICE_ID`, `SECRET`) finds an identifier by the
+  cue phrase before it, and `standard()` includes all of them; `withStandardIdentifier` adds one
+  and `withIdentifierAfter(label, cues...)` your own cue phrases. The scan is linear in the text.
 - `SecretDetector`: the values of a `SecretRegistry` as a `Detector`, so a cloak keeps a registered
   secret out of user messages and the system prompt, which secret redaction does not cover.
 - `Model.structured(Response<Void>, OutputSchema<T>)`: the typed form of a response to a structured
@@ -25,6 +33,36 @@ All notable changes to Helios are documented here. Versions follow [SemVer](http
   default throws.
 - `Redactor.occurrences(String)` and `Redactor.Occurrence`: where each registered secret stands in
   a text.
+- `core.cloak.DetectorProvider`, `DetectorConfig` and `LoadedDetector`: the `ServiceLoader` extension
+  point for a model-backed detector, parallel to `EmbeddingProvider`. `helios-onnx` provides
+  `OnnxDetectorProvider` for `OnnxDetectorModelId.GLINER_2_5_MULTI` and the smaller, English
+  `GLINER_2_5_SMALL` (Fastino GLiNER 2.5, our ONNX exports under `standardapplied` on Hugging Face,
+  each pinned to a commit): the labels you choose, such as `person` or `medical record number`, found on the
+  CPU in a text of any length, reported as `PERSON`-style labels with UTF-16 offsets. It matches the
+  official `gliner2` package on its golden inputs, for both models.
+  `DetectorConfig.Builder.withLabel(label, description)` adds a label with a natural-language
+  description that hints the model what it means.
+- `NamePartsDetector`: wraps a detector and adds the short forms of the names it finds, so after
+  `Brightwater Medical Group, Inc.` or `Alan Whitfield` every stand-alone `Brightwater`, `Alan` and
+  `Whitfield` in that text is cloaked under the same label. Opt-in, for the labels you name; it
+  skips generic words of English names and can hide an ordinary capitalized word that is part of a
+  name.
+- `CachingDetector`: remembers what a slow detector found in each text, least recently used first
+  out up to a bound on total characters, so a cloak that rescans the history each turn pays only for
+  new messages.
+
+### Changed
+
+- `OnnxEmbeddingException` is renamed `OnnxModelException`, since a detector model throws it too.
+- `helios-onnx` runs on ONNX Runtime 1.32.0 (was 1.22.0).
+
+### Fixed
+
+- A command killed at its timeout or by a cancel in the middle of writing a registered secret no
+  longer leaves the start of that secret in its captured output: `BoundedProcess` drops a trailing
+  partial secret from each stream of a child it killed, as it already did for a stream cut at the
+  cap. Found by a new session-level suite, `CommandGrantSessionTest`, that runs real child
+  processes through a `CommandGrant` and checks every observer (model, event, hook, history, span).
 
 ## [3.1.6] — 2026-12-02 — Typed run result, Retry-After outside the session, Gemini and OpenAI prices, retired models removed
 

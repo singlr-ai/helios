@@ -1,0 +1,61 @@
+# id: legal-044 | kind: asset purchase agreement | language: en | difficulty: medium
+ASSET PURCHASE AGREEMENT
+
+This Asset Purchase Agreement (this "Agreement") is made as of the Effective Date between [[ORGANIZATION|Harbor Point Dental Group, Inc.]], a Delaware corporation ("Buyer"), and [[ORGANIZATION|Rosewood Surgical Associates]], a Colorado professional corporation ("Seller"), and, solely for Section 9, Dr. [[PERSON|Beatrice Lund]] (the "Principal").
+
+ARTICLE I - PURCHASE AND SALE
+1.1 Purchased Assets. At Closing, Seller shall sell to Buyer the equipment, patient records, goodwill and contracts listed in Schedule 1.1.
+1.2 Excluded Assets. Cash, accounts receivable and the Seller's corporate records are excluded.
+1.3 Assumed Liabilities. Buyer assumes only the obligations under the Assigned Contracts arising after Closing.
+
+ARTICLE II - PURCHASE PRICE
+2.1 The purchase price is $1,850,000.00, payable by wire at Closing.
+2.2 Buyer shall pay $1,665,000.00 to Seller and deposit $185,000.00 with the Escrow Agent.
+2.3 Seller's wire instructions: bank [[ORGANIZATION|Front Range Bank & Trust]], ABA [[ROUTING_NUMBER|121000248]], account [[ACCOUNT_NUMBER|2208 5531 907]], account name [[ORGANIZATION|Rosewood Surgical Associates]].
+2.4 Escrow Agent is [[ORGANIZATION|Ironbark Capital Partners LP]] (the "Escrow Agent"), which shall hold the escrow for twelve (12) months.
+
+ARTICLE III - CLOSING
+3.1 Closing shall take place electronically on the Closing Date set out in Schedule 3.1.
+3.2 At Closing, Seller shall deliver a bill of sale and an assignment of the Assigned Contracts.
+3.3 Buyer shall deliver the purchase price and an officer's certificate.
+
+ARTICLE IV - REPRESENTATIONS OF SELLER
+4.1 Seller is duly organised and in good standing under Colorado law.
+4.2 Seller has good title to the Purchased Assets.
+4.3 Seller has complied with HIPAA and holds all required licences, including facility licence no. [[LICENSE_NUMBER|CO-ASC-20418]].
+4.4 There is no pending litigation, except as listed in Schedule 4.4.
+
+ARTICLE V - REPRESENTATIONS OF BUYER
+5.1 Buyer is duly organised and in good standing under Delaware law.
+5.2 Buyer has the funds necessary to close.
+
+ARTICLE VI - COVENANTS
+6.1 Seller shall operate the business in the ordinary course until Closing.
+6.2 Seller shall transfer patient records in compliance with 45 C.F.R. § 164.506 and state law.
+6.3 Principal shall not compete with Buyer within thirty (30) miles for five (5) years after Closing.
+
+ARTICLE VII - INDEMNIFICATION
+7.1 Seller shall indemnify Buyer for losses arising from breach of its representations, up to the escrow amount for general claims.
+7.2 Claims must be made within twelve (12) months after Closing.
+
+ARTICLE VIII - TAXES
+8.1 Transfer taxes are borne equally.
+8.2 Seller's taxpayer identification number is [[TAX_ID|20-8815043]] and Buyer's is [[TAX_ID|27-4419088]], for Form 8594.
+
+ARTICLE IX - PRINCIPAL
+9.1 Principal personally guarantees Seller's indemnity obligations.
+9.2 Principal's address for notices: [[ADDRESS|88 Larkspur Court, Englewood, CO 80110]].
+
+ARTICLE X - MISCELLANEOUS
+10.1 Governing law. Delaware law governs.
+10.2 Notices to Buyer: Attn: [[PERSON|Fatima Al-Sayed]], [[ADDRESS|18 Corporate Way]], [[ADDRESS|Wilmington, DE 19808]].
+10.3 Notices to Seller: Attn: Dr. [[PERSON|Lund]], [[ADDRESS|4100 Summit Parkway, Suite 220]], [[ADDRESS|Denver, CO 80202]].
+10.4 Copies of notices to [[ORGANIZATION|Ostrander Hale LLP]], Attn: [[PERSON|Tomas Ibarra]].
+10.5 Counterparts. This Agreement may be signed in counterparts.
+10.6 Entire agreement. This Agreement and the Schedules are the entire agreement.
+10.7 Expenses. Each party bears its own expenses.
+
+SIGNATURE PAGE
+BUYER: [[ORGANIZATION|Harbor Point Dental Group, Inc.]], by [[PERSON|Fatima Al-Sayed]], President, signed [[DATE|October 28, 2026]]
+SELLER: [[ORGANIZATION|Rosewood Surgical Associates]], by [[PERSON|Beatrice Lund]], M.D., signed [[DATE|October 29, 2026]]
+PRINCIPAL: [[PERSON|Beatrice Lund]], signed [[DATE|October 29, 2026]]

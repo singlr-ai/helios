@@ -618,4 +618,92 @@ class RequestCloakTest {
     assertThrows(
         NullPointerException.class, () -> cloak.cloak(Arrays.asList(Message.user("a"), null)));
   }
+
+  /** Finds {@code word} only where it follows {@code cue}, as a model that needs context does. */
+  private record AfterCue(String label, String cue, String word) implements Detector {
+    @Override
+    public List<Detection> detect(String text) {
+      var at = text.indexOf(cue + word);
+      return at < 0
+          ? List.of()
+          : List.of(new Detection(at + cue.length(), at + cue.length() + word.length(), label));
+    }
+  }
+
+  @Test
+  void aValueFoundOnceIsCloakedWhereverElseItStandsInTheSameText() {
+    var result =
+        cloak(new AfterCue("PARTY", "between ", "Acme"))
+            .cloak(
+                List.of(Message.user("Acme pays. An agreement between Acme and Bo; Acme signs.")));
+
+    assertEquals(
+        "[PARTY_1] pays. An agreement between [PARTY_1] and Bo; [PARTY_1] signs.",
+        result.messages().getFirst().content());
+    assertEquals(Map.of("[PARTY_1]", "Acme"), result.valuesByPlaceholder());
+    assertEquals(Map.of("PARTY", 1), result.countsByLabel());
+  }
+
+  @Test
+  void aValueFoundInOneMessageIsCloakedInLaterMessagesAndToolArguments() {
+    var result =
+        cloak(new AfterCue("PARTY", "between ", "Acme"))
+            .cloak(
+                List.of(
+                    Message.user("between Acme and Bo"),
+                    Message.assistant(
+                        "Acme it is", List.of(call("c1", Map.of("who", List.of("Acme", "Bo")))))));
+
+    assertEquals("[PARTY_1] it is", result.messages().get(1).content());
+    assertEquals(
+        Map.of("who", List.of("[PARTY_1]", "Bo")),
+        result.messages().get(1).toolCalls().getFirst().arguments());
+  }
+
+  @Test
+  void aValueFoundLaterDoesNotChangeAnEarlierMessageSoAHistoryKeepsItsPrefix() {
+    var cloak = cloak(new AfterCue("PARTY", "between ", "Acme"));
+    var prefix = List.of(Message.user("Acme called"), Message.assistant("noted"));
+    var longer = new ArrayList<>(prefix);
+    longer.add(Message.user("between Acme and Bo; Acme signs"));
+
+    var first = cloak.cloak(prefix);
+    var second = cloak.cloak(longer);
+
+    assertEquals(first.messages(), second.messages().subList(0, 2));
+    assertSame(prefix.getFirst(), second.messages().getFirst());
+    assertEquals("between [PARTY_1] and Bo; [PARTY_1] signs", second.messages().get(2).content());
+  }
+
+  @Test
+  void aKnownValueInsideALongerWordIsLeftAndOneBesidePunctuationIsCloaked() {
+    var result =
+        cloak(new AfterCue("PARTY", "between ", "Acme"))
+            .cloak(List.of(Message.user("between Acme and Acmeville, MacAcme, Acme2, (Acme)")));
+
+    assertEquals(
+        "between [PARTY_1] and Acmeville, MacAcme, Acme2, ([PARTY_1])",
+        result.messages().getFirst().content());
+  }
+
+  @Test
+  void aValueShorterThanFourCharactersIsCloakedOnlyWhereADetectorFindsIt() {
+    var result =
+        cloak(new AfterCue("NAME", "Dr ", "Bo"))
+            .cloak(List.of(Message.user("Bo saw Dr Bo"), Message.user("Bo again")));
+
+    assertEquals("Bo saw Dr [NAME_1]", result.messages().getFirst().content());
+    assertEquals("Bo again", result.messages().get(1).content());
+  }
+
+  @Test
+  void aKnownValueInsideALongerDetectionJoinsThatDetectionsSpan() {
+    var result =
+        cloak(new AfterCue("PARTY", "between ", "Acme"), new Word("SUFFIX", "Acme Inc"))
+            .cloak(List.of(Message.user("between Acme and Bo"), Message.user("Acme Inc signs")));
+
+    assertEquals("[SUFFIX_1] signs", result.messages().get(1).content());
+    assertEquals(
+        Map.of("[PARTY_1]", "Acme", "[SUFFIX_1]", "Acme Inc"), result.valuesByPlaceholder());
+  }
 }

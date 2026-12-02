@@ -1,0 +1,64 @@
+# id: legal-046 | kind: breach notification package | language: en | difficulty: medium
+[[ORGANIZATION|Brightwater Health Partners LLC]]
+[[ADDRESS|9 Orchard Lane, Nashville, TN 37203]]
+[[PHONE|(615) 555-0160]] / [[URL|https://www.brightwaterhealth.example/notice]]
+
+[[DATE|November 20, 2026]]
+
+[[PERSON|Elena Marin]]
+[[ADDRESS|3317 Magnolia Court, Franklin, TN 37064]]
+
+NOTICE OF DATA BREACH
+
+Dear Ms. [[PERSON|Marin]],
+
+[[ORGANIZATION|Brightwater Health Partners LLC]] ("[[ORGANIZATION|Brightwater]]") is writing to inform you of a security incident that may have involved your personal and health information. This letter explains what happened, what information was involved, and what you can do.
+
+WHAT HAPPENED
+On [[DATE|October 3, 2026]], [[ORGANIZATION|Brightwater]] detected unauthorized access to a database maintained by its vendor, [[ORGANIZATION|Bellweather Transcription Inc.]] ("[[ORGANIZATION|Bellweather]]"). The access began on [[DATE|September 28, 2026]] and was stopped on [[DATE|October 4, 2026]]. [[ORGANIZATION|Brightwater]] notified law enforcement and engaged forensic specialists.
+The investigation found that the intruder used an IP address, [[IP_ADDRESS|203.0.113.45]], to obtain a stolen credential belonging to a [[ORGANIZATION|Bellweather]] employee.
+
+WHAT INFORMATION WAS INVOLVED
+The files accessed included your name, address, date of birth, health plan member ID [[HEALTH_PLAN_ID|BWH-3382-7741]], and your medical record number [[MEDICAL_RECORD_NUMBER|BW-1127704]]. The files also included the dictated notes from your visit on [[DATE|August 18, 2026]].
+Financial account numbers and Social Security numbers were not in the files.
+
+WHAT WE ARE DOING
+[[ORGANIZATION|Brightwater]] has taken the following steps:
+- reset all vendor credentials and required multi-factor authentication;
+- notified the U.S. Department of Health and Human Services, Office for Civil Rights, as required by 45 C.F.R. § 164.408;
+- notified the Attorney General of Tennessee under Tenn. Code Ann. § 47-18-2107;
+- arranged 24 months of identity monitoring at no cost to you.
+- engaged an independent firm to review its vendor oversight program;
+- required the vendor to certify the destruction of any copies of the files;
+- added monitoring that alerts on unusual access to dictation files.
+
+ADDITIONAL INFORMATION
+You have the right to obtain a police report if one is filed and to request a copy of this notice in writing.
+You may obtain a free copy of your credit report once every twelve months from each national credit reporting agency.
+You may also contact the Federal Trade Commission for information about identity theft.
+Nothing in this letter is an admission of liability.
+
+WHAT YOU CAN DO
+Enroll in the monitoring service using the code [[SECRET|BWH-ENROLL-9X4Q-22]] at the web address above within ninety (90) days of the date of this letter. Review the explanation of benefits statements that you receive from your health plan. If you see services you did not receive, contact your plan.
+You may place a fraud alert or security freeze on your credit file with the three national credit reporting agencies.
+
+FOR MORE INFORMATION
+Call our dedicated line at [[PHONE|1-855-555-0171]], Monday to Friday, or write to [[PERSON|Priya Raman]], Privacy Officer, at the address above, or at [[EMAIL|privacy@brightwaterhealth.example]].
+We deeply regret this incident and any concern it may cause you.
+
+Sincerely,
+[[PERSON|Priya Raman]]
+Privacy Officer, [[ORGANIZATION|Brightwater Health Partners LLC]]
+
+----------------------------------------------------------------
+INTERNAL EXHIBIT 1 - MAILING LIST EXTRACT (do not send)
+Recipient / Member ID / Letter sent
+[[PERSON|Elena Marin]] / [[HEALTH_PLAN_ID|BWH-3382-7741]] / [[DATE|November 20, 2026]]
+[[PERSON|Mark Ellison]] / [[HEALTH_PLAN_ID|BWH-3390-1202]] / [[DATE|November 20, 2026]]
+[[PERSON|April Rose]] / [[HEALTH_PLAN_ID|BWH-3401-5568]] / [[DATE|November 21, 2026]]
+Total affected: 4,118 individuals. Threshold for media notice under 45 C.F.R. § 164.406: 500 residents of a State.
+
+INTERNAL EXHIBIT 2 - CONTACTS
+Forensic counsel: [[ORGANIZATION|Ostrander Hale LLP]], [[PERSON|Tomas Ibarra]], [[PHONE|(512) 555-0147]]
+Vendor contact: [[PERSON|Chidi Okafor]], General Counsel, [[ORGANIZATION|Bellweather]], [[EMAIL|cokafor@bellweathertx.example]]
+Incident reference: [[CASE_NUMBER|INC-2026-0457]]

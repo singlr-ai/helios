@@ -1,0 +1,17 @@
+# id: legal-028 | kind: board consent | language: en | difficulty: hard
+UNANIMOUS WRITTEN CONSENT OF THE BOARD OF DIRECTORS OF [[ORGANIZATION|HARBOR POINT DENTAL GROUP, INC.]]
+THE UNDERSIGNED, constituting all of the directors, hereby consent to the following:
+RESOLVED, that the officers are authorized to execute the lease with [[ORGANIZATION|SABLE CREEK PROPERTIES LLC]].
+RESOLVED FURTHER, that [[PERSON|GRACE HOLLOWAY]], Chief Financial Officer, may open an account at [[ORGANIZATION|GULFSHORE SAVINGS BANK]].
+DIRECTORS:
+[[PERSON|FATIMA AL-SAYED]]          SIGNED [[DATE|10/15/2026]]
+[[PERSON|APRIL ROSE]]               SIGNED [[DATE|10/16/2026]]
+[[PERSON|MARK ELLISON]]             SIGNED [[DATE|10/16/2026]]
+Company EIN [[TAX_ID|27-4419088]]. Registered agent address: [[ADDRESS|18 CORPORATE WAY, WILMINGTON, DE 19808]].
+RESOLVED FURTHER, that the Company may pay all fees and expenses required to carry out the lease.
+RESOLVED FURTHER, that the Secretary shall file this consent with the minutes.
+RESOLVED FURTHER, that all prior actions consistent with these resolutions are ratified.
+THIS CONSENT MAY BE SIGNED IN COUNTERPARTS AND BY ELECTRONIC SIGNATURE.
+THE PREMISES ARE AT [[ADDRESS|4100 SUMMIT PARKWAY, SUITE 310, DENVER, CO 80202]].
+LANDLORD CONTACT: [[PERSON|WILL STRONG]], [[PHONE|303-555-0149]].
+SECRETARY: [[PERSON|GRACE HOLLOWAY]] CERTIFIES THE ABOVE ON [[DATE|10/20/2026]].

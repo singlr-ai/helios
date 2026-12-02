@@ -47,6 +47,9 @@ class OnnxModelDownloaderTest {
   private static final OnnxModelSpec ROOT_SPEC =
       new OnnxModelSpec(REVISION, OnnxModelSpec.ModelType.ENCODER, "", "model", 512, 8, "", "");
 
+  private static final OnnxFileSelection TWO_FILES =
+      new OnnxFileSelection(REVISION, "onnx", List.of("encoder", "boundary"));
+
   @TempDir Path cache;
 
   @Test
@@ -335,6 +338,64 @@ class OnnxModelDownloaderTest {
   }
 
   @Test
+  void everyNamedOnnxFileIsDownloadedWithItsDataBeforeTheTokenizerFiles() throws IOException {
+    var hub = new Hub();
+    hub.listing(
+        SUBFOLDER_LISTING,
+        "onnx/encoder.onnx",
+        "onnx/encoder.onnx_data",
+        "onnx/boundary.onnx",
+        "onnx/classifier.onnx");
+    hub.listing(LISTING, "onnx", "config.json", "tokenizer.json", "gliner2_config.json");
+
+    var requests = hub.download(TWO_FILES, cache);
+
+    assertEquals(
+        List.of(
+            "GET " + TREE + SUBFOLDER_LISTING,
+            "GET " + TREE + LISTING,
+            "GET " + RESOLVE + "onnx/encoder.onnx",
+            "GET " + RESOLVE + "onnx/encoder.onnx_data",
+            "GET " + RESOLVE + "onnx/boundary.onnx",
+            "GET " + RESOLVE + "config.json",
+            "GET " + RESOLVE + "tokenizer.json"),
+        requests);
+    assertEquals(
+        Set.of(
+            ".finished",
+            "encoder.onnx",
+            "encoder.onnx_data",
+            "boundary.onnx",
+            "config.json",
+            "tokenizer.json"),
+        entriesOf(cache.resolve(MODEL_DIR)));
+  }
+
+  @Test
+  void aNamedOnnxFileTheHubDoesNotListFailsTheDownloadBeforeAnyFileIsFetched() {
+    var hub = new Hub();
+    hub.listing(SUBFOLDER_LISTING, "onnx/encoder.onnx", "onnx/encoder.onnx_data");
+    hub.listing(LISTING, "tokenizer.json");
+
+    var error = assertThrows(IOException.class, () -> hub.download(TWO_FILES, cache));
+
+    assertEquals("Model is not available in ONNX format", error.getMessage());
+    assertEquals(
+        List.of("GET " + TREE + SUBFOLDER_LISTING, "GET " + TREE + LISTING), hub.requests());
+    assertFalse(Files.exists(cache.resolve(MODEL_DIR)));
+  }
+
+  @Test
+  void theModelFileIsTheFirstNamedOnnxFile() throws IOException {
+    Files.createDirectories(cache.resolve(MODEL_DIR));
+    Files.createFile(cache.resolve(MODEL_DIR).resolve(".finished"));
+    try (var downloader = new OnnxModelDownloader(MODEL, cache.toString(), TWO_FILES)) {
+      assertEquals(
+          cache.resolve(MODEL_DIR).resolve("encoder.onnx"), downloader.downloadModel().model());
+    }
+  }
+
+  @Test
   void modelAndTokenizerPathsSitInTheModelDirectory() throws IOException {
     Files.createDirectories(cache.resolve(MODEL_DIR));
     Files.createFile(cache.resolve(MODEL_DIR).resolve(".finished"));
@@ -398,6 +459,16 @@ class OnnxModelDownloaderTest {
       try (server;
           var downloader =
               new OnnxModelDownloader(MODEL, config, spec, server.uri(), requestTimeout)) {
+        downloader.downloadModel();
+      }
+      return requests();
+    }
+
+    List<String> download(OnnxFileSelection selection, Path cache) throws IOException {
+      try (server;
+          var downloader =
+              new OnnxModelDownloader(
+                  MODEL, cache.toString(), selection, server.uri(), Await.HANG_GUARD)) {
         downloader.downloadModel();
       }
       return requests();

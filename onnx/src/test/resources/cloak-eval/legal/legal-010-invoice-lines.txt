@@ -1,0 +1,5 @@
+# id: legal-010 | kind: law firm invoice excerpt | language: en | difficulty: easy
+INVOICE 2026-1187 / Client: [[ORGANIZATION|Aspen Grove Home Health]] / Matter [[CASE_NUMBER|AGH-0045]]
+[[DATE|2026-10-06]]  [[PERSON|J. Pike]]  Review business associate agreement draft  1.8 h  $720.00
+[[DATE|2026-10-09]]  [[PERSON|M. Ellison]]  Call with counsel re indemnity cap  0.6 h  $210.00
+Total due within 30 days. Remit to account [[ACCOUNT_NUMBER|90211733]], routing [[ROUTING_NUMBER|011000015]].

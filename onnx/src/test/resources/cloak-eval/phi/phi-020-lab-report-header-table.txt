@@ -1,0 +1,22 @@
+# id: phi-020 | kind: laboratory report | language: en | difficulty: medium
+[[ORGANIZATION|Quillfeather Diagnostics Laboratory]]            CLIA [[LICENSE_NUMBER|14D0293847]]
+[[ADDRESS|9 Tannery Row, Albany, NY 12207]]                      Tel [[PHONE|518-555-0173]]
+
+Patient            [[PERSON|Yusuf Demirci]]                   Sex     M
+DOB                [[DATE|08/14/1968]]                        Encounter  [[MEDICAL_RECORD_NUMBER|E-9047713]]
+Collected          [[DATE|11/24/2026]] 07:40                  Reported   [[DATE|11/24/2026]] 15:12
+Ordering           Dr. [[PERSON|Alice Bergström]]             NPI     [[LICENSE_NUMBER|1390996035]]
+Insurance          [[ORGANIZATION|Granite State Health]]      ID      [[HEALTH_PLAN_ID|GSH-0077-3391-04]]
+
+TEST                      RESULT     UNITS      REFERENCE      FLAG
+Sodium                    139        mmol/L     135-145
+Potassium                 5.4        mmol/L     3.5-5.1        H
+Creatinine                1.6        mg/dL      0.7-1.3        H
+eGFR (CKD-EPI)            48         mL/min     >60            L
+Glucose, fasting          102        mg/dL      70-99          H
+Hemoglobin A1c            6.1        %          <5.7           H
+TSH                       2.3        mIU/L      0.4-4.0
+PSA, total                1.1        ng/mL      0-4.0
+
+Comment: Mild hyperkalemia; hemolysis index low. Consider repeat. Results reviewed by Dr. [[PERSON|Bergström]].
+End of report.

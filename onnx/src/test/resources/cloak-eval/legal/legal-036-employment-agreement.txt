@@ -1,0 +1,63 @@
+# id: legal-036 | kind: employment agreement | language: en | difficulty: medium
+EMPLOYMENT AGREEMENT
+
+This Employment Agreement (the "Agreement") is made between [[ORGANIZATION|Aspen Grove Home Health]], an Arizona corporation (the "Company"), and [[PERSON|Wei Zhang]] ("Executive"), residing at [[ADDRESS|5120 Saguaro Ridge Road, Tucson, AZ 85718]].
+
+1. POSITION AND DUTIES
+1.1 The Company employs Executive as Chief Compliance Officer, reporting to the Chief Executive Officer.
+1.2 Executive shall devote full working time to the Company and shall comply with its policies.
+1.3 Executive's principal place of work is the Company's headquarters at [[ADDRESS|750 Desert Willow Parkway, Tucson, AZ 85701]].
+
+2. TERM
+2.1 Employment begins on the Start Date in Schedule 1 and continues until terminated under Section 7.
+2.2 The first ninety (90) days are an introductory period.
+
+3. COMPENSATION
+3.1 Base salary is $245,000 per year, paid in accordance with the Company's payroll practices.
+3.2 Executive is eligible for an annual bonus of up to 30% of base salary.
+3.3 Executive may participate in the benefit plans generally available to executives, including the group health plan, group number [[HEALTH_PLAN_ID|GRP-60417]].
+3.4 Payroll will be deposited to the account Executive designates on the direct deposit form.
+
+4. EXPENSES
+4.1 The Company shall reimburse reasonable business expenses on submission of receipts within sixty (60) days.
+
+5. CONFIDENTIALITY AND INVENTIONS
+5.1 Executive shall not disclose Confidential Information, including patient information protected by HIPAA, during or after employment.
+5.2 Executive assigns to the Company all work product created within the scope of employment.
+5.3 Nothing in this Agreement prohibits whistleblowing to a government agency, including the Department of Health and Human Services or the Securities and Exchange Commission.
+
+6. RESTRICTIVE COVENANTS
+6.1 For twelve (12) months after employment ends, Executive shall not solicit the Company's employees.
+6.2 The Company acknowledges that Arizona law limits non-competition covenants and does not impose one here.
+
+7. TERMINATION
+7.1 The Company may terminate for Cause on written notice. "Cause" means material breach, fraud or conviction of a felony.
+7.2 Executive may resign on sixty (60) days' notice.
+7.3 If the Company terminates without Cause, it shall pay six (6) months of base salary, subject to a release.
+7.4 Executive shall return all property, including any laptop issued under Schedule 1, on the last day of employment.
+
+8. PROFESSIONAL LICENCES
+8.1 Executive represents that Executive holds, and shall maintain, Arizona nursing licence no. [[LICENSE_NUMBER|RN-304117]] and shall notify the Company of any discipline.
+8.2 Executive's National Provider Identifier is [[LICENSE_NUMBER|1548293706]].
+
+9. GENERAL
+9.1 This Agreement is governed by Arizona law.
+9.2 This Agreement is the entire agreement and replaces prior discussions.
+9.3 Amendments must be in writing and signed by both parties.
+9.4 Notices to Executive: at the address above, or [[EMAIL|wzhang@zhangcompliance.example]]. Notices to the Company: Attn: General Counsel, [[ADDRESS|750 Desert Willow Parkway, Tucson, AZ 85701]].
+9.5 Executive acknowledges having had the opportunity to consult counsel of Executive's choice.
+
+10. DATA PRIVACY
+10.1 The Company processes Executive's personnel data under its Employee Privacy Notice.
+10.2 Executive consents to background and exclusion screening against the OIG List of Excluded Individuals/Entities.
+10.3 The Company shall protect Executive's identification data with access controls and shall not disclose it except as required by law.
+10.4 Executive shall promptly tell the Company of any change in contact details.
+
+SCHEDULE 1
+Start Date: [[DATE|January 4, 2027]]
+Employee identification (for Form I-9 and payroll): SSN [[SSN|219-09-9999]]; date of birth [[DATE|July 22, 1980]]
+Equipment: one laptop, serial [[DEVICE_ID|CND2418KJ9]], one mobile phone
+
+SIGNED:
+For the Company: [[PERSON|Hannah Brook]], Chief Executive Officer, on [[DATE|December 1, 2026]]
+Executive: [[PERSON|Wei Zhang]], on [[DATE|December 2, 2026]]

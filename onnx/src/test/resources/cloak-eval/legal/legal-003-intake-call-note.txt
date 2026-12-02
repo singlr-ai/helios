@@ -1,0 +1,4 @@
+# id: legal-003 | kind: intake note | language: en | difficulty: medium
+Intake call [[DATE|2026-11-18]], taken by paralegal [[PERSON|Grace Holloway]]. Caller: [[PERSON|Marcus Bell]], owner of [[ORGANIZATION|Bell Mechanical]]. Dispute with former landlord over security deposit of $6,400.
+[[PERSON|Marcus]] signed the lease on [[DATE|March 3, 2025]]; vacated on [[DATE|October 30, 2026]]. Reach him at [[PHONE|404-555-0172]] or [[EMAIL|marcus@bellmechanical.example]].
+Conflict check: landlord is [[ORGANIZATION|Sable Creek Properties LLC]]. Routed to Ms. [[PERSON|Holloway]]'s supervising attorney. Opened as matter [[CASE_NUMBER|M-2026-0932]].

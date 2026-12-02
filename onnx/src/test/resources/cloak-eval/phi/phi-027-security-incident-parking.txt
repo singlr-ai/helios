@@ -1,0 +1,17 @@
+# id: phi-027 | kind: incident report | language: en | difficulty: hard
+incident log entry, parking structure level 3
+reported by security officer [[PERSON|m. delgado]] at 22:40 on [[DATE|10/09/2026]]
+grey corolla [[DEVICE_ID|6TRK418]] backed into a concrete pillar, vin on the dash read [[DEVICE_ID|2T1BURHE0JC034821]]
+driver was [[PERSON|faith underhill]], a travel nurse placed through [[ORGANIZATION|staffwell partners]]
+she said her neck hurt and she had not eaten since the morning shift
+security called the ED and she was seen the same night
+cervical collar placed by the ED tech, neuro exam normal, ct negative
+her husband [[PERSON|mark]] arrived at 23:15 and drove her home in his truck, plate [[DEVICE_ID|8NWC205]]
+a visitor who gave his name as [[PERSON|ben okafor]] saw the whole thing and left a number, [[PHONE|917 555 0133]]
+facilities says pillar paint is scuffed only
+no hospital property damage claim needed
+airbag did not deploy, speed under 5 mph per the garage camera
+first report of injury sent to [[ORGANIZATION|staffwell partners]] hr
+risk management copied
+follow up call with staffwell scheduled for monday
+closed [[DATE|10/10/2026]]

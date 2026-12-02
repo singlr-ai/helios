@@ -1,0 +1,25 @@
+# id: phi-018 | kind: referral letter | language: en | difficulty: easy
+[[ORGANIZATION|Eastgate Primary Care]]
+[[ADDRESS|418 Ferncliff Avenue, Columbus, OH 43215]]
+Phone: [[PHONE|(614) 555-0166]]   Fax: [[PHONE|(614) 555-0167]]
+
+[[DATE|November 9, 2026]]
+
+Dr. [[PERSON|Meera Subramanian]]
+[[ORGANIZATION|Riverbend Heart Institute]]
+[[ADDRESS|77 Quarry Road, Columbus, OH 43220]]
+
+RE: Referral for [[PERSON|Harold Pettigrew]], DOB [[DATE|03/22/1950]]
+SSN: [[SSN|457-55-5462]]
+Insurance: Medicare Part B, MBI [[HEALTH_PLAN_ID|7XD3-AK8-PV21]]
+
+Dear Dr. [[PERSON|Subramanian]],
+
+Thank you for seeing Mr. [[PERSON|Pettigrew]], a 76-year-old man with exertional dyspnea and a new systolic murmur. Echocardiogram on file shows an ejection fraction of 45% and moderate aortic stenosis. He takes amlodipine, aspirin and rosuvastatin. He lives alone in [[ADDRESS|Worthington, OH 43085]] and his daughter [[PERSON|Beatrice]] drives him to appointments; she can be reached at [[PHONE|614-555-0121]].
+
+Please evaluate for valve intervention (diagnosis I35.0). Records are enclosed. Urgency: routine within 4 weeks.
+
+Sincerely,
+Dr. [[PERSON|Paul Ostrander]]
+NPI [[LICENSE_NUMBER|1908301660]]
+[[ORGANIZATION|Eastgate Primary Care]]

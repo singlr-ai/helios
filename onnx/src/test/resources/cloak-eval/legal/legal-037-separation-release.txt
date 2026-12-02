@@ -1,0 +1,64 @@
+# id: legal-037 | kind: separation and release agreement | language: en | difficulty: hard
+SEPARATION AGREEMENT AND GENERAL RELEASE
+
+This Separation Agreement and General Release ("Agreement") is entered into by [[PERSON|Marcus Bell]] ("[[PERSON|Marcus]]" or "Employee") and [[ORGANIZATION|Greywell Logistics]] ("[[ORGANIZATION|Greywell]]" or "Company").
+
+RECITALS
+A. Employee has been employed by [[ORGANIZATION|Greywell]] as Director of Operations since [[DATE|April 2, 2018]].
+B. Employee's employment ends on [[DATE|December 31, 2026]] (the "Separation Date").
+C. The parties wish to resolve all matters between them.
+
+1. SEVERANCE BENEFITS
+1.1 In exchange for the release below, [[ORGANIZATION|Greywell]] shall pay [[PERSON|Marcus]] severance of $96,000.00, less lawful withholding.
+1.2 Payment shall be made in four equal instalments by direct deposit to account no. [[ACCOUNT_NUMBER|3318 9027 4411]] at routing number [[ROUTING_NUMBER|011000015]].
+1.3 [[ORGANIZATION|Greywell]] shall pay COBRA premiums for six (6) months.
+1.4 Employee acknowledges that these benefits exceed what Employee is otherwise entitled to receive.
+
+2. GENERAL RELEASE
+2.1 Employee releases [[ORGANIZATION|Greywell]] and its officers, directors and affiliates from all claims through the date of signing, including under Title VII, the Americans with Disabilities Act, the Family and Medical Leave Act and state wage laws.
+2.2 This release does not cover claims that cannot be waived by law or claims to vested benefits.
+2.3 Employee has twenty-one (21) days to consider this Agreement and seven (7) days after signing to revoke it.
+
+3. NO ADMISSION
+3.1 This Agreement is not an admission of liability by either party.
+
+4. CONFIDENTIALITY AND NON-DISPARAGEMENT
+4.1 [[PERSON|Marcus]] shall keep the terms of this Agreement confidential except to family, advisers and taxing authorities.
+4.2 Neither party shall disparage the other. [[ORGANIZATION|Greywell]]'s obligation is limited to instructing [[PERSON|Will Strong]] and the executive team.
+4.3 Nothing in this Section prevents reporting to a government agency.
+
+5. RETURN OF PROPERTY
+5.1 On or before the Separation Date, Employee shall return all Company property, including company vehicle VIN [[DEVICE_ID|1HGCM82633A004352]] and fuel card [[PAYMENT_CARD|5555 5555 5555 4444]].
+5.2 Employee may keep his mobile number, [[PHONE|404-555-0172]], by transfer at his own cost.
+
+6. TAX MATTERS
+6.1 [[ORGANIZATION|Greywell]] shall report the payments on Form W-2. Employee's taxpayer ID on file is [[SSN|078-05-1120]].
+6.2 Each party is responsible for its own taxes.
+
+7. REFERENCES
+7.1 Reference requests go to [[PERSON|Will Strong]] at [[EMAIL|wstrong@greywelllogistics.example]].
+7.2 [[ORGANIZATION|Greywell]] shall confirm only dates and title.
+
+8. GOVERNING LAW AND DISPUTES
+8.1 This Agreement is governed by Maryland law.
+8.2 Disputes shall be resolved by arbitration administered under the rules of the American Arbitration Association.
+8.3 The prevailing party recovers reasonable attorneys' fees.
+
+9. ENTIRE AGREEMENT
+9.1 This is the entire agreement and supersedes all prior agreements, except confidentiality obligations in the Employee Handbook.
+9.2 Amendments must be signed by both parties.
+9.3 If a provision is invalid, the rest remains in force.
+
+10. NOTICES
+10.1 To Employee: [[ADDRESS|615 Monument Street, Apt 9]], [[ADDRESS|Baltimore, MD 21202]]
+10.2 To the Company: [[ADDRESS|330 Dock Street]]
+     [[ADDRESS|Baltimore, MD 21202]]
+     Attn: General Counsel
+10.3 With a copy to [[ORGANIZATION|Calloway & Finch LLP]], [[ADDRESS|55 Wacker Drive, Suite 3000, Chicago, IL 60601]].
+
+11. ACKNOWLEDGMENT
+EMPLOYEE HAS READ THIS AGREEMENT, UNDERSTANDS IT, AND SIGNS KNOWINGLY AND VOLUNTARILY.
+
+Employee: /s/ [[PERSON|Marcus Bell]]     Signed on [[DATE|December 3, 2026]]
+Company: /s/ [[PERSON|Will Strong]], President     Signed on [[DATE|December 4, 2026]]
+Witness: [[PERSON|Dana Whitfield]], Esq., Bar No. [[LICENSE_NUMBER|IL-6291347]]

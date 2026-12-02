@@ -20,7 +20,9 @@ what is left to the deployer. Back to the [README](../README.md#production-readi
 `<redacted:NAME>`. A session has one (`SessionOptions.withSecretRegistry`, default empty). **A
 secret a tool returns never reaches the model or anything the session emits:** the session redacts
 every tool result once, before its event, hooks and history, and the error text it reports. Output
-cut at a size cap loses any trailing start of a secret. User messages, the system prompt and the
+cut at a size cap, or by a kill at a timeout or a cancel, loses any trailing start of a secret.
+Redaction matches the exact value: a tool that prints a secret encoded (base64, as in a Basic
+`Authorization` header, or URL-encoded) or in another case is not redacted. User messages, the system prompt and the
 model's output are not redacted; the `withSecretRegistry` Javadoc lists what else is not.
 Accepted values: `SecretRegistry` Javadoc.
 
@@ -67,12 +69,36 @@ var options = SessionOptions.newBuilder().withModel(model).withCloak(cloak).buil
 - **Detectors.** A `Detector` returns where the sensitive values stand in a text. Every text goes
   to each detector in the order added, and overlapping findings become one placeholder, so a
   deterministic pass and a model pass chain by adding both.
-  - `PatternDetector` finds what a strict shape and a checksum identify:
-    `PatternDetector.standard()` covers every `StandardPattern` (`EMAIL`, `PHONE`, `SSN`,
-    `PAYMENT_CARD` by Luhn, `IBAN` by mod-97, `ROUTING_NUMBER` by the ABA checksum, `IP_ADDRESS`
-    for IPv4), and `withPattern` adds your own identifiers with an optional check.
+  - `PatternDetector` finds what a strict shape, a checksum or a cue phrase identifies.
+    `PatternDetector.standard()` covers every `StandardPattern` except `DATE` (`EMAIL`, `PHONE`,
+    `SSN`, `PAYMENT_CARD` by Luhn, `IBAN` by mod-97, `ROUTING_NUMBER` by the ABA checksum,
+    `IP_ADDRESS` for IPv4, `URL`, and the US employer number `TAX_ID`) and every
+    `StandardIdentifier`: a value that looks like any other token and is recognised by the phrase
+    before it, such as `MRN`, `Member ID`, `Case No.`, `License`, `Account`, `Serial` or
+    `password` (`MEDICAL_RECORD_NUMBER`, `HEALTH_PLAN_ID`, `CASE_NUMBER`, `LICENSE_NUMBER`,
+    `ACCOUNT_NUMBER`, `TAX_ID`, `DEVICE_ID`, `SECRET`). Only the value is cloaked, not the cue.
+    `DATE` is opt-in, `withStandardPattern(StandardPattern.DATE)`, because a model often has to
+    reason about dates (deadlines, ages, notice periods) and a cloaked date cannot be reasoned
+    about. `withStandardIdentifier` adds one identifier to a builder, `withIdentifierAfter` your
+    own cue phrases (`withIdentifierAfter("BOOKING", "booking ref", "pnr")` finds `AB12CD` in
+    `Booking ref: AB12CD`), `withPattern` your own identifiers with an optional check, and
+    `withValue` a value you already know, such as the name of a party to a contract, found
+    whatever its case and white space.
   - `SecretDetector` finds the values of a `SecretRegistry`, which closes the gap above: with it a
     registered secret is cloaked in user messages and the system prompt too.
+  - A model-backed detector finds what a shape cannot, such as names and free-text addresses, for
+    labels you choose. `helios-onnx` provides GLiNER 2.5 through `DetectorProvider` (see
+    [PII detection with GLiNER](sandbox-and-embeddings.md#pii-detection-with-gliner)); chain it
+    after `PatternDetector` inside a `CachingDetector`. Its recall depends on the labels and the
+    text, so it narrows the gap rather than closing it.
+  - `NamePartsDetector` wraps a detector that finds names and adds their short forms: after
+    `Brightwater Medical Group, Inc.` or `Alan Whitfield` is found, every stand-alone `Brightwater`,
+    `Alan` and `Whitfield` in the same text is cloaked too. You name the labels that mark a name,
+    `new NamePartsDetector(gliner, Set.of("PERSON", "ORGANIZATION"))`. It is opt-in because it
+    over-cloaks: a place or an ordinary word inside a name (`Delaware Valley Health`, `April Rose`)
+    is hidden wherever it stands capitalized. Words of fewer than three letters, generic words of
+    English names (`Medical`, `Group`, `University`) and a capitalized name word written without a
+    capital (`will` after `Will Grant`) are left.
 - **What is cloaked.** The text of every message, the system prompt included, and every string
   value in the arguments of the tool calls in history. Tool definitions, an output schema, map
   keys, numbers and provider metadata are sent as they are.
@@ -81,6 +107,10 @@ var options = SessionOptions.newBuilder().withModel(model).withCloak(cloak).buil
   model serves any number of sessions, and a history that only grows renders to the same text each
   turn, which prompt caching and signed reasoning need. An answer restores only placeholders its
   own request issued; text that already looks like a placeholder is cloaked as `[LITERAL_n]`.
+- **Found once, cloaked from there on.** A value any detector finds is also cloaked wherever else
+  it stands in that message and in every later one (four characters or more, and not inside a
+  longer word), so a name a model detector catches in a contract's preamble does not slip through
+  in clause 14. Earlier messages are not changed, which keeps the history's prefix stable.
 - **Fails closed.** A detector that throws fails the call with a `CloakException` before anything
   is sent. So does a message with an inline file or a file reference, which a cloak cannot scan,
   unless the cloak is built with `AttachmentPolicy.SEND_UNCLOAKED`.

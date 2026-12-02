@@ -1,0 +1,3 @@
+# id: legal-012 | kind: notary acknowledgment | language: en | difficulty: medium
+State of Illinois. On [[DATE|November 20, 2026]] before me personally appeared [[PERSON|Fatima Al-Sayed]], known to me to be the person who signed the foregoing instrument on behalf of [[ORGANIZATION|Harbor Point Dental Group]].
+[[PERSON|Beatrice Lund]], Notary Public. Commission No. [[LICENSE_NUMBER|NP-0481923]]. My commission expires in 2029.

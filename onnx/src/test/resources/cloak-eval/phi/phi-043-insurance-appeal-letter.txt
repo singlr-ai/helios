@@ -1,0 +1,73 @@
+# id: phi-043 | kind: payer appeal letter | language: en | difficulty: easy
+[[ORGANIZATION|Hartwell and Greer LLP]]
+Attorneys at Law
+[[ADDRESS|55 Federal Street, Suite 2100, Boston, MA 02110]]
+Telephone [[PHONE|(617) 555-0114]]   Facsimile [[PHONE|(617) 555-0115]]
+
+[[DATE|December 1, 2026]]
+
+VIA CERTIFIED MAIL AND FACSIMILE
+
+Appeals Department
+[[ORGANIZATION|Evergreen Choice Health]]
+[[ADDRESS|900 Commonwealth Plaza, Hartford, CT 06103]]
+Fax [[PHONE|(860) 555-0177]]
+
+RE: Appeal of adverse benefit determination and request for external review
+Member: [[PERSON|Beatrice Ayodele]]
+Date of birth: [[DATE|04/04/1985]]
+Member ID: [[HEALTH_PLAN_ID|ECH-218-44-9017]]
+Group number: [[HEALTH_PLAN_ID|0054820]]
+Claim number: [[CASE_NUMBER|EC-2026-08812745]]
+Appeal reference: [[CASE_NUMBER|APL-26-003318]]
+Denial letter dated: [[DATE|10/09/2026]]
+
+Dear Appeals Reviewer:
+
+This firm represents Ms. [[PERSON|Ayodele]] in connection with the above denial. Please direct all further correspondence to me. A signed authorization is enclosed.
+
+1. BACKGROUND
+Ms. [[PERSON|Ayodele]] has had Crohn disease since 2014, with two prior small bowel resections.
+In [[DATE|August 2026]] her gastroenterologist, Dr. [[PERSON|Henrietta Moss]], prescribed ustekinumab after failure of adalimumab and infliximab.
+The plan denied coverage on [[DATE|10/09/2026]], stating that the drug was not medically necessary and that step therapy had not been completed.
+Ms. [[PERSON|Ayodele]] has completed step therapy. The denial letter does not account for the records enclosed here.
+
+2. MEDICAL NECESSITY
+Adalimumab was stopped in 2024 after loss of response with rising fecal calprotectin.
+Infliximab was stopped in [[DATE|March 2025]] after an infusion reaction.
+A colonoscopy on [[DATE|09/12/2026]] showed active ileal inflammation with ulceration.
+Her C-reactive protein was 31 mg/L and her albumin was 3.1 g/dL.
+Her treating physician states that delay risks stricture formation and a third surgery.
+
+3. PLAN LANGUAGE
+Section 4.2 of the plan document covers biologic therapy when prescribed by a specialist after failure of one or more formulary alternatives.
+Section 9.1 requires the plan to consider all relevant records submitted with an appeal.
+The denial cites a pharmacy policy that was last updated before ustekinumab was added to the formulary.
+
+4. LEGAL BASIS
+This is a claim for benefits under a plan governed by the Employee Retirement Income Security Act of 1974. Under 29 U.S.C. section 1133 and 29 C.F.R. section 2560.503-1, a claimant is entitled to a full and fair review by a reviewer who did not make the initial decision and who consults a health care professional with appropriate training.
+Under 45 C.F.R. section 147.136, the plan must also provide access to external review. We ask that the plan identify the clinician who reviewed the original denial and provide the reviewer's credentials.
+
+5. REQUEST
+Please reverse the denial and approve ustekinumab for 12 months.
+If the plan upholds its decision, please treat this letter as a request for expedited external review and send the complete claim file within 5 business days.
+
+6. ENCLOSURES
+(a) Letter of medical necessity from Dr. [[PERSON|Moss]], dated [[DATE|10/20/2026]]
+(b) Colonoscopy and pathology report, [[DATE|09/12/2026]]
+(c) Laboratory results, [[DATE|09/15/2026]]
+(d) Pharmacy fill history for adalimumab and infliximab
+(e) Infusion center adverse reaction record, [[DATE|03/18/2025]]
+(f) The denial letter dated [[DATE|10/09/2026]]
+(g) Signed authorization from Ms. [[PERSON|Ayodele]], dated [[DATE|11/23/2026]]
+(h) Plan document excerpts, sections 4.2 and 9.1
+
+Please acknowledge receipt by return fax. We reserve all rights under ERISA, including the right to seek relief in the United States District Court.
+
+Very truly yours,
+[[PERSON|Katherine Greer]]
+Partner
+State Bar No. BBO [[LICENSE_NUMBER|668214]]
+[[EMAIL|kgreer@hartwellgreer.example]]
+cc: Ms. [[PERSON|Beatrice Ayodele]]
+cc: Dr. [[PERSON|Henrietta Moss]], [[ORGANIZATION|Mercy Heights Gastroenterology]]

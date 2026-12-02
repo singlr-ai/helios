@@ -1,0 +1,26 @@
+# id: legal-031 | kind: demand letter | language: en | difficulty: easy
+[[ORGANIZATION|Mendoza Lowry & Pike PC]]
+[[ADDRESS|1400 Grant Avenue, San Francisco, CA 94133]]
+
+[[DATE|November 23, 2026]]
+
+VIA CERTIFIED MAIL, RETURN RECEIPT REQUESTED
+[[ORGANIZATION|Quillfeather Billing Services]]
+Attn: Mr. [[PERSON|Mark Ellison]]
+[[ADDRESS|400 Pearl Street, Austin, TX 78701]]
+
+Re: Demand for payment - Services Agreement with [[ORGANIZATION|San Anselmo Community Health]]; Our file [[CASE_NUMBER|SACH-2026-031]]
+
+Dear Mr. [[PERSON|Ellison]]:
+
+This firm represents [[ORGANIZATION|San Anselmo Community Health]] ("[[ORGANIZATION|San Anselmo]]"). Between [[DATE|June 1, 2026]] and [[DATE|August 31, 2026]], [[ORGANIZATION|Quillfeather]] failed to remit $128,440.00 in collected patient payments, in breach of Section 6 of the Services Agreement.
+
+Demand is made that [[ORGANIZATION|Quillfeather]] pay that amount within fourteen (14) days of the date of this letter. If it does not, [[ORGANIZATION|San Anselmo]] will pursue all remedies, including claims under the California Business and Professions Code.
+
+Please also preserve all records relating to the account. Direct any response to me at [[EMAIL|lmendoza@mendozalowry.example]] or [[PHONE|(415) 555-0129]].
+
+Very truly yours,
+[[PERSON|Lucía Mendoza]]
+Partner
+
+cc: [[PERSON|José Alvarez-Peña]], Chief Executive Officer, [[ORGANIZATION|San Anselmo]]

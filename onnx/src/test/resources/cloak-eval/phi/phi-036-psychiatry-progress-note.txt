@@ -1,0 +1,71 @@
+# id: phi-036 | kind: psychiatry progress note | language: en | difficulty: hard
+Outpatient psychiatry follow-up, 40-minute visit, in person.
+[[PERSON|Summer]] came in on time today, which is new.
+She had been missing appointments since September.
+[[PERSON|Summer Okafor-Lindqvist]], 27, seen at the clinic on [[DATE|12/01]].
+Chart [[MEDICAL_RECORD_NUMBER|6602218]], born [[DATE|10/05/1999]].
+Interval history: Reports mood is "better, like 5 out of 10".
+Sleeping 6 hours with trazodone.
+Appetite improved after the sertraline increase.
+Her mother [[PERSON|Rose]] moved in with her in October and cooks dinner most nights; the patient says this helps but they argue about money.
+Her older brother [[PERSON|Marcus]] calls on Sundays.
+Her father [[PERSON|Bill]] has not been in contact since the summer.
+Work: laid off from the bookstore at [[ORGANIZATION|Paper Lantern Books]] in September; now doing shifts for [[ORGANIZATION|Harvest Table Catering]] three days a week.
+Anxious about being late.
+School: considering returning to the community college program in graphic design in January.
+Substance use: no alcohol since August.
+Denies cannabis.
+Two cups of coffee daily.
+Safety: Denies suicidal ideation, plan or intent.
+Denies thoughts of harming others.
+No firearms at home.
+Safety plan reviewed and the crisis line card is in her wallet.
+Medications: sertraline 100 mg daily (increased from 50 mg in October), trazodone 50 mg at bedtime, hydroxyzine 25 mg as needed for anxiety.
+Side effects: mild nausea in the first week, resolved.
+No sexual dysfunction reported.
+No akathisia.
+Mental status examination:
+Appearance: neatly groomed, casually dressed, appears her stated age.
+Behavior: cooperative, good eye contact, mildly restless.
+Speech: normal rate and volume.
+Mood: "tired but okay".
+Affect: congruent, reactive, less constricted than last visit.
+Thought process: linear.
+Thought content: worries about work and money, no delusions.
+Perception: no hallucinations.
+Cognition: alert, oriented, attention intact.
+Insight and judgment: fair to good.
+Rating scales today: PHQ-9 11 (was 17 in October).
+GAD-7 9 (was 14).
+Columbia Suicide Severity Rating Scale negative.
+Assessment:
+Major depressive disorder, recurrent, moderate (F33.1), partial response.
+Generalized anxiety disorder (F41.1).
+The patient has engaged better since her mother moved in and since she started the catering shifts.
+Risk: low acute risk, chronic risk factors include recent job loss and strained family relationships.
+Protective factors include engagement in treatment, her mother, and future-oriented plans.
+Plan:
+1. Increase sertraline to 150 mg daily.
+Discussed risks, including activation and serotonin syndrome symptoms.
+2. Continue trazodone and hydroxyzine as needed.
+3. Referral to the clinic therapist for cognitive behavioral therapy weekly.
+First session booked for [[DATE|12/09]].
+4. Labs not needed.
+Next visit in 4 weeks, sooner if worse.
+5. Patient asked about disability paperwork; explained it is not indicated at present.
+She agreed to give the clinic written permission to speak with [[PERSON|Rose]] about scheduling, signed today.
+Release of information: signed for [[PERSON|Rose]] (mother) limited to appointment times only.
+Pharmacy: [[ORGANIZATION|Tidewater Drug]] on file, prescriptions sent electronically.
+Contact preference: text to [[PHONE|(757) 555-0164]] only; do not leave voicemail because her roommate sometimes listens.
+Prescriber: Dr. [[PERSON|Hanif Qureshi]], MD. License [[LICENSE_NUMBER|MD-0472291]].
+Time in: 15:20.
+Time out: 16:00.
+Coordination: message sent to the clinic therapist [[PERSON|Camille]] about the new start date.
+Collateral: none obtained today.
+Diagnoses reviewed with patient.
+She understands the plan and agrees.
+Return precautions: call the clinic or the crisis line, or go to the nearest ED if she has thoughts of self harm.
+Medication list reconciled with the pharmacy printout.
+Next appointment: [[DATE|01/05/2027]] at 2:00 PM.
+Note completed the same day.
+Sent to chart review for the supervising attending.

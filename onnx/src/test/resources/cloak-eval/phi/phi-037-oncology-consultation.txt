@@ -1,0 +1,95 @@
+# id: phi-037 | kind: oncology consultation | language: en | difficulty: easy
+[[ORGANIZATION|Ridgeview Cancer Center]]
+Medical Oncology New Patient Consultation
+
+Patient: [[PERSON|Marian Teague]]
+Date of birth: [[DATE|09/27/1968]]
+MRN: [[MEDICAL_RECORD_NUMBER|RCC-7714302]]
+Date of consultation: [[DATE|11/30/2026]]
+Referring physician: Dr. [[PERSON|Paul Gentry]], [[ORGANIZATION|Oldtown Surgical Associates]]
+Insurance: [[ORGANIZATION|Evergreen Choice Health]], ID [[HEALTH_PLAN_ID|ECH-410-22-8851]], group [[HEALTH_PLAN_ID|7730120]]
+Social Security number (for the financial assistance application): [[SSN|219-09-9999]]
+
+REASON FOR CONSULTATION
+Newly diagnosed invasive ductal carcinoma of the left breast, for systemic therapy planning.
+
+HISTORY OF PRESENT ILLNESS
+Ms. [[PERSON|Teague]] is a 58-year-old woman who felt a lump in her left breast in September.
+Screening mammogram in June was read as BI-RADS 2.
+Diagnostic mammogram and ultrasound in October showed a 2.4 cm irregular mass at 2 o'clock with a suspicious axillary node.
+Core needle biopsy on [[DATE|10/21/2026]] showed invasive ductal carcinoma, grade 2.
+Estrogen receptor 95 percent positive, progesterone receptor 60 percent positive, HER2 negative by immunohistochemistry (score 1+), Ki-67 18 percent.
+Biopsy of the axillary node was positive for metastatic carcinoma.
+MRI of the breasts on [[DATE|11/04/2026]] showed no additional foci and no contralateral disease.
+Staging CT chest, abdomen and pelvis and bone scan showed no distant metastasis.
+She has had no fevers, weight loss, bone pain, headaches or cough.
+
+PAST MEDICAL HISTORY
+Hypothyroidism, on levothyroxine
+Hypertension, on amlodipine
+Osteopenia
+Appendectomy at age 19
+Two vaginal deliveries
+
+MEDICATIONS
+Levothyroxine 100 mcg daily
+Amlodipine 5 mg daily
+Calcium with vitamin D daily
+
+ALLERGIES
+Codeine (nausea)
+
+FAMILY HISTORY
+Her sister [[PERSON|Louise]] was diagnosed with ovarian cancer at age 52 and died at 55.
+Her mother had colon cancer at age 70.
+A maternal aunt had breast cancer in her 60s.
+No known Ashkenazi ancestry. Genetic counseling is recommended given the ovarian cancer in a first-degree relative.
+
+SOCIAL HISTORY
+She is married to [[PERSON|Walter Teague]], who attended today and is her main support.
+She works as a senior bookkeeper at [[ORGANIZATION|Teller and Boyd Accounting]] and plans to continue part time.
+Former smoker, quit 20 years ago, 8 pack-years. Two glasses of wine per week.
+They live at [[ADDRESS|316 Orchard Hill Road, Burlington, VT 05401]].
+Her best friend [[PERSON|Joy]] drives her to appointments on Thursdays.
+
+REVIEW OF SYSTEMS
+Constitutional: fatigue only
+Respiratory: negative
+Cardiac: negative
+Musculoskeletal: mild joint aches, chronic
+Psychiatric: anxious about the diagnosis, sleeping poorly
+
+PHYSICAL EXAMINATION
+Vitals: BP 138/84, HR 72, temperature 36.7 C, weight 71.2 kg, height 165 cm
+ECOG performance status 0
+Breast: left upper outer quadrant mass 2.5 cm, mobile. Right breast normal.
+Axilla: one palpable firm left axillary node, 1.5 cm.
+No supraclavicular or cervical adenopathy.
+Lungs clear. Heart regular. Abdomen soft, no hepatomegaly.
+
+PATHOLOGY AND DATA
+Specimen: left breast core biopsy and left axillary node biopsy
+Oncotype DX recurrence score ordered on the core specimen, pending
+Hemoglobin 12.9 g/dL, white count 6.4 K/uL, platelets 268 K/uL, creatinine 0.8 mg/dL
+Alkaline phosphatase and liver enzymes normal
+Echocardiogram ejection fraction 62 percent
+
+ASSESSMENT
+58-year-old woman with clinical stage IIB, estrogen receptor positive, HER2 negative invasive ductal carcinoma of the left breast with a positive axillary node.
+Final treatment depends on the Oncotype DX result.
+If the score is 25 or higher, neoadjuvant chemotherapy with docetaxel and cyclophosphamide is favored.
+If it is lower, surgery first followed by endocrine therapy with an aromatase inhibitor.
+
+PLAN
+1. Genetic counseling and germline testing this week.
+2. Return visit with results in 10 days on [[DATE|12/10/2026]].
+3. Present at the multidisciplinary tumor board on Thursday.
+4. Social work referral for financial counseling and transportation support.
+5. Fertility is not a concern. Bone density scan before an aromatase inhibitor.
+6. Questions can be directed to the oncology nurse navigator at [[PHONE|(802) 555-0148]].
+
+I spent 60 minutes with the patient and her husband, more than half in counseling.
+Dr. [[PERSON|Imelda Strauss]], Medical Oncology
+NPI [[LICENSE_NUMBER|1757491182]]
+Electronically signed [[DATE|11/30/2026]] 17:05
+cc: Dr. [[PERSON|Gentry]]; Dr. [[PERSON|Stephen Adeleke]], radiation oncology

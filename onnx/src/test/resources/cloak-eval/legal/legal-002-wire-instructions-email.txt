@@ -1,0 +1,6 @@
+# id: legal-002 | kind: wire instructions email | language: en | difficulty: easy
+Subject: Settlement funds - wire instructions
+Please wire the Settlement Payment of $85,000.00 to the trust account below.
+Beneficiary: [[ORGANIZATION|Ostrander Hale LLP]] IOLTA Trust Account
+Bank: [[ORGANIZATION|Summit Ridge Bank]], ABA routing [[ROUTING_NUMBER|021000021]], account [[ACCOUNT_NUMBER|4417209983]]
+Reference: matter [[CASE_NUMBER|24-CV-01877]]. Call [[PERSON|Tomas Ibarra]] at [[PHONE|(617) 555-0188]] to verify before sending.

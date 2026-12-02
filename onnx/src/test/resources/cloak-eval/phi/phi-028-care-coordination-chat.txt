@@ -1,0 +1,18 @@
+# id: phi-028 | kind: care-coordination chat | language: en | difficulty: hard
+SNF transfer huddle thread, 3 North
+[08:12] [[PERSON|Dana]]: [[PERSON|robert lindgren]] in 312 goes to [[ORGANIZATION|Oakmont Skilled Nursing]] today, right?
+[08:13] [[PERSON|Priya]]: yes. [[PERSON|Bobby]]'s wife [[PERSON|Sue]] signed the consent yesterday, cell is [[PHONE|801-555-0152]]
+[08:15] [[PERSON|Dana]]: do we have his member number for the transfer form?
+[08:15] [[PERSON|Priya]]: [[HEALTH_PLAN_ID|CHP5517220803]], plan is [[ORGANIZATION|Cascadia Health Plan]]
+[08:16] [[PERSON|Dana]]: and the form wants his birthday
+[08:17] [[PERSON|Priya]]: [[DATE|2/17/1948]], chart [[MEDICAL_RECORD_NUMBER|6620941]]
+[08:20] [[PERSON|Marcus]]: transport is booked with [[ORGANIZATION|Wheelhouse Medical Transport]] for 2pm. pickup from the 3N bay, drop at [[ADDRESS|640 Birch Hollow Road, Provo, UT 84604]]
+[08:21] [[PERSON|Dana]]: did [[PERSON|Bobby]] eat? he was NPO for the swallow study
+[08:22] [[PERSON|Priya]]: passed the swallow study, mechanical soft diet, thin liquids ok. PT cleared him for a rolling walker
+[08:24] [[PERSON|Marcus]]: his daughter [[PERSON|Linnea]] wants a call before he leaves. [[PHONE|385-555-0176]]
+[08:25] [[PERSON|Dana]]: will do. also need the med rec to include the apixaban dose change, 5 mg to 2.5 mg
+[08:26] [[PERSON|Priya]]: done, and the discharge summary goes by fax to [[ORGANIZATION|Oakmont]] at [[PHONE|801-555-0199]]
+[08:28] [[PERSON|Dana]]: allergy band is on? he reacted to codeine last admission
+[08:28] [[PERSON|Priya]]: yes, red band on the left wrist
+[08:29] [[PERSON|Marcus]]: i'll put the [[ORGANIZATION|Oakmont]] nurse line in the packet too
+[08:30] [[PERSON|Marcus]]: perfect. i'll update the board. thanks team

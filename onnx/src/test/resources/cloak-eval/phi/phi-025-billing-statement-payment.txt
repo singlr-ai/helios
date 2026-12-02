@@ -1,0 +1,24 @@
+# id: phi-025 | kind: billing statement | language: en | difficulty: medium
+[[ORGANIZATION|Bayfront Regional Medical Group]]
+PATIENT STATEMENT
+Statement date: [[DATE|11/20/2026]]          Payment due: [[DATE|12/20/2026]]
+Account number: [[ACCOUNT_NUMBER|PA-00418267]]
+Guarantor: [[PERSON|Rosalind Kapoor]]
+[[ADDRESS|902 Heron Point Road, Savannah, GA 31401]]
+
+Patient: [[PERSON|Arjun Kapoor]]
+Date of service   Description                       Charges     Insurance   Adjustments   Balance
+[[DATE|10/12/2026]]        Emergency visit level 4 99284     $1,820.00   $1,105.30   $412.70       $302.00
+[[DATE|10/12/2026]]        Ankle x-ray 73610                 $215.00     $140.10     $54.90        $20.00
+Total balance due                                                                         $322.00
+
+Dear Ms. [[PERSON|Kapoor]], this balance is your share after your plan, Medicaid secondary, and our financial assistance review. Interest is not charged on this account.
+
+HOW TO PAY
+Online: [[URL|https://pay.bayfrontmedgroup.example/statement]] (you will need your account number)
+Phone: [[PHONE|1-888-555-0145]], weekdays 8 AM to 6 PM
+Card on file: [[PAYMENT_CARD|5555 5555 5555 4444]]
+Automatic bank draft (authorization on file for [[PERSON|Rosalind Kapoor]]): routing [[ROUTING_NUMBER|021000021]], account [[ACCOUNT_NUMBER|4400187739]]
+Checks payable to [[ORGANIZATION|Bayfront Regional Medical Group]]. Provider group tax ID [[TAX_ID|58-2291746]].
+
+This statement is not a collection notice. Under the No Surprises Act you have the right to a good faith estimate.

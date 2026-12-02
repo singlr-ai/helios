@@ -117,7 +117,9 @@ public final class BoundedProcess implements AutoCloseable {
    * and its descendants are killed when the timeout elapses or {@code cancellation} fires, and on
    * every exception while waiting; a killed tree still alive after {@link #GRACE} is killed
    * forcibly. A stream cut at the cap, or still open after the grace, ends in a truncation marker
-   * and loses its trailing part of a secret registered in the builder's registry.
+   * and loses its trailing part of a secret registered in the builder's registry; so does, without
+   * the marker, each stream of a child this call killed, which may have died in the middle of
+   * writing one.
    *
    * @param cancellation the call's token; firing it kills the child
    * @return the exit code, or {@code -1} for a child this call killed, the captured output and
@@ -144,7 +146,7 @@ public final class BoundedProcess implements AutoCloseable {
       stdoutSink.awaitEnd(deadline);
       stderrSink.awaitEnd(deadline);
       settled = true;
-      return outcome(killed ? -1 : process.exitValue(), timedOut);
+      return outcome(killed, timedOut);
     } catch (InterruptedException e) {
       Thread.currentThread().interrupt();
       throw e;
@@ -156,12 +158,12 @@ public final class BoundedProcess implements AutoCloseable {
     }
   }
 
-  private ProcessOutcome outcome(int exitCode, boolean timedOut) {
+  private ProcessOutcome outcome(boolean killed, boolean timedOut) {
     var redactor = secrets.redactor();
     return new ProcessOutcome(
-        exitCode,
-        stdoutSink.bytes(redactor),
-        stderrSink.bytes(redactor),
+        killed ? -1 : process.exitValue(),
+        stdoutSink.bytes(redactor, killed),
+        stderrSink.bytes(redactor, killed),
         timedOut,
         stdoutSink.truncated(),
         stderrSink.truncated(),

@@ -1,0 +1,19 @@
+# id: legal-025 | kind: separation agreement | language: en | difficulty: hard
+CONFIDENTIAL SEPARATION AND RELEASE AGREEMENT
+
+Between [[ORGANIZATION|Tamarind Data Systems, Inc.]] ("[[ORGANIZATION|Tamarind]]") and [[PERSON|Olga Petrov]] ("Employee").
+Employee's SSN on file: [[SSN|457-55-5462]]. Her last day of employment was [[DATE|October 31, 2026]].
+
+1. Severance. [[ORGANIZATION|Tamarind]] will pay Employee twelve weeks of base salary, less withholding, in the amount of $31,200.00.
+2. Release. Employee releases [[ORGANIZATION|Tamarind]] from all claims, including under Title VII and the Age Discrimination in Employment Act. Employee has 21 days to consider this Agreement and 7 days to revoke it.
+3. Return of property. Employee shall return laptop serial no. [[DEVICE_ID|C02XK19QJGH5]] to the Company.
+4. Payment by direct deposit: routing [[ROUTING_NUMBER|021000021]], account [[ACCOUNT_NUMBER|5520044187]].
+5. References. Inquiries go to [[PERSON|Chidi Okafor]] at [[EMAIL|okafor@tamarinddata.example]].
+Signed: [[PERSON|Olga Petrov]], [[DATE|November 8, 2026]]. For [[ORGANIZATION|Tamarind]]: [[PERSON|Chidi Okafor]], [[DATE|November 9, 2026]].
+
+6. Confidentiality. [[PERSON|Olga Petrov]] shall keep this Agreement and its terms confidential.
+7. Non-disparagement. Neither party shall make disparaging statements about the other.
+8. COBRA. [[ORGANIZATION|Tamarind]] shall pay health plan premiums under group policy [[HEALTH_PLAN_ID|TDS-55012-A]] for three months.
+9. Governing law. The laws of the State of California govern this Agreement.
+10. Entire agreement. This is the entire agreement and replaces all prior understandings.
+11. Notices. Notices to Employee go to [[ADDRESS|2214 Cypress Street, Oakland, CA 94607]].

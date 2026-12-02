@@ -1,0 +1,4 @@
+# id: phi-008 | kind: support ticket | language: en | difficulty: medium
+Ticket ENG-2291: portal login failures for one user (priority P3)
+Log excerpt: 08:14:22 WARN auth failed user=[[EMAIL|marcus.bellweather@example.org]] ip=[[IP_ADDRESS|203.0.113.54]] reason=bad_password attempts=6
+Log excerpt: 08:14:41 INFO account locked, support contacted [[PERSON|Marcus Bellweather]] at [[PHONE|720-555-0149]]; unlock sent to the same address. Root cause: stale session cache in release 4.12.

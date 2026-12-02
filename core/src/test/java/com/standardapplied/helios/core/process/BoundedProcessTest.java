@@ -178,6 +178,55 @@ class BoundedProcessTest {
     assertEquals(Map.of("TOKEN", 1), redacted.counts());
   }
 
+  /** A child that has written the start of a secret to both streams, then waits to be killed. */
+  private static BoundedProcess.Builder midSecret(SecretRegistry secrets, Path written) {
+    secrets.register("API_KEY", "sk-test-0123456789abcdef");
+    return bash("printf 'token sk-test-0123'; printf 'err sk-te' >&2; touch '%s'; exec sleep 600"
+            .formatted(written))
+        .withSecretRegistry(secrets);
+  }
+
+  @Test
+  void aChildKilledAtItsTimeoutInTheMiddleOfASecretLeavesNoPartOfIt(@TempDir Path tmp)
+      throws Exception {
+    var written = tmp.resolve("written");
+    try (var process = midSecret(new SecretRegistry(), written).withTimeout(SHORT).start()) {
+      process.stdin().close();
+      Await.until("the child to have written", () -> Files.exists(written));
+
+      var outcome = process.await(new CancellationToken());
+
+      assertTrue(outcome.timedOut());
+      assertEquals("token ", text(outcome.stdout()));
+      assertEquals("err ", text(outcome.stderr()));
+      assertFalse(outcome.stdoutTruncated());
+    }
+  }
+
+  @Test
+  void aCancelledChildInTheMiddleOfASecretLeavesNoPartOfIt(@TempDir Path tmp) throws Exception {
+    var written = tmp.resolve("written");
+    try (var process = midSecret(new SecretRegistry(), written).start()) {
+      process.stdin().close();
+      Await.until("the child to have written", () -> Files.exists(written));
+      var token = new CancellationToken();
+      var outcome = CompletableFuture.supplyAsync(() -> awaitUnchecked(process, token));
+
+      token.cancel("test");
+
+      assertEquals("token ", text(Await.value("the cancelled await", outcome).stdout()));
+    }
+  }
+
+  @Test
+  void aChildThatExitsOnItsOwnKeepsOutputEndingLikeTheStartOfASecret() throws Exception {
+    var secrets = new SecretRegistry();
+    secrets.register("API_KEY", "sk-test-0123456789abcdef");
+    var outcome = run(bash("printf 'see task'").withSecretRegistry(secrets));
+
+    assertEquals("see task", text(outcome.stdout()));
+  }
+
   @Test
   void timeoutKillsTheProcess() throws Exception {
     var outcome = run(bash("exec sleep 600").withTimeout(SHORT));

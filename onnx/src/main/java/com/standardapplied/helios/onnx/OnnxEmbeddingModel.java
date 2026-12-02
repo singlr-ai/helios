@@ -53,10 +53,10 @@ public final class OnnxEmbeddingModel implements EmbeddingModel {
       var tokenizerPath = files.tokenizer();
 
       if (!modelPath.toFile().exists()) {
-        throw new OnnxEmbeddingException("ONNX model file not found: %s".formatted(modelPath));
+        throw new OnnxModelException("ONNX model file not found: %s".formatted(modelPath));
       }
       if (!tokenizerPath.toFile().exists()) {
-        throw new OnnxEmbeddingException("Tokenizer file not found: %s".formatted(tokenizerPath));
+        throw new OnnxModelException("Tokenizer file not found: %s".formatted(tokenizerPath));
       }
 
       var nativeModel = NativeModel.open(spec, tokenizerPath, modelPath);
@@ -66,11 +66,11 @@ public final class OnnxEmbeddingModel implements EmbeddingModel {
               .formatted(spec.embeddingDimension()));
 
       return new OnnxEmbeddingModel(modelName, spec, nativeModel);
-    } catch (OnnxEmbeddingException e) {
+    } catch (OnnxModelException e) {
       throw e;
     } catch (IOException | OrtException e) {
       LOGGER.log(Level.SEVERE, "Failed to initialize ONNX embedding model", e);
-      throw new OnnxEmbeddingException(
+      throw new OnnxModelException(
           "Failed to initialize ONNX embedding model: %s".formatted(e.getMessage()), e);
     }
   }
