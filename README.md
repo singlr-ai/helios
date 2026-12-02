@@ -39,7 +39,7 @@ Each jar is published on its own; most applications want `helios-session` and on
 
 ```xml
 <properties>
-  <helios.version>3.1.5</helios.version>
+  <helios.version>3.1.6</helios.version>
 </properties>
 
 <dependency>
