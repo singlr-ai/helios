@@ -15,7 +15,7 @@ final class OpenAIFixture {
 
   static Model createModel() {
     var config = ModelConfig.newBuilder().withApiKey("test-key").build();
-    return createModel(OpenAIModelId.GPT_4O, config);
+    return createModel(OpenAIModelId.GPT_6_LUNA, config);
   }
 
   static Model createModel(OpenAIModelId modelId, ModelConfig config) {
@@ -27,7 +27,8 @@ final class OpenAIFixture {
   }
 
   static OpenAIRequestBuilder requests() {
-    return requests(OpenAIModelId.GPT_4O, ModelConfig.newBuilder().withApiKey("test-key").build());
+    return requests(
+        OpenAIModelId.GPT_6_LUNA, ModelConfig.newBuilder().withApiKey("test-key").build());
   }
 
   /** The request for a one-message conversation with {@code wireModelId} under {@code config}. */

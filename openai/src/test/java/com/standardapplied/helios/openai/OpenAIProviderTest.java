@@ -35,26 +35,6 @@ class OpenAIProviderTest {
   }
 
   @Test
-  void supportsGpt4o() {
-    assertTrue(provider.supports("gpt-4o"));
-  }
-
-  @Test
-  void supportsGpt4oMini() {
-    assertTrue(provider.supports("gpt-4o-mini"));
-  }
-
-  @Test
-  void supportsGpt41() {
-    assertTrue(provider.supports("gpt-4.1"));
-  }
-
-  @Test
-  void supportsGpt41Mini() {
-    assertTrue(provider.supports("gpt-4.1-mini"));
-  }
-
-  @Test
   void supportsGpt54() {
     assertTrue(provider.supports("gpt-5.4"));
   }
@@ -73,13 +53,20 @@ class OpenAIProviderTest {
   }
 
   @Test
-  void supportsO3() {
-    assertTrue(provider.supports("o3"));
-  }
-
-  @Test
-  void supportsO4Mini() {
-    assertTrue(provider.supports("o4-mini"));
+  void doesNotSupportARemovedModel() {
+    for (var id :
+        List.of(
+            "gpt-5.6",
+            "gpt-5.4-nano",
+            "gpt-4.1",
+            "gpt-4.1-mini",
+            "gpt-4.1-nano",
+            "gpt-4o",
+            "gpt-4o-mini",
+            "o3",
+            "o4-mini")) {
+      assertFalse(provider.supports(id), id);
+    }
   }
 
   @Test
@@ -100,10 +87,10 @@ class OpenAIProviderTest {
   @Test
   void createReturnsModel() {
     var config = ModelConfig.newBuilder().withApiKey("test-key").build();
-    var model = provider.create("gpt-4o", config);
+    var model = provider.create("gpt-6-luna", config);
     assertNotNull(model);
     assertInstanceOf(StreamingModel.class, model);
-    assertEquals("gpt-4o", model.id());
+    assertEquals("gpt-6-luna", model.id());
   }
 
   @Test

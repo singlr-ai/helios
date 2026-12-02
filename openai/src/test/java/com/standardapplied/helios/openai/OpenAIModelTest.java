@@ -42,46 +42,48 @@ class OpenAIModelTest extends BoundedErrorBodyContract {
 
   @Test
   void constructorRequiresConfig() {
-    assertThrows(IllegalArgumentException.class, () -> createModel(OpenAIModelId.GPT_4O, null));
+    assertThrows(IllegalArgumentException.class, () -> createModel(OpenAIModelId.GPT_6_LUNA, null));
   }
 
   @Test
   void constructorRequiresApiKey() {
     var config = ModelConfig.newBuilder().build();
-    assertThrows(IllegalArgumentException.class, () -> createModel(OpenAIModelId.GPT_4O, config));
+    assertThrows(
+        IllegalArgumentException.class, () -> createModel(OpenAIModelId.GPT_6_LUNA, config));
   }
 
   @Test
   void constructorRequiresNonBlankApiKey() {
     var config = ModelConfig.newBuilder().withApiKey("   ").build();
-    assertThrows(IllegalArgumentException.class, () -> createModel(OpenAIModelId.GPT_4O, config));
+    assertThrows(
+        IllegalArgumentException.class, () -> createModel(OpenAIModelId.GPT_6_LUNA, config));
   }
 
   @Test
   void idReturnsModelId() {
     var config = ModelConfig.newBuilder().withApiKey("test-key").build();
-    var model = createModel(OpenAIModelId.GPT_4O, config);
-    assertEquals("gpt-4o", model.id());
+    var model = createModel(OpenAIModelId.GPT_6_LUNA, config);
+    assertEquals("gpt-6-luna", model.id());
   }
 
   @Test
   void providerReturnsOpenai() {
     var config = ModelConfig.newBuilder().withApiKey("test-key").build();
-    var model = createModel(OpenAIModelId.GPT_4O, config);
+    var model = createModel(OpenAIModelId.GPT_6_LUNA, config);
     assertEquals("openai", model.provider());
   }
 
   @Test
   void contextWindowReturnsModelValue() {
     var config = ModelConfig.newBuilder().withApiKey("test-key").build();
-    var model = createModel(OpenAIModelId.GPT_4O, config);
-    assertEquals(128_000, model.contextWindow());
+    var model = createModel(OpenAIModelId.GPT_5_4_MINI, config);
+    assertEquals(400_000, model.contextWindow());
   }
 
   @Test
   void contextWindowConfigOverrideWins() {
     var config = ModelConfig.newBuilder().withApiKey("test-key").withContextWindow(64_000).build();
-    var model = createModel(OpenAIModelId.GPT_4O, config);
+    var model = createModel(OpenAIModelId.GPT_6_LUNA, config);
     assertEquals(64_000, model.contextWindow());
   }
 
@@ -98,7 +100,7 @@ class OpenAIModelTest extends BoundedErrorBodyContract {
 
     var ex =
         assertThrows(
-            IllegalArgumentException.class, () -> createModel(OpenAIModelId.GPT_5_6, config));
+            IllegalArgumentException.class, () -> createModel(OpenAIModelId.GPT_5_6_SOL, config));
     assertTrue(ex.getMessage().contains("webSearch"));
   }
 
@@ -108,7 +110,7 @@ class OpenAIModelTest extends BoundedErrorBodyContract {
 
     var ex =
         assertThrows(
-            IllegalArgumentException.class, () -> createModel(OpenAIModelId.GPT_5_6, config));
+            IllegalArgumentException.class, () -> createModel(OpenAIModelId.GPT_5_6_SOL, config));
     assertTrue(ex.getMessage().contains("webFetch"));
   }
 
@@ -224,8 +226,8 @@ class OpenAIModelTest extends BoundedErrorBodyContract {
   @Test
   void constructorAllowsBlankApiKeyWhenBaseUrlSet() {
     var config = ModelConfig.newBuilder().withBaseUrl("https://proxy.example/v1/responses").build();
-    try (var model = createModel(OpenAIModelId.GPT_4O, config)) {
-      assertEquals(OpenAIModelId.GPT_4O.id(), model.id());
+    try (var model = createModel(OpenAIModelId.GPT_6_LUNA, config)) {
+      assertEquals(OpenAIModelId.GPT_6_LUNA.id(), model.id());
     }
     var httpRequest = streams(config).httpRequest("{}");
     assertTrue(httpRequest.headers().firstValue("Authorization").isEmpty());
@@ -234,7 +236,8 @@ class OpenAIModelTest extends BoundedErrorBodyContract {
   @Test
   void constructorStillRequiresApiKeyWhenBaseUrlIsNull() {
     var config = ModelConfig.newBuilder().build();
-    assertThrows(IllegalArgumentException.class, () -> createModel(OpenAIModelId.GPT_4O, config));
+    assertThrows(
+        IllegalArgumentException.class, () -> createModel(OpenAIModelId.GPT_6_LUNA, config));
   }
 
   @Test
@@ -265,7 +268,7 @@ class OpenAIModelTest extends BoundedErrorBodyContract {
   @Test
   void modelUsableInTryWithResources() {
     try (var model = createModel()) {
-      assertEquals(OpenAIModelId.GPT_4O.id(), model.id());
+      assertEquals(OpenAIModelId.GPT_6_LUNA.id(), model.id());
     }
   }
 }

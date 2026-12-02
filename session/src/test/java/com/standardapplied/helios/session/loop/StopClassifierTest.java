@@ -524,6 +524,23 @@ final class StopClassifierTest {
     assertTrue(ets.error().cause().message().contains("Connection reset"));
   }
 
+  @Test
+  void transientStreamTerminalCarriesTheFailuresRetryAfterOrNone() {
+    var asked =
+        new TransientStreamException(
+            "busy", null, "anthropic", Optional.of(Duration.ofSeconds(45)));
+    var none = new TransientStreamException("reset", null, "anthropic");
+
+    assertEquals(
+        Optional.of(Duration.ofSeconds(45)),
+        assertInstanceOf(ResultMessage.ErrorTransientStream.class, classifyError(asked, 1, ""))
+            .retryAfter());
+    assertEquals(
+        Optional.empty(),
+        assertInstanceOf(ResultMessage.ErrorTransientStream.class, classifyError(none, 1, ""))
+            .retryAfter());
+  }
+
   // ── ERROR branch: arbitrary throwable preserves the cause chain ───────────
 
   @Test

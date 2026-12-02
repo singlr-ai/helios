@@ -8,6 +8,7 @@ import com.standardapplied.helios.core.common.CostEstimate;
 import com.standardapplied.helios.core.model.Message;
 import com.standardapplied.helios.core.model.Model;
 import com.standardapplied.helios.core.model.ModelConfig;
+import com.standardapplied.helios.core.schema.OutputSchema;
 import com.standardapplied.helios.session.AgentSession;
 import com.standardapplied.helios.session.ContextCompactor;
 import com.standardapplied.helios.session.QueryEvent;
@@ -16,6 +17,7 @@ import com.standardapplied.helios.session.SessionLimits;
 import com.standardapplied.helios.session.SessionOptions;
 import com.standardapplied.helios.session.SessionPresets;
 import com.standardapplied.helios.session.Skill;
+import com.standardapplied.helios.session.StructuredResult;
 import com.standardapplied.helios.session.Subagent;
 import com.standardapplied.helios.session.SummarizingCompactor;
 import com.standardapplied.helios.session.UserMessage;
@@ -63,6 +65,21 @@ final class QuickStarts {
       var answer = session.send("Which classes form the session's public API?").join();
       var followUp = session.send("Which of them does a chat application need?").join();
       System.out.println(answer + "\n" + followUp);
+    }
+  }
+
+  static void typedAnswer(AgentSession session) {
+    record Verdict(String label, double confidence) {}
+
+    var result =
+        session.runStructured(UserMessage.text("Rate the draft."), OutputSchema.of(Verdict.class));
+    System.out.println(result.terminal().runId() + " cost " + result.terminal().cost());
+    switch (result) {
+      case StructuredResult.Parsed<Verdict> parsed -> System.out.println(parsed.value().label());
+      case StructuredResult.Unparsed<Verdict> unparsed ->
+          System.err.println("answer did not parse: " + unparsed.failure().errors());
+      case StructuredResult.Ended<Verdict> ended ->
+          System.err.println("run ended " + ended.terminal().getClass().getSimpleName());
     }
   }
 

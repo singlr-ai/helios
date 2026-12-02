@@ -46,8 +46,6 @@ class GeminiProviderTest {
 
   @Test
   void supportsSupportedModels() {
-    assertTrue(provider.supports("gemini-3.6-flash"));
-    assertTrue(provider.supports("gemini-3.7-flash"));
     assertTrue(provider.supports("gemini-3.8-flash"));
     assertTrue(provider.supports("gemini-4-argon"));
     assertTrue(provider.supports("gemini-4-carbon"));
@@ -92,9 +90,8 @@ class GeminiProviderTest {
         assertThrows(IllegalArgumentException.class, () -> provider.create("gpt-4", config));
 
     assertEquals(
-        "Unsupported model: gpt-4. Supported models: gemini-3.6-flash, gemini-3.7-flash,"
-            + " gemini-3.8-flash, gemini-4-argon, gemini-4-carbon, gemini-4-neon,"
-            + " gemini-4-hydrogen",
+        "Unsupported model: gpt-4. Supported models: gemini-3.8-flash, gemini-4-argon,"
+            + " gemini-4-carbon, gemini-4-neon, gemini-4-hydrogen",
         exception.getMessage());
   }
 
@@ -105,7 +102,9 @@ class GeminiProviderTest {
         "3.1-pro-preview",
         "3.1-flash-lite",
         "3.5-flash",
-        "3.5-flash-lite"
+        "3.5-flash-lite",
+        "3.6-flash",
+        "3.7-flash"
       })
   void aRemovedModelIsRejectedNamingItAndTheSupportedModels(String version) {
     var removed = "gemini-" + version;
@@ -118,8 +117,8 @@ class GeminiProviderTest {
     assertEquals(
         "Unsupported model: "
             + removed
-            + ". Supported models: gemini-3.6-flash, gemini-3.7-flash, gemini-3.8-flash,"
-            + " gemini-4-argon, gemini-4-carbon, gemini-4-neon, gemini-4-hydrogen",
+            + ". Supported models: gemini-3.8-flash, gemini-4-argon, gemini-4-carbon,"
+            + " gemini-4-neon, gemini-4-hydrogen",
         exception.getMessage());
   }
 

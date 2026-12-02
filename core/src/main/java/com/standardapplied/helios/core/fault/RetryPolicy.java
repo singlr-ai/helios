@@ -5,9 +5,11 @@
 
 package com.standardapplied.helios.core.fault;
 
+import com.standardapplied.helios.core.model.TransientStreamException;
 import java.time.Duration;
 import java.util.HashSet;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.Callable;
 import java.util.function.Predicate;
@@ -15,7 +17,10 @@ import java.util.function.Predicate;
 /**
  * Policy for retrying failed operations with configurable backoff.
  *
- * <p>Supports configurable max attempts, backoff strategy, jitter, and exception filtering.
+ * <p>Supports configurable max attempts, backoff strategy, jitter, and exception filtering. A
+ * failure that is a {@link TransientStreamException} carrying a {@link
+ * TransientStreamException#retryAfter() retryAfter} is waited out for that long, capped by {@link
+ * Backoff#maxDelay()} and without jitter; any other failure waits the backoff's delay.
  *
  * @param maxAttempts maximum number of attempts (including the initial attempt)
  * @param backoff strategy for calculating delay between retries
@@ -78,7 +83,7 @@ public record RetryPolicy(
         if (!shouldRetry(t) || attempt == maxAttempts) {
           break;
         }
-        pause(attempt);
+        pause(attempt, t);
       }
     }
 
@@ -95,9 +100,17 @@ public record RetryPolicy(
     }
   }
 
-  private void pause(int attempt) throws InterruptedException {
+  Duration pauseFor(int attempt, Exception failure) {
+    var requested =
+        failure instanceof TransientStreamException stream
+            ? stream.retryAfter()
+            : Optional.<Duration>empty();
+    return backoff.delay(attempt, jitter, requested);
+  }
+
+  private void pause(int attempt, Exception failure) throws InterruptedException {
     try {
-      Thread.sleep(backoff.delay(attempt, jitter).toMillis());
+      Thread.sleep(pauseFor(attempt, failure).toMillis());
     } catch (InterruptedException ie) {
       Thread.currentThread().interrupt();
       throw ie;

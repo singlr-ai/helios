@@ -11,7 +11,6 @@ import com.standardapplied.helios.core.test.Golden;
 import com.standardapplied.helios.core.test.ModelHarness;
 import com.standardapplied.helios.core.tool.Tool;
 import java.net.URI;
-import java.util.EnumSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -49,13 +48,13 @@ class OpenAIRequestSnapshotTest {
       snapshot(
           id.id() + " absent tools", modelAt(id, config(builder -> builder, null)), withTools());
     }
-    for (var id : EnumSet.range(OpenAIModelId.GPT_6_ASTRA, OpenAIModelId.GPT_5_4_NANO)) {
+    for (var id : OpenAIModelId.values()) {
       snapshot(
           id.id() + " medium summary tools",
           modelAt(id, config(builder -> builder, MEDIUM)),
           withTools());
     }
-    var model = OpenAIModelId.GPT_5_6;
+    var model = OpenAIModelId.GPT_5_6_SOL;
     snapshot("schema", modelAt(model, config(builder -> builder, MEDIUM)), withSchema(List.of()));
     snapshot(
         "schema and tools",
@@ -64,7 +63,7 @@ class OpenAIRequestSnapshotTest {
     snapshot(
         "generation settings",
         modelAt(
-            OpenAIModelId.GPT_4_1,
+            OpenAIModelId.GPT_6_LUNA,
             config(
                 builder ->
                     builder

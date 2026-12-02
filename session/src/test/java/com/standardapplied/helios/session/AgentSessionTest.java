@@ -83,7 +83,7 @@ final class AgentSessionTest {
     }
 
     @Override
-    public <T> T runBlocking(UserMessage message, OutputSchema<T> schema) {
+    public <T> StructuredResult<T> runStructured(UserMessage message, OutputSchema<T> schema) {
       throw new UnsupportedOperationException("not exercised by these interface-level tests");
     }
   }

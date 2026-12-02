@@ -17,6 +17,8 @@ import java.time.Duration;
 import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
+import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.node.ObjectNode;
 
 final class ResultMessageTest {
 
@@ -240,7 +242,8 @@ final class ResultMessageTest {
   void errorTransientStreamConstructsAndExposesFields() {
     var err = SerializedError.of("kind", "msg");
     var r =
-        new ResultMessage.ErrorTransientStream(SID, "run-1", "anthropic", 3, err, USAGE, COST, DUR);
+        new ResultMessage.ErrorTransientStream(
+            SID, "run-1", "anthropic", 3, err, Optional.empty(), USAGE, COST, DUR);
     assertEquals("anthropic", r.providerName());
     assertEquals(3, r.attemptsMade());
     assertSame(err, r.error());
@@ -254,7 +257,7 @@ final class ResultMessageTest {
             NullPointerException.class,
             () ->
                 new ResultMessage.ErrorTransientStream(
-                    SID, "run-1", null, 1, err, USAGE, COST, DUR));
+                    SID, "run-1", null, 1, err, Optional.empty(), USAGE, COST, DUR));
     assertEquals("providerName must not be null", ex.getMessage());
   }
 
@@ -266,7 +269,7 @@ final class ResultMessageTest {
             IllegalArgumentException.class,
             () ->
                 new ResultMessage.ErrorTransientStream(
-                    SID, "run-1", "  ", 1, err, USAGE, COST, DUR));
+                    SID, "run-1", "  ", 1, err, Optional.empty(), USAGE, COST, DUR));
     assertEquals("providerName must not be blank", ex.getMessage());
   }
 
@@ -278,7 +281,7 @@ final class ResultMessageTest {
             IllegalArgumentException.class,
             () ->
                 new ResultMessage.ErrorTransientStream(
-                    SID, "run-1", "anthropic", 0, err, USAGE, COST, DUR));
+                    SID, "run-1", "anthropic", 0, err, Optional.empty(), USAGE, COST, DUR));
     assertEquals("attemptsMade must be >= 1, got 0", ex.getMessage());
   }
 
@@ -289,8 +292,92 @@ final class ResultMessageTest {
             NullPointerException.class,
             () ->
                 new ResultMessage.ErrorTransientStream(
-                    SID, "run-1", "anthropic", 1, null, USAGE, COST, DUR));
+                    SID, "run-1", "anthropic", 1, null, Optional.empty(), USAGE, COST, DUR));
     assertEquals("error must not be null", ex.getMessage());
+  }
+
+  @Test
+  void errorTransientStreamCarriesRetryAfterThroughRedaction() {
+    var carrying = SerializedError.of(new IllegalStateException("internal detail"));
+    var terminal =
+        new ResultMessage.ErrorTransientStream(
+            SID,
+            "run-1",
+            "anthropic",
+            2,
+            carrying,
+            Optional.of(Duration.ofSeconds(30)),
+            USAGE,
+            COST,
+            DUR);
+    var redacted = (ResultMessage.ErrorTransientStream) terminal.withoutStackTraces();
+    assertEquals(Optional.of(Duration.ofSeconds(30)), redacted.retryAfter());
+    assertEquals(List.of(), redacted.error().stackTrace());
+  }
+
+  @Test
+  void errorTransientStreamRejectsNullRetryAfter() {
+    var err = SerializedError.of("kind", "msg");
+    var ex =
+        assertThrows(
+            NullPointerException.class,
+            () ->
+                new ResultMessage.ErrorTransientStream(
+                    SID, "run-1", "anthropic", 1, err, null, USAGE, COST, DUR));
+    assertEquals("retryAfter must not be null", ex.getMessage());
+  }
+
+  @Test
+  void errorTransientStreamRejectsNegativeRetryAfter() {
+    var err = SerializedError.of("kind", "msg");
+    var ex =
+        assertThrows(
+            IllegalArgumentException.class,
+            () ->
+                new ResultMessage.ErrorTransientStream(
+                    SID,
+                    "run-1",
+                    "anthropic",
+                    1,
+                    err,
+                    Optional.of(Duration.ofSeconds(-1)),
+                    USAGE,
+                    COST,
+                    DUR));
+    assertEquals("retryAfter must not be negative, got PT-1S", ex.getMessage());
+  }
+
+  @Test
+  void errorTransientStreamRoundTripsThroughJsonAndReadsOldJsonAsEmpty() {
+    var mapper = JsonMapper.builder().build();
+    var err = SerializedError.of("kind", "msg");
+    var waited =
+        new ResultMessage.ErrorTransientStream(
+            SID,
+            "run-1",
+            "anthropic",
+            2,
+            err,
+            Optional.of(Duration.ofMillis(2500)),
+            USAGE,
+            COST,
+            DUR);
+    var none =
+        new ResultMessage.ErrorTransientStream(
+            SID, "run-1", "anthropic", 2, err, Optional.empty(), USAGE, COST, DUR);
+
+    assertEquals(
+        waited,
+        mapper.readValue(
+            mapper.writeValueAsString(waited), ResultMessage.ErrorTransientStream.class));
+    assertEquals(
+        none,
+        mapper.readValue(
+            mapper.writeValueAsString(none), ResultMessage.ErrorTransientStream.class));
+
+    var written = (ObjectNode) mapper.readTree(mapper.writeValueAsString(none));
+    written.remove("retryAfter");
+    assertEquals(none, mapper.treeToValue(written, ResultMessage.ErrorTransientStream.class));
   }
 
   @Test
@@ -299,7 +386,7 @@ final class ResultMessageTest {
     assertTrue(carrying.stackTrace().size() > 0, "test precondition");
     var terminal =
         new ResultMessage.ErrorTransientStream(
-            SID, "run-1", "anthropic", 2, carrying, USAGE, COST, DUR);
+            SID, "run-1", "anthropic", 2, carrying, Optional.empty(), USAGE, COST, DUR);
     var redacted = terminal.withoutStackTraces();
     var ets = (ResultMessage.ErrorTransientStream) redacted;
     assertEquals("anthropic", ets.providerName());
@@ -312,7 +399,7 @@ final class ResultMessageTest {
     var clean = SerializedError.of("kind", "msg");
     var terminal =
         new ResultMessage.ErrorTransientStream(
-            SID, "run-1", "anthropic", 1, clean, USAGE, COST, DUR);
+            SID, "run-1", "anthropic", 1, clean, Optional.empty(), USAGE, COST, DUR);
     assertSame(terminal, terminal.withoutStackTraces());
   }
 
@@ -397,7 +484,15 @@ final class ResultMessageTest {
             new ResultMessage.ErrorDuringExecution(
                 SID, "run-1", SerializedError.of("kind", "msg"), USAGE, COST, DUR),
             new ResultMessage.ErrorTransientStream(
-                SID, "run-1", "anthropic", 3, SerializedError.of("kind", "msg"), USAGE, COST, DUR),
+                SID,
+                "run-1",
+                "anthropic",
+                3,
+                SerializedError.of("kind", "msg"),
+                Optional.empty(),
+                USAGE,
+                COST,
+                DUR),
             new ResultMessage.Refusal(SID, "run-1", "no", USAGE, COST, DUR, null),
             new ResultMessage.Cancelled(SID, "run-1", "stop", USAGE, COST, DUR));
     for (var r : all) {

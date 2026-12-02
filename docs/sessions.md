@@ -31,7 +31,9 @@ gates around tool calls.
 - `events()` opens a new `EventStream`: an `Iterable<QueryEvent>` that is also `AutoCloseable`,
   read once with for-each, across every run until the session closes. See [Events](#events).
 - `runBlocking(msg)` is `send(msg).join()`; `runBlocking(msg, OutputSchema)` returns the run's
-  answer parsed as the schema's type.
+  answer parsed as the schema's type and throws for every ending that is not a typed value;
+  `runStructured(msg, OutputSchema)` returns how the run ended as a value instead, see
+  [Typed answers](#typed-answers).
 - `interrupt()` cancels the run in progress (`Cancelled`, reason `"interrupted"`); the session
   stays open, and the next `send` starts a new run on the same conversation.
 - `answer(questionId, response)` resolves a pending `AskUserQuestion` or permission approval;
@@ -122,6 +124,12 @@ Each limit has its own terminal, and the next `send` starts a new run with fresh
 | `withStartTimeout(Duration)` | the execution provider's `onSessionStart` | 60 s |
 | `withMaxToolResultChars(int)` | characters of one tool result that enter history | 65,536 |
 
+A host that sets `StreamRetryPolicy.disabled()` and retries around the session reads the wait the
+provider asked for from `ErrorTransientStream.retryAfter()`: the `Retry-After` of the failing
+answer, uncapped, empty when it named none. `RetryPolicy` in `helios-core` honours the same wait
+when the failure it retries is a `TransientStreamException`, see [Fault
+tolerance](providers.md#fault-tolerance).
+
 **System prompt.** `withSystemPrompt(text)` is the one `SYSTEM` message that leads the history;
 keep it identical across sessions so providers can reuse a cached prefix. `withDynamicSystemPrompt(text)`
 is text that changes per user, per day or per request: it is sent as a second `SYSTEM` message
@@ -130,6 +138,38 @@ the first block stays shared. The skills catalog stays in the first message, and
 without a system prompt fails `build()`. Neither is stored. Caching is best effort and never
 guaranteed: it depends on the provider, on the prompt meeting the provider's minimum cacheable
 size and on the cache lifetime; Helios only orders and marks the text.
+
+## Typed answers
+
+`runBlocking(msg, OutputSchema)` throws when the run does not end in a parsed answer, which leaves a
+host that records every run, failed ones included, without the run id, usage or cost of the run
+that threw. `runStructured(msg, OutputSchema)` blocks the same way, refuses the same schema
+mismatch before anything is sent, and returns a `StructuredResult<T>` that keeps the terminal in
+every case:
+
+<!-- snippet: QuickStarts#typedAnswer -->
+```java
+record Verdict(String label, double confidence) {}
+
+var result =
+    session.runStructured(UserMessage.text("Rate the draft."), OutputSchema.of(Verdict.class));
+System.out.println(result.terminal().runId() + " cost " + result.terminal().cost());
+switch (result) {
+  case StructuredResult.Parsed<Verdict> parsed -> System.out.println(parsed.value().label());
+  case StructuredResult.Unparsed<Verdict> unparsed ->
+      System.err.println("answer did not parse: " + unparsed.failure().errors());
+  case StructuredResult.Ended<Verdict> ended ->
+      System.err.println("run ended " + ended.terminal().getClass().getSimpleName());
+}
+```
+
+`Parsed` holds the value and its `Success`. `Unparsed` holds that `Success` and the
+`StructuredOutputParseException` for an answer that did not parse, failed the schema's submit
+validator (`SubmitValidationException`) or was blank; its raw content follows the model's raw-output
+capture policy. `Ended` holds any other terminal: a limit, a cancel, an error or a refusal. How
+the run ended and whether the answer parsed are values; the method throws only what
+`runBlocking(msg)` throws. The typed `runBlocking` is this method with `Unparsed` and `Ended`
+thrown.
 
 ## Events
 

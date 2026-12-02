@@ -4,6 +4,7 @@
  */
 package com.standardapplied.helios.session;
 
+import com.standardapplied.helios.core.common.Strings;
 import com.standardapplied.helios.core.schema.OutputSchema;
 import com.standardapplied.helios.session.ask.AskUserQuestionRequest;
 import com.standardapplied.helios.session.ask.AskUserQuestionResponse;
@@ -255,5 +256,52 @@ public interface AgentSession extends AutoCloseable {
    *     com.standardapplied.helios.core.schema.SubmitValidationException}, fails the schema's
    *     submit validator
    */
-  <T> T runBlocking(UserMessage message, OutputSchema<T> schema);
+  default <T> T runBlocking(UserMessage message, OutputSchema<T> schema) {
+    switch (runStructured(message, schema)) {
+      case StructuredResult.Parsed<T> parsed -> {
+        return parsed.value();
+      }
+      case StructuredResult.Unparsed<T> unparsed -> {
+        if (Strings.isBlank(unparsed.terminal().result())) {
+          throw new IllegalStateException(
+              "run ended with Success but produced no result to parse as "
+                  + schema.type().getSimpleName());
+        }
+        throw unparsed.failure();
+      }
+      case StructuredResult.Ended<T> ended ->
+          throw new IllegalStateException(
+              "run ended as "
+                  + ended.terminal().getClass().getSimpleName()
+                  + "; cannot parse a typed result from a non-Success terminal");
+    }
+  }
+
+  /**
+   * Typed blocking convenience that keeps the terminal: send the message, await the run's end, and
+   * return how it ended as a value, parsing its final assistant text as JSON against {@code schema}
+   * as {@link #runBlocking(UserMessage, OutputSchema)} does. Every outcome carries the run's
+   * terminal {@link ResultMessage}, so a host can record the run id, usage and cost of a failed run
+   * too.
+   *
+   * <ul>
+   *   <li>{@link StructuredResult.Parsed}: the run succeeded and its answer is a value.
+   *   <li>{@link StructuredResult.Unparsed}: the run succeeded but its answer did not parse, failed
+   *       the schema's submit validator, or was blank.
+   *   <li>{@link StructuredResult.Ended}: the run ended in any other terminal.
+   * </ul>
+   *
+   * <p>Everything about the schema, the output-schema session and the raw-output capture policy is
+   * as for {@link #runBlocking(UserMessage, OutputSchema)}. How the run ended and whether the
+   * answer parsed are values; the method throws only what that method throws before the run starts.
+   *
+   * @param message the message; non-null
+   * @param schema the output schema; non-null
+   * @param <T> the parsed output type
+   * @return the outcome, never null
+   * @throws NullPointerException if {@code message} or {@code schema} is null
+   * @throws IllegalArgumentException if the session has an output schema and {@code schema} differs
+   *     from it; nothing is sent
+   */
+  <T> StructuredResult<T> runStructured(UserMessage message, OutputSchema<T> schema);
 }

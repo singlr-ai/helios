@@ -332,6 +332,13 @@ public sealed interface ResultMessage
    *     {@code 1 + retriesConsumed}. A value of {@code 1} means retry was disabled
    * @param error the serialised throwable that caused the final attempt to fail, with cause chain
    *     intact
+   * @param retryAfter the wait the provider asked for before the request is sent again, from the
+   *     failure that ended the run ({@link
+   *     com.standardapplied.helios.core.model.TransientStreamException#retryAfter()}, the {@code
+   *     Retry-After} of a 408, 429 or 5xx answer), uncapped; empty when it asked for none. A host
+   *     that retries around the session waits at least this long, for instance through {@link
+   *     com.standardapplied.helios.core.fault.RetryPolicy}. Written to JSON as a number of seconds
+   *     or {@code null}, and read as empty when a document has no such field
    * @param usage accumulated token usage (sums every attempt's billed tokens)
    * @param cost accumulated cost (sums every attempt's spend)
    * @param duration elapsed wall clock
@@ -342,6 +349,7 @@ public sealed interface ResultMessage
       String providerName,
       int attemptsMade,
       SerializedError error,
+      Optional<Duration> retryAfter,
       Usage usage,
       CostEstimate cost,
       Duration duration)
@@ -351,9 +359,11 @@ public sealed interface ResultMessage
      * Validates the result.
      *
      * @throws NullPointerException if {@code sessionId}, {@code runId}, {@code providerName},
-     *     {@code error}, {@code usage}, {@code cost} or {@code duration} is null
+     *     {@code error}, {@code retryAfter}, {@code usage}, {@code cost} or {@code duration} is
+     *     null
      * @throws IllegalArgumentException if {@code sessionId}, {@code runId} or {@code providerName}
-     *     is blank, {@code duration} is negative or {@code attemptsMade} is below 1
+     *     is blank, {@code duration} or a present {@code retryAfter} is negative or {@code
+     *     attemptsMade} is below 1
      */
     public ErrorTransientStream {
       validateCommon(sessionId, runId, usage, cost, duration);
@@ -365,6 +375,11 @@ public sealed interface ResultMessage
         throw new IllegalArgumentException("attemptsMade must be >= 1, got " + attemptsMade);
       }
       Objects.requireNonNull(error, "error must not be null");
+      Objects.requireNonNull(retryAfter, "retryAfter must not be null");
+      if (retryAfter.filter(Duration::isNegative).isPresent()) {
+        throw new IllegalArgumentException(
+            "retryAfter must not be negative, got " + retryAfter.get());
+      }
     }
 
     @Override
@@ -373,7 +388,15 @@ public sealed interface ResultMessage
       return redacted == error
           ? this
           : new ErrorTransientStream(
-              sessionId, runId, providerName, attemptsMade, redacted, usage, cost, duration);
+              sessionId,
+              runId,
+              providerName,
+              attemptsMade,
+              redacted,
+              retryAfter,
+              usage,
+              cost,
+              duration);
     }
   }
 

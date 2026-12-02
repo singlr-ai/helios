@@ -10,6 +10,7 @@ import com.standardapplied.helios.session.EventStream;
 import com.standardapplied.helios.session.ResultMessage;
 import com.standardapplied.helios.session.SteeringQueue;
 import com.standardapplied.helios.session.SteeringQueueFullException;
+import com.standardapplied.helios.session.StructuredResult;
 import com.standardapplied.helios.session.UserMessage;
 import com.standardapplied.helios.session.ask.AskUserQuestionRequest;
 import com.standardapplied.helios.session.ask.AskUserQuestionResponse;
@@ -137,7 +138,7 @@ final class StubSession implements AgentSession {
   }
 
   @Override
-  public <T> T runBlocking(UserMessage message, OutputSchema<T> schema) {
+  public <T> StructuredResult<T> runStructured(UserMessage message, OutputSchema<T> schema) {
     throw new UnsupportedOperationException("the runtime never runs a session blocking");
   }
 }

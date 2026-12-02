@@ -271,10 +271,10 @@ public final class StopClassifier {
    *
    * <ul>
    *   <li>{@link TransientStreamException} ⇒ {@link ResultMessage.ErrorTransientStream} carrying
-   *       the provider name, the attempt count, and the full {@link SerializedError} cause chain
-   *       (kind = throwable class, message, stack trace, recursive {@code cause()}). Surfaces only
-   *       after the loop's retry budget is exhausted — bounded retry happens upstream in {@link
-   *       TurnRunner}.
+   *       the provider name, the attempt count, the failure's {@code retryAfter}, and the full
+   *       {@link SerializedError} cause chain (kind = throwable class, message, stack trace,
+   *       recursive {@code cause()}). Surfaces only after the loop's retry budget is exhausted —
+   *       bounded retry happens upstream in {@link TurnRunner}.
    *   <li>Any other non-{@code null} {@code streamError} ⇒ {@link
    *       ResultMessage.ErrorDuringExecution} with {@link SerializedError#of(Throwable)} so the
    *       cause chain survives. Replaces the pre-fix opaque {@code SerializedError.of("Provider
@@ -295,6 +295,7 @@ public final class StopClassifier {
           tse.providerName(),
           streamAttempts,
           redacted(SerializedError.of(tse)),
+          tse.retryAfter(),
           state.totals().usage(),
           state.totals().cost(),
           state.totals().elapsed());

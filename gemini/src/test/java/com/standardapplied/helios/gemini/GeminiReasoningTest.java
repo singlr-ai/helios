@@ -38,8 +38,6 @@ class GeminiReasoningTest {
 
   private static final JsonMapper JSON = JsonMapper.builder().build();
 
-  private static final Set<Level> MINIMAL_TO_HIGH = EnumSet.range(Level.MINIMAL, Level.HIGH);
-
   private static final Set<Level> LOW_TO_HIGH = EnumSet.range(Level.LOW, Level.HIGH);
 
   private static final Set<Level> LOW_TO_XHIGH = EnumSet.range(Level.LOW, Level.XHIGH);
@@ -52,8 +50,6 @@ class GeminiReasoningTest {
   /** The thinking levels each model documents; no catalogued model can turn thinking off. */
   private static final Map<GeminiModelId, Set<Level>> DOCUMENTED =
       Map.of(
-          GeminiModelId.GEMINI_3_6_FLASH, MINIMAL_TO_HIGH,
-          GeminiModelId.GEMINI_3_7_FLASH, LOW_TO_HIGH,
           GeminiModelId.GEMINI_3_8_FLASH, LOW_TO_HIGH,
           GeminiModelId.GEMINI_4_ARGON, LOW_TO_HIGH,
           GeminiModelId.GEMINI_4_CARBON, LOW_TO_HIGH,

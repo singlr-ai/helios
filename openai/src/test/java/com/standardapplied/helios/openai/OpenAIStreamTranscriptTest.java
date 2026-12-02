@@ -64,7 +64,7 @@ class OpenAIStreamTranscriptTest {
   @MethodSource("streams")
   void chunkStreamAgreesWithChat(String name) {
     StreamParity.assertAgrees(
-        "openai/streams/" + name + ".sse", uri -> modelAt(uri, OpenAIModelId.GPT_5_6.id()));
+        "openai/streams/" + name + ".sse", uri -> modelAt(uri, OpenAIModelId.GPT_5_6_SOL.id()));
   }
 
   @ParameterizedTest
@@ -72,7 +72,7 @@ class OpenAIStreamTranscriptTest {
   void transcriptMatchesItsGolden(String name) {
     var transcript =
         ModelHarness.transcript(
-            "openai/streams/" + name + ".sse", uri -> modelAt(uri, OpenAIModelId.GPT_5_6.id()));
+            "openai/streams/" + name + ".sse", uri -> modelAt(uri, OpenAIModelId.GPT_5_6_SOL.id()));
 
     Golden.assertMatches("openai/streams/" + name + ".txt", transcript);
   }

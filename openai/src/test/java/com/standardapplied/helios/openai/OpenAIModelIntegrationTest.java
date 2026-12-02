@@ -17,18 +17,18 @@ class OpenAIModelIntegrationTest extends ModelIntegrationContract {
   private static Model model;
 
   OpenAIModelIntegrationTest() {
-    super("gpt-4.1-mini", "openai", 1_000_000);
+    super("gpt-6-luna", "openai", 1_050_000);
   }
 
   @BeforeAll
   static void setUp() {
-    model = gpt41Mini(ModelConfig.newBuilder());
+    model = gpt6Luna(ModelConfig.newBuilder());
   }
 
-  private static Model gpt41Mini(ModelConfig.Builder config) {
+  private static Model gpt6Luna(ModelConfig.Builder config) {
     return new OpenAIProvider()
         .create(
-            OpenAIModelId.GPT_4_1_MINI.id(),
+            OpenAIModelId.GPT_6_LUNA.id(),
             config.withApiKey(System.getenv("OPENAI_API_KEY")).build());
   }
 
@@ -39,6 +39,6 @@ class OpenAIModelIntegrationTest extends ModelIntegrationContract {
 
   @Override
   protected Model model(ModelConfig.Builder config) {
-    return gpt41Mini(config);
+    return gpt6Luna(config);
   }
 }

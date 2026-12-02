@@ -13,11 +13,14 @@ import java.util.Objects;
  * completed model turn contributes to the session's accumulated cost; combined with {@code
  * SessionLimits.maxBudgetMicroUsd} the loop terminates when the budget is exceeded.
  *
- * <p>The framework deliberately ships no rate cards. Public model prices change too often for a
- * library release cadence to keep up with, and a stale baked-in table is worse than {@link #ZERO}
- * since it silently under-bills. Compose a {@link #staticTable(Map)} at application startup from
- * whatever pricing source the deployer trusts (vendor docs, billing API, internal catalog) and
- * refresh it on the schedule that matches the deployer's reconciliation cycle.
+ * <p>Public model prices change too often for a library release cadence to keep up with, and a
+ * stale baked-in table is worse than {@link #ZERO} since it silently under-bills. A provider module
+ * may therefore ship a dated list-price calculator ({@code AnthropicPricing}, {@code
+ * GeminiPricing}), whose {@code AS_OF} says when its rates were last checked, to be compared with
+ * the vendor's pricing page before the numbers are trusted for billing. For any other model, tier
+ * or vendor, compose a {@link #staticTable(Map)} at application startup from whatever pricing
+ * source the deployer trusts (vendor docs, billing API, internal catalog) and refresh it on the
+ * schedule that matches the deployer's reconciliation cycle.
  *
  * <h2>Currency representation</h2>
  *

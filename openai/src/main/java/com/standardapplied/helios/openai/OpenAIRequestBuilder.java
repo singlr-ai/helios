@@ -9,7 +9,6 @@ import com.standardapplied.helios.core.model.Reasoning.Display;
 import com.standardapplied.helios.core.model.ToolChoice;
 import com.standardapplied.helios.core.provider.RequestFactory;
 import com.standardapplied.helios.core.tool.Tool;
-import com.standardapplied.helios.openai.OpenAIModelId.Off;
 import com.standardapplied.helios.openai.OpenAIModelId.ReasoningRules;
 import com.standardapplied.helios.openai.OpenAIModelId.Sampling;
 import com.standardapplied.helios.openai.api.ResponsesRequest;
@@ -51,8 +50,7 @@ final class OpenAIRequestBuilder implements RequestFactory<ResponsesRequest> {
     this.reasoning =
         switch (config.reasoning().orElse(null)) {
           case null -> null;
-          case Reasoning.Off _ ->
-              rules.off() == Off.NONE ? new ResponsesRequest.ReasoningConfig("none", null) : null;
+          case Reasoning.Off _ -> new ResponsesRequest.ReasoningConfig("none", null);
           case Reasoning.Effort effort ->
               new ResponsesRequest.ReasoningConfig(
                   effort.level().name().toLowerCase(Locale.ROOT),
@@ -104,7 +102,7 @@ final class OpenAIRequestBuilder implements RequestFactory<ResponsesRequest> {
     var reasoning = config.reasoning().orElse(null);
     var rejected =
         switch (sampling) {
-          case ACCEPTED, UNCHECKED -> null;
+          case UNCHECKED -> null;
           case REJECTED -> "whenever it is set";
           case WITH_OFF ->
               reasoning instanceof Reasoning.Off ? null : "unless Reasoning.Off is set";

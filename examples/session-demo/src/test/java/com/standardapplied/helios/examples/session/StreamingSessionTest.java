@@ -130,7 +130,7 @@ final class StreamingSessionTest {
           Map.of(
               AnthropicModelId.CLAUDE_OPUS_5_5.id(), new Pricing(1_000_000L, 1_000_000L),
               GeminiModelId.GEMINI_3_8_FLASH.id(), new Pricing(1_000_000L, 1_000_000L),
-              OpenAIModelId.GPT_5_6.id(), new Pricing(1_000_000L, 1_000_000L)));
+              OpenAIModelId.GPT_5_6_SOL.id(), new Pricing(1_000_000L, 1_000_000L)));
 
   private static final Map<String, Class<? extends RuntimeException>> PROVIDER_EXCEPTIONS =
       Map.of(
@@ -512,7 +512,7 @@ final class StreamingSessionTest {
               .create(GeminiModelId.GEMINI_3_8_FLASH.id(), config.apply(uri + "/v1beta"));
       default ->
           new OpenAIProvider()
-              .create(OpenAIModelId.GPT_5_6.id(), config.apply(uri + "/v1/responses"));
+              .create(OpenAIModelId.GPT_5_6_SOL.id(), config.apply(uri + "/v1/responses"));
     };
   }
 

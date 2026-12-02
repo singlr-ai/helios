@@ -10,7 +10,6 @@ import com.standardapplied.helios.core.model.Reasoning.Display;
 import com.standardapplied.helios.core.model.Reasoning.Level;
 import com.standardapplied.helios.core.provider.ReasoningSupport;
 import java.util.EnumSet;
-import java.util.Set;
 
 /**
  * Curated OpenAI model identifiers carrying known-good metadata.
@@ -23,14 +22,12 @@ import java.util.Set;
  */
 public enum OpenAIModelId {
   // maxOutputTokens reflects the documented per-model output ceiling at time of writing —
-  // operators can override per-call via ModelConfig.Builder.withMaxOutputTokens. Reasoning models
-  // (o3, o4-mini) carry higher caps because their output includes reasoning tokens.
+  // operators can override per-call via ModelConfig.Builder.withMaxOutputTokens.
   // ReasoningRules per model (model pages and the reasoning, GPT-5.4 and GPT-6 guides, 2026-10-08;
   // the gpt-6.1-terra page, 2026-11-11): gpt-6-astra and gpt-6.1-sol take low..max and reject
   // none; gpt-6.1-terra, gpt-6-sol, gpt-6-luna and the gpt-5.6 family take none..max; gpt-5.5 and
-  // the gpt-5.4 family take none..xhigh, gpt-5.4 defaulting to none; o-series take low..high;
-  // gpt-4.1 and gpt-4o do not reason. temperature / top_p ride only at effort none on the GPT-5.4+
-  // reasoning models, never on o-series or gpt-6-astra/6.1-sol.
+  // the gpt-5.4 family take none..xhigh, gpt-5.4 defaulting to none. temperature / top_p ride only
+  // at effort none on the GPT-5.4+ reasoning models, never on gpt-6-astra/6.1-sol.
   /** GPT-6 Astra: always reasons, effort {@code low} to {@code max}; rejects sampling. */
   GPT_6_ASTRA("gpt-6-astra", 1_050_000, 128_000, ReasoningRules.ALWAYS_REASONS),
   /** GPT-6.1 Sol: always reasons, effort {@code low} to {@code max}; rejects sampling. */
@@ -41,8 +38,6 @@ public enum OpenAIModelId {
   GPT_6_SOL("gpt-6-sol", 1_050_000, 128_000, ReasoningRules.NONE_TO_MAX),
   /** GPT-6 Luna: effort {@code none} to {@code max}; sampling only at {@code none}. */
   GPT_6_LUNA("gpt-6-luna", 1_050_000, 128_000, ReasoningRules.NONE_TO_MAX),
-  /** GPT-5.6: effort {@code none} to {@code max}; sampling only at {@code none}. */
-  GPT_5_6("gpt-5.6", 1_050_000, 128_000, ReasoningRules.NONE_TO_MAX),
   /** GPT-5.6 Sol: effort {@code none} to {@code max}; sampling only at {@code none}. */
   GPT_5_6_SOL("gpt-5.6-sol", 1_050_000, 128_000, ReasoningRules.NONE_TO_MAX),
   /** GPT-5.6 Terra: effort {@code none} to {@code max}; sampling only at {@code none}. */
@@ -59,42 +54,12 @@ public enum OpenAIModelId {
    * GPT-5.4 mini, a 400,000-token window: effort {@code none} (its default) to {@code xhigh};
    * sampling unless an effort is set.
    */
-  GPT_5_4_MINI("gpt-5.4-mini", 400_000, 128_000, ReasoningRules.NONE_BY_DEFAULT_TO_XHIGH),
-  /**
-   * GPT-5.4 nano, a 400,000-token window: effort {@code none} (its default) to {@code xhigh};
-   * sampling unless an effort is set.
-   */
-  GPT_5_4_NANO("gpt-5.4-nano", 400_000, 128_000, ReasoningRules.NONE_BY_DEFAULT_TO_XHIGH),
-  /** GPT-4.1: does not reason, so any effort is rejected; accepts sampling. */
-  GPT_4_1("gpt-4.1", 1_000_000, 32_000, ReasoningRules.NOT_REASONING),
-  /** GPT-4.1 mini: does not reason, so any effort is rejected; accepts sampling. */
-  GPT_4_1_MINI("gpt-4.1-mini", 1_000_000, 32_000, ReasoningRules.NOT_REASONING),
-  /**
-   * GPT-4.1 nano, at most 16,000 output tokens: does not reason, so any effort is rejected; accepts
-   * sampling.
-   */
-  GPT_4_1_NANO("gpt-4.1-nano", 1_000_000, 16_000, ReasoningRules.NOT_REASONING),
-  /**
-   * GPT-4o, a 128,000-token window: does not reason, so any effort is rejected; accepts sampling.
-   */
-  GPT_4O("gpt-4o", 128_000, 16_384, ReasoningRules.NOT_REASONING),
-  /**
-   * GPT-4o mini, a 128,000-token window: does not reason, so any effort is rejected; accepts
-   * sampling.
-   */
-  GPT_4O_MINI("gpt-4o-mini", 128_000, 16_384, ReasoningRules.NOT_REASONING),
-  /** o3: always reasons, effort {@code low} to {@code high}; rejects sampling. */
-  O3("o3", 200_000, 100_000, ReasoningRules.LOW_TO_HIGH),
-  /** o4-mini: always reasons, effort {@code low} to {@code high}; rejects sampling. */
-  O4_MINI("o4-mini", 200_000, 100_000, ReasoningRules.LOW_TO_HIGH);
+  GPT_5_4_MINI("gpt-5.4-mini", 400_000, 128_000, ReasoningRules.NONE_BY_DEFAULT_TO_XHIGH);
 
   /** How a model is told to stop reasoning. */
   public enum Off {
     /** It cannot stop: {@code Reasoning.Off} is rejected. */
     REJECTED,
-
-    /** The {@code reasoning} field is left out; the model does not reason. */
-    OMITTED,
 
     /** {@code reasoning.effort=none}. */
     NONE
@@ -102,9 +67,6 @@ public enum OpenAIModelId {
 
   /** When a model accepts {@code temperature} and {@code top_p}. */
   public enum Sampling {
-    /** Always. */
-    ACCEPTED,
-
     /** Only with {@code Reasoning.Off}, sent as effort {@code none}. */
     WITH_OFF,
 
@@ -127,20 +89,17 @@ public enum OpenAIModelId {
     /** Always reasons (gpt-6-astra, gpt-6.1-sol). */
     ALWAYS_REASONS(Off.REJECTED, Level.LOW, Level.MAX, Sampling.REJECTED),
 
-    /** {@code none} up to {@code max} (gpt-6.1-terra, gpt-6-sol, gpt-6-luna, gpt-5.6 family). */
+    /**
+     * {@code none} up to {@code max} (gpt-6.1-terra, gpt-6-sol, gpt-6-luna, gpt-5.6-sol, -terra and
+     * -luna).
+     */
     NONE_TO_MAX(Off.NONE, Level.LOW, Level.MAX, Sampling.WITH_OFF),
 
     /** {@code none} up to {@code xhigh} (gpt-5.5). */
     NONE_TO_XHIGH(Off.NONE, Level.LOW, Level.XHIGH, Sampling.WITH_OFF),
 
-    /** {@code none} up to {@code xhigh}, {@code none} by default (gpt-5.4 family). */
+    /** {@code none} up to {@code xhigh}, {@code none} by default (gpt-5.4, gpt-5.4-mini). */
     NONE_BY_DEFAULT_TO_XHIGH(Off.NONE, Level.LOW, Level.XHIGH, Sampling.WITHOUT_EFFORT),
-
-    /** {@code low} up to {@code high} (o-series). */
-    LOW_TO_HIGH(Off.REJECTED, Level.LOW, Level.HIGH, Sampling.REJECTED),
-
-    /** Does not reason (gpt-4.1, gpt-4o families). */
-    NOT_REASONING(Off.OMITTED, null, null, Sampling.ACCEPTED),
 
     /**
      * A model the catalogue does not know: accepts every level and both displays the API can send,
@@ -153,13 +112,12 @@ public enum OpenAIModelId {
     private final Sampling sampling;
 
     ReasoningRules(Off off, Level lowest, Level highest, Sampling sampling) {
-      var reasons = lowest != null;
       this.off = off;
       this.support =
           new ReasoningSupport(
               off != Off.REJECTED,
-              reasons ? EnumSet.range(lowest, highest) : Set.of(),
-              reasons ? EnumSet.of(Display.HIDDEN, Display.SUMMARY) : Set.of());
+              EnumSet.range(lowest, highest),
+              EnumSet.of(Display.HIDDEN, Display.SUMMARY));
       this.sampling = sampling;
     }
 

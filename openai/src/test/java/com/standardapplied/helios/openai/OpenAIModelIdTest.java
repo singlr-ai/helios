@@ -37,46 +37,6 @@ class OpenAIModelIdTest {
   }
 
   @Test
-  void gpt54NanoId() {
-    assertEquals("gpt-5.4-nano", OpenAIModelId.GPT_5_4_NANO.id());
-  }
-
-  @Test
-  void gpt41Id() {
-    assertEquals("gpt-4.1", OpenAIModelId.GPT_4_1.id());
-  }
-
-  @Test
-  void gpt41MiniId() {
-    assertEquals("gpt-4.1-mini", OpenAIModelId.GPT_4_1_MINI.id());
-  }
-
-  @Test
-  void gpt41NanoId() {
-    assertEquals("gpt-4.1-nano", OpenAIModelId.GPT_4_1_NANO.id());
-  }
-
-  @Test
-  void gpt4oId() {
-    assertEquals("gpt-4o", OpenAIModelId.GPT_4O.id());
-  }
-
-  @Test
-  void gpt4oMiniId() {
-    assertEquals("gpt-4o-mini", OpenAIModelId.GPT_4O_MINI.id());
-  }
-
-  @Test
-  void o3Id() {
-    assertEquals("o3", OpenAIModelId.O3.id());
-  }
-
-  @Test
-  void o4MiniId() {
-    assertEquals("o4-mini", OpenAIModelId.O4_MINI.id());
-  }
-
-  @Test
   void gpt54ContextWindow() {
     assertEquals(1_050_000, OpenAIModelId.GPT_5_4.contextWindow());
   }
@@ -98,26 +58,28 @@ class OpenAIModelIdTest {
   }
 
   @Test
-  void gpt54NanoContextAndMaxOutput() {
-    assertEquals(400_000, OpenAIModelId.GPT_5_4_NANO.contextWindow());
-    assertEquals(128_000, OpenAIModelId.GPT_5_4_NANO.maxOutputTokens());
-  }
-
-  @Test
-  void gpt4oContextWindow() {
-    assertEquals(128_000, OpenAIModelId.GPT_4O.contextWindow());
-  }
-
-  @Test
-  void o3ContextWindow() {
-    assertEquals(200_000, OpenAIModelId.O3.contextWindow());
-  }
-
-  @Test
   void fromIdFindsKnownModel() {
-    var model = OpenAIModelId.fromId("gpt-4o");
+    var model = OpenAIModelId.fromId("gpt-6-luna");
     assertNotNull(model);
-    assertEquals(OpenAIModelId.GPT_4O, model);
+    assertEquals(OpenAIModelId.GPT_6_LUNA, model);
+  }
+
+  @Test
+  void aRemovedModelIsNotInTheCatalogue() {
+    for (var id :
+        List.of(
+            "gpt-5.6",
+            "gpt-5.4-nano",
+            "gpt-4.1",
+            "gpt-4.1-mini",
+            "gpt-4.1-nano",
+            "gpt-4o",
+            "gpt-4o-mini",
+            "o3",
+            "o4-mini")) {
+      assertNull(OpenAIModelId.fromId(id), id);
+      assertFalse(OpenAIModelId.isSupported(id), id);
+    }
   }
 
   @Test
@@ -137,7 +99,7 @@ class OpenAIModelIdTest {
 
   @Test
   void isSupportedKnownModel() {
-    assertTrue(OpenAIModelId.isSupported("gpt-4.1"));
+    assertTrue(OpenAIModelId.isSupported("gpt-5.4"));
   }
 
   @Test
@@ -147,10 +109,9 @@ class OpenAIModelIdTest {
 
   @Test
   void gpt56FamilyIsSupported() {
-    assertEquals("gpt-5.6", OpenAIModelId.GPT_5_6.id());
     assertEquals("gpt-5.6-sol", OpenAIModelId.GPT_5_6_SOL.id());
-    assertEquals(1_050_000, OpenAIModelId.GPT_5_6.contextWindow());
-    assertEquals(128_000, OpenAIModelId.GPT_5_6.maxOutputTokens());
+    assertEquals(1_050_000, OpenAIModelId.GPT_5_6_SOL.contextWindow());
+    assertEquals(128_000, OpenAIModelId.GPT_5_6_SOL.maxOutputTokens());
     assertEquals("gpt-5.6-terra", OpenAIModelId.GPT_5_6_TERRA.id());
     assertEquals("gpt-5.6-luna", OpenAIModelId.GPT_5_6_LUNA.id());
     assertEquals(OpenAIModelId.GPT_5_6_SOL, OpenAIModelId.fromId("gpt-5.6-sol"));
