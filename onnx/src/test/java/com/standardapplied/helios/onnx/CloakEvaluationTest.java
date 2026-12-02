@@ -5,6 +5,7 @@ package com.standardapplied.helios.onnx;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.standardapplied.helios.core.cloak.CachingDetector;
 import com.standardapplied.helios.core.cloak.Cloak;
 import com.standardapplied.helios.core.cloak.Detector;
 import com.standardapplied.helios.core.cloak.DetectorConfig;
@@ -17,11 +18,14 @@ import java.net.URISyntaxException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.function.Supplier;
+import java.util.Set;
+import java.util.function.Function;
 import java.util.stream.Stream;
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
@@ -75,38 +79,118 @@ class CloakEvaluationTest {
           Map.entry("serial number", "a device serial number or vehicle identifier"),
           Map.entry("password", "a password, API key or access token"));
 
-  private record Configuration(String name, List<Supplier<Detector>> detectors) {}
+  private static final double DEFAULT = DetectorConfig.DEFAULT_THRESHOLD;
+  private static final int HEADER_LINES = 15;
+  private static final int CACHE_CHARACTERS = 16 << 20;
+  private static final double RELAXED = 0.3;
+  private static final double LOOSE = 0.2;
 
-  private static Supplier<Detector> patterns() {
-    return PatternDetector::standard;
+  private record GlinerSpec(List<String> labels, double threshold, boolean described) {}
+
+  private static final Map<GlinerSpec, Detector> MODELS = new HashMap<>();
+  private static final List<LoadedDetector> LOADED = new ArrayList<>();
+
+  private interface Source extends Function<CloakEvalDocument, Detector> {}
+
+  private record Configuration(String name, String note, List<Source> sources) {}
+
+  private static Source fixed(Detector detector) {
+    return document -> detector;
   }
 
-  private static Supplier<Detector> gliner(List<String> labels) {
-    return () ->
-        DetectorProvider.resolve(GLINER, DetectorConfig.newBuilder().withLabels(labels).build());
+  private static Source gliner(List<String> labels, double threshold) {
+    return model(new GlinerSpec(labels, threshold, false));
   }
 
-  private static Supplier<Detector> glinerDescribed() {
-    return () -> {
-      var config = DetectorConfig.newBuilder();
-      WIDE.forEach(label -> config.withLabel(label, DESCRIPTIONS.get(label)));
-      return DetectorProvider.resolve(GLINER, config.build());
+  private static Source glinerDescribed() {
+    return model(new GlinerSpec(WIDE, DEFAULT, true));
+  }
+
+  private static Source model(GlinerSpec spec) {
+    return document -> MODELS.computeIfAbsent(spec, CloakEvaluationTest::load);
+  }
+
+  private static Detector load(GlinerSpec spec) {
+    var config = DetectorConfig.newBuilder().withThreshold(spec.threshold());
+    if (spec.described()) {
+      spec.labels().forEach(label -> config.withLabel(label, DESCRIPTIONS.get(label)));
+    } else {
+      config.withLabels(spec.labels());
+    }
+    var loaded = (LoadedDetector) DetectorProvider.resolve(GLINER, config.build());
+    LOADED.add(loaded);
+    return new CachingDetector(loaded, CACHE_CHARACTERS);
+  }
+
+  private static List<Source> grouped(double threshold) {
+    return List.of(
+        gliner(PEOPLE_PLACES_DATES, threshold),
+        gliner(CONTACT_AND_NETWORK, threshold),
+        gliner(IDENTIFIERS_AND_SECRETS, threshold));
+  }
+
+  private static List<Source> with(Source first, List<Source> rest) {
+    return Stream.concat(Stream.of(first), rest.stream()).toList();
+  }
+
+  private static Source standardPatterns() {
+    return fixed(PatternDetector.standard());
+  }
+
+  private static Source extendedPatterns() {
+    return fixed(ExtendedPatterns.detector());
+  }
+
+  private static Source knownParties() {
+    return document -> {
+      var builder = ExtendedPatterns.builder();
+      headerParties(document).forEach(party -> builder.withValue(party.getKey(), party.getValue()));
+      return builder.build();
     };
+  }
+
+  private static List<Map.Entry<String, String>> headerParties(CloakEvalDocument document) {
+    var headerEnd = document.text().lines().limit(HEADER_LINES).mapToInt(l -> l.length() + 1).sum();
+    return document.spans().stream()
+        .filter(span -> span.end() <= headerEnd)
+        .filter(span -> Set.of("ORGANIZATION", "PERSON").contains(span.label()))
+        .map(span -> Map.entry(span.label(), document.value(span)))
+        .distinct()
+        .toList();
   }
 
   private static final List<Configuration> CONFIGURATIONS =
       List.of(
-          new Configuration("patterns", List.of(patterns())),
-          new Configuration("gliner-wide", List.of(gliner(WIDE))),
-          new Configuration("patterns+gliner-wide", List.of(patterns(), gliner(WIDE))),
+          new Configuration("patterns", null, List.of(standardPatterns())),
+          new Configuration("gliner-wide", null, List.of(gliner(WIDE, DEFAULT))),
           new Configuration(
-              "patterns+gliner-grouped",
-              List.of(
-                  patterns(),
-                  gliner(PEOPLE_PLACES_DATES),
-                  gliner(CONTACT_AND_NETWORK),
-                  gliner(IDENTIFIERS_AND_SECRETS))),
-          new Configuration("patterns+gliner-described", List.of(patterns(), glinerDescribed())));
+              "patterns+gliner-wide", null, List.of(standardPatterns(), gliner(WIDE, DEFAULT))),
+          new Configuration(
+              "patterns+gliner-grouped", null, with(standardPatterns(), grouped(DEFAULT))),
+          new Configuration(
+              "patterns+gliner-described", null, List.of(standardPatterns(), glinerDescribed())),
+          new Configuration(
+              "patterns+gliner-grouped@0.3", null, with(standardPatterns(), grouped(RELAXED))),
+          new Configuration(
+              "patterns+gliner-grouped@0.2", null, with(standardPatterns(), grouped(LOOSE))),
+          new Configuration("extended-patterns", null, List.of(extendedPatterns())),
+          new Configuration(
+              "extended+gliner-grouped", null, with(extendedPatterns(), grouped(DEFAULT))),
+          new Configuration(
+              "extended+gliner-grouped@0.3", null, with(extendedPatterns(), grouped(RELAXED))),
+          new Configuration(
+              "extended+gliner-grouped+known",
+              "uses gold metadata: the gold PERSON and ORGANIZATION values of the first "
+                  + HEADER_LINES
+                  + " lines of each document",
+              with(knownParties(), grouped(DEFAULT))));
+
+  @AfterAll
+  static void closeModels() {
+    LOADED.forEach(LoadedDetector::close);
+    LOADED.clear();
+    MODELS.clear();
+  }
 
   @TestFactory
   Stream<DynamicTest> everySet() throws IOException, URISyntaxException {
@@ -132,7 +216,12 @@ class CloakEvaluationTest {
     var name = set.getFileName().toString();
     var report = Path.of("target", "cloak-eval", name + ".md");
     Files.createDirectories(report.getParent());
-    Files.writeString(report, CloakEvalReport.render(name, results));
+    var notes = new HashMap<String, String>();
+    CONFIGURATIONS.stream()
+        .filter(c -> c.note() != null)
+        .forEach(c -> notes.put(c.name(), c.note()));
+    Files.writeString(report, CloakEvalReport.render(name, results, notes));
+    Files.writeString(report.resolveSibling(name + ".json"), CloakEvalReport.json(results));
     System.out.println("Cloak evaluation of " + name + " (" + documents.size() + " documents)");
     System.out.println(CloakEvalReport.summary(results));
     results.values().forEach(scores -> assertEquals(documents.size(), scores.size()));
@@ -151,23 +240,12 @@ class CloakEvaluationTest {
 
   private static List<DocumentScore> scoreAll(
       Configuration configuration, List<CloakEvalDocument> documents) {
-    var detectors = configuration.detectors().stream().map(Supplier::get).toList();
-    try {
+    var scores = new ArrayList<DocumentScore>();
+    for (var document : documents) {
       var cloak = Cloak.newBuilder();
-      detectors.forEach(cloak::withDetector);
-      var built = cloak.build();
-      var scores = new ArrayList<DocumentScore>();
-      for (var document : documents) {
-        scores.add(CloakScorer.score(document, CloakProbe.run(built, document.text())));
-      }
-      return scores;
-    } finally {
-      detectors.forEach(
-          detector -> {
-            if (detector instanceof LoadedDetector loaded) {
-              loaded.close();
-            }
-          });
+      configuration.sources().forEach(source -> cloak.withDetector(source.apply(document)));
+      scores.add(CloakScorer.score(document, CloakProbe.run(cloak.build(), document.text())));
     }
+    return scores;
   }
 }

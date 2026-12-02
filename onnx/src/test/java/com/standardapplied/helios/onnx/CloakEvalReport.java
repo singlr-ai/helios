@@ -20,6 +20,7 @@ import java.util.stream.Collectors;
 final class CloakEvalReport {
 
   private static final int MOST_LEAKED = 15;
+  private static final int LEAKED_LABELS = 5;
   private static final int DOCUMENTS_SHOWN = 3;
   private static final String OUTCOMES = "gold | cloaked % | partly % | leaked %";
 
@@ -73,7 +74,63 @@ final class CloakEvalReport {
           table.append(
               "| %s | %s | %s |\n".formatted(name, tally.outcomes(), tally.overCloaking()));
         });
+    table.append("\nLeaked by label, top %d (leaked/gold):\n\n".formatted(LEAKED_LABELS));
+    results.forEach(
+        (name, documents) -> table.append("- %s: %s\n".formatted(name, topLeaked(documents))));
     return table.toString();
+  }
+
+  private static String topLeaked(List<DocumentScore> documents) {
+    var labels = labels(documents);
+    var leaked = new TreeMap<String, Tally>();
+    labels.forEach(label -> leaked.put(label, Tally.of(documents, s -> s.label().equals(label))));
+    var top =
+        leaked.entrySet().stream()
+            .filter(e -> e.getValue().leaked() > 0)
+            .sorted(
+                Comparator.comparingInt((Map.Entry<String, Tally> e) -> e.getValue().leaked())
+                    .reversed())
+            .limit(LEAKED_LABELS)
+            .map(e -> "%s %d/%d".formatted(e.getKey(), e.getValue().leaked(), e.getValue().gold()))
+            .collect(Collectors.joining(", "));
+    return top.isEmpty() ? "none" : top;
+  }
+
+  private static TreeSet<String> labels(List<DocumentScore> documents) {
+    return documents.stream()
+        .flatMap(d -> d.spans().stream())
+        .map(SpanResult::label)
+        .collect(Collectors.toCollection(TreeSet::new));
+  }
+
+  /**
+   * The counts of every configuration by label, for programs to compare runs.
+   *
+   * @param results the scores of each configuration, by name
+   * @return a JSON object: configuration, then label, then gold, cloaked, partly and leaked counts
+   */
+  static String json(Map<String, List<DocumentScore>> results) {
+    var configurations = new ArrayList<String>();
+    results.forEach(
+        (name, documents) -> {
+          var labels = new ArrayList<String>();
+          labels(documents)
+              .forEach(
+                  label -> {
+                    var t = Tally.of(documents, s -> s.label().equals(label));
+                    labels.add(
+                        "    %s: {\"gold\": %d, \"cloaked\": %d, \"partly\": %d, \"leaked\": %d}"
+                            .formatted(
+                                quoted(label), t.gold(), t.cloaked(), t.partly(), t.leaked()));
+                  });
+          configurations.add(
+              "  %s: {\n%s\n  }".formatted(quoted(name), String.join(",\n", labels)));
+        });
+    return "{\n" + String.join(",\n", configurations) + "\n}\n";
+  }
+
+  private static String quoted(String text) {
+    return "\"" + text.replace("\\", "\\\\").replace("\"", "\\\"") + "\"";
   }
 
   /**
@@ -81,19 +138,22 @@ final class CloakEvalReport {
    *
    * @param set the set's name
    * @param results the scores of each configuration, by name
+   * @param notes what to say after the name in a configuration's heading, by name
    * @return the Markdown report
    */
-  static String render(String set, Map<String, List<DocumentScore>> results) {
+  static String render(
+      String set, Map<String, List<DocumentScore>> results, Map<String, String> notes) {
     var report = new StringBuilder("# Cloak evaluation: " + set + "\n\n");
     report.append(summary(results));
-    results.forEach((name, documents) -> report.append(configuration(name, documents)));
+    results.forEach(
+        (name, documents) -> report.append(configuration(name, notes.get(name), documents)));
     return report.toString();
   }
 
-  private static String configuration(String name, List<DocumentScore> documents) {
+  private static String configuration(String name, String note, List<DocumentScore> documents) {
     return "\n## %s\n\n%s%s%s%s"
         .formatted(
-            name,
+            note == null ? name : "%s (%s)".formatted(name, note),
             labelTable(documents),
             groupTable("difficulty", documents, d -> d.document().difficulty()),
             groupTable("length", documents, d -> d.document().lengthBand()),
@@ -101,11 +161,7 @@ final class CloakEvalReport {
   }
 
   private static String labelTable(List<DocumentScore> documents) {
-    var labels =
-        documents.stream()
-            .flatMap(d -> d.spans().stream())
-            .map(SpanResult::label)
-            .collect(Collectors.toCollection(TreeSet::new));
+    var labels = labels(documents);
     var table = new StringBuilder("| label | " + OUTCOMES + " |\n|---|---|---|---|---|\n");
     labels.forEach(
         label ->
