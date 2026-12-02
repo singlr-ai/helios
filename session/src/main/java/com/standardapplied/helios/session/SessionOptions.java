@@ -4,6 +4,7 @@
  */
 package com.standardapplied.helios.session;
 
+import com.standardapplied.helios.core.cloak.Cloak;
 import com.standardapplied.helios.core.common.CostCalculator;
 import com.standardapplied.helios.core.common.Ids;
 import com.standardapplied.helios.core.common.SecretRegistry;
@@ -97,6 +98,8 @@ import java.util.Optional;
  *     {@code model} — keeps the system prompt and the pending user turn and replaces the rest with
  *     one summary. Library users can override via {@code Builder.withContextCompactor} or opt out
  *     wholesale with {@link ContextCompactor#disabled()}. Non-null
+ * @param cloak the cloak over what the session sends its model (see {@link Builder#withCloak});
+ *     non-null, empty for none
  * @param secretRegistry the secrets no tool output or session error text may carry. The session
  *     redacts every tool result once, before any event, hook or the model sees it, and the error
  *     text of every {@link SerializedError} it builds, each time against a fresh snapshot of this
@@ -146,6 +149,7 @@ public record SessionOptions(
     TokenCounter tokenCounter,
     ContextCompactor contextCompactor,
     SecretRegistry secretRegistry,
+    Optional<Cloak> cloak,
     Optional<SessionStore> store,
     Optional<OpenTelemetry> openTelemetry,
     String agentName,
@@ -187,6 +191,7 @@ public record SessionOptions(
     Objects.requireNonNull(tokenCounter, "tokenCounter must not be null");
     Objects.requireNonNull(contextCompactor, "contextCompactor must not be null");
     Objects.requireNonNull(secretRegistry, "secretRegistry must not be null");
+    Objects.requireNonNull(cloak, "cloak must not be null");
     Objects.requireNonNull(store, "store must not be null");
     Objects.requireNonNull(openTelemetry, "openTelemetry must not be null");
     Validate.notBlank("agentName", agentName);
@@ -308,6 +313,7 @@ public record SessionOptions(
   public Builder toBuilder() {
     var builder = new Builder();
     executionProvider.ifPresent(builder::withExecutionProvider);
+    cloak.ifPresent(builder::withCloak);
     store.ifPresent(builder::withStore);
     openTelemetry.ifPresent(builder::withOpenTelemetry);
     if (askUserQuestion) {
@@ -710,6 +716,25 @@ public record SessionOptions(
     }
 
     /**
+     * Cloaks what this session sends its model: every request leaves with the values the cloak's
+     * detectors find replaced by placeholders, and the answer comes back with the values restored,
+     * so the session's tools, events, results and stored history hold real values while the
+     * provider sees placeholders. It covers the session's turns and the model its hooks are handed
+     * ({@link com.standardapplied.helios.session.hooks.HookContext#model()}), and a {@linkplain
+     * #withSubagent subagent} that sets no cloak of its own runs under this one. A {@link
+     * ContextCompactor} calls a model of its own: build it over {@link Cloak#wrap(Model)}. None by
+     * default.
+     *
+     * @param cloak the cloak; non-null
+     * @return this builder
+     * @throws NullPointerException if {@code cloak} is null
+     */
+    public Builder withCloak(Cloak cloak) {
+      wiring.cloak = Objects.requireNonNull(cloak, "cloak must not be null");
+      return this;
+    }
+
+    /**
      * Store the session in {@code store}: {@link AgentSession#open} loads the conversation stored
      * under the session id, or starts it when there is none, and every turn appends what it added.
      * One writer per session id at a time is the caller's job; a second writer's append fails its
@@ -942,6 +967,7 @@ public record SessionOptions(
           tokenCounter,
           compactor,
           secretRegistry != null ? secretRegistry : new SecretRegistry(),
+          Optional.ofNullable(wiring.cloak),
           Optional.ofNullable(store),
           Optional.ofNullable(wiring.openTelemetry),
           wiring.agentName,
@@ -963,6 +989,7 @@ public record SessionOptions(
       private MemoryBackend memoryBackend;
       private ExecutionProvider executionProvider;
       private boolean askUserQuestion;
+      private Cloak cloak;
       private OpenTelemetry openTelemetry;
       private String agentName = "helios";
       private TraceDetail traceDetail = TraceDetail.STANDARD;

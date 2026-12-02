@@ -101,6 +101,9 @@ class ModelTest {
         UnsupportedOperationException.class, () -> model.chat(List.of(), List.of(), schema));
     assertThrows(
         UnsupportedOperationException.class, () -> model.chatStream(List.of(), List.of(), schema));
+    assertThrows(
+        UnsupportedOperationException.class,
+        () -> model.structured(Response.newBuilder().withContent("{}").build(), schema));
   }
 
   @Test

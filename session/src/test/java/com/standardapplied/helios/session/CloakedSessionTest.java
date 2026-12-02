@@ -4,6 +4,8 @@ package com.standardapplied.helios.session;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.standardapplied.helios.core.cloak.Cloak;
 import com.standardapplied.helios.core.cloak.PatternDetector;
@@ -13,6 +15,9 @@ import com.standardapplied.helios.core.model.Message;
 import com.standardapplied.helios.core.model.ToolCall;
 import com.standardapplied.helios.core.test.Await;
 import com.standardapplied.helios.core.tool.ToolResult;
+import com.standardapplied.helios.session.permissions.Permission;
+import com.standardapplied.helios.session.permissions.PermissionMode;
+import com.standardapplied.helios.session.permissions.PermissionRule;
 import com.standardapplied.helios.session.test.EventCollector;
 import com.standardapplied.helios.session.tools.ToolBinding;
 import com.standardapplied.helios.session.tools.ToolCategory;
@@ -20,6 +25,7 @@ import com.standardapplied.helios.testing.ScriptedModel;
 import com.standardapplied.helios.testing.ScriptedTool;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Pattern;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -47,7 +53,8 @@ final class CloakedSessionTest {
             .build();
     var options =
         SessionOptions.newBuilder()
-            .withModel(cloak.wrap(model))
+            .withModel(model)
+            .withCloak(cloak)
             .withSystemPrompt("Support desk. Escalations go to lead@example.com.")
             .withSecretRegistry(secrets)
             .withTool(
@@ -87,5 +94,87 @@ final class CloakedSessionTest {
             .flatMap(message -> message.toolCalls().stream())
             .map(ToolCall::arguments)
             .toList());
+  }
+
+  private static Cloak cloaking(String label) {
+    return Cloak.newBuilder()
+        .withDetector(
+            PatternDetector.newBuilder()
+                .withPattern(label, Pattern.compile("ann@example\\.com"))
+                .build())
+        .build();
+  }
+
+  private static String promptSeenBy(ScriptedModel child) {
+    return child.calls().getFirst().getLast().content();
+  }
+
+  private static ResultMessage delegate(Subagent subagent, Cloak parentCloak) {
+    var parent =
+        ScriptedModel.newBuilder()
+            .withToolCallsTurn(
+                new ToolCall(
+                    "c1",
+                    AgentTool.NAME,
+                    Map.of("agent", subagent.name(), "prompt", "[PARENT_1] needs a reply")))
+            .withTextTurn("done")
+            .build();
+    var options =
+        SessionOptions.newBuilder()
+            .withModel(parent)
+            .withCloak(parentCloak)
+            .withPermission(
+                Permission.newBuilder(PermissionMode.DEFAULT)
+                    .withAllow(PermissionRule.any(AgentTool.NAME))
+                    .build())
+            .withSubagent(subagent)
+            .build();
+    try (var session = AgentSession.open(options)) {
+      return session.runBlocking(UserMessage.text("Write to ann@example.com"));
+    }
+  }
+
+  @Test
+  void aSubagentWithoutACloakRunsUnderItsParents() {
+    var child = ScriptedModel.newBuilder().withTextTurn("replied").build();
+    var subagent =
+        new Subagent(
+            "writer", "Writes replies", SessionOptions.newBuilder().withModel(child).build());
+
+    var terminal = delegate(subagent, cloaking("PARENT"));
+
+    assertInstanceOf(ResultMessage.Success.class, terminal);
+    assertEquals("[PARENT_1] needs a reply", promptSeenBy(child));
+  }
+
+  @Test
+  void aSubagentWithItsOwnCloakKeepsIt() {
+    var child = ScriptedModel.newBuilder().withTextTurn("replied").build();
+    var subagent =
+        new Subagent(
+            "writer",
+            "Writes replies",
+            SessionOptions.newBuilder().withModel(child).withCloak(cloaking("CHILD")).build());
+
+    var terminal = delegate(subagent, cloaking("PARENT"));
+
+    assertInstanceOf(ResultMessage.Success.class, terminal);
+    assertEquals("[CHILD_1] needs a reply", promptSeenBy(child));
+  }
+
+  @Test
+  void optionsCarryTheirCloakIntoABuilderMadeFromThem() {
+    var cloak = cloaking("PARENT");
+    var options =
+        SessionOptions.newBuilder()
+            .withModel(ScriptedModel.newBuilder().build())
+            .withCloak(cloak)
+            .build();
+
+    assertSame(cloak, options.toBuilder().build().cloak().orElseThrow());
+    assertEquals(
+        "cloak must not be null",
+        assertThrows(NullPointerException.class, () -> SessionOptions.newBuilder().withCloak(null))
+            .getMessage());
   }
 }

@@ -99,8 +99,13 @@ public final class StreamingModel<R> implements Model {
       List<Message> messages, List<Tool> tools, OutputSchema<T> outputSchema) {
     var request = requests.build(messages, tools, outputSchema.schema().toMap());
     try (var stream = new ChunkStream(exchange.stream(request), failures, response -> {})) {
-      return structured.of(ChunkDrain.drain(stream), outputSchema);
+      return structured(ChunkDrain.drain(stream), outputSchema);
     }
+  }
+
+  @Override
+  public <T> Response<T> structured(Response<Void> response, OutputSchema<T> outputSchema) {
+    return structured.of(response, outputSchema);
   }
 
   @Override

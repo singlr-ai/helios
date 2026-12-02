@@ -2,6 +2,7 @@
 
 package com.standardapplied.helios.core.cloak;
 
+import com.standardapplied.helios.core.model.ChunkDrain;
 import com.standardapplied.helios.core.model.CloseableIterator;
 import com.standardapplied.helios.core.model.Message;
 import com.standardapplied.helios.core.model.Model;
@@ -51,9 +52,14 @@ final class CloakedModel implements Model {
   @Override
   public <T> Response<T> chat(
       List<Message> messages, List<Tool> tools, OutputSchema<T> outputSchema) {
-    throw new UnsupportedOperationException(
-        "A cloaked model cannot restore a parsed value: read chatStream(messages, tools,"
-            + " outputSchema) and parse its restored text");
+    try (var stream = chatStream(messages, tools, outputSchema)) {
+      return structured(ChunkDrain.drain(stream), outputSchema);
+    }
+  }
+
+  @Override
+  public <T> Response<T> structured(Response<Void> response, OutputSchema<T> outputSchema) {
+    return model.structured(response, outputSchema);
   }
 
   @Override

@@ -44,6 +44,7 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.concurrent.CompletionException;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicReference;
@@ -877,7 +878,8 @@ final class SubagentSessionTest {
                 List.of(
                     new Subagent("matching", "finds a match", options),
                     new Subagent("scoring", "scores a match", options)),
-                SessionLimits.defaults())
+                SessionLimits.defaults(),
+                Optional.empty())
             .binding();
 
     assertEquals(ToolCategory.EXECUTION, binding.category());

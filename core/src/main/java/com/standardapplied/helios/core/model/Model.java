@@ -109,6 +109,26 @@ public interface Model extends AutoCloseable {
   }
 
   /**
+   * The typed form of {@code response}, an answer this model gave to a call constrained to {@code
+   * outputSchema}: the same response with its content parsed and validated as the schema describes,
+   * through the model's own JSON binding. A wrapper that changes an answer's text after the model
+   * gave it, as a {@link com.standardapplied.helios.core.cloak.Cloak} does, parses the changed text
+   * through this. The default throws, for a model without structured output.
+   *
+   * @param <T> the type of the structured output
+   * @param response the response to a structured call
+   * @param outputSchema the schema the answer must match
+   * @return {@code response} with its parsed value; the value is {@code null} for a turn that calls
+   *     tools or was refused
+   * @throws UnsupportedOperationException if this model has no structured output
+   * @throws com.standardapplied.helios.core.schema.StructuredOutputParseException if the content
+   *     does not match the schema
+   */
+  default <T> Response<T> structured(Response<Void> response, OutputSchema<T> outputSchema) {
+    throw new UnsupportedOperationException("Structured output not supported by this model");
+  }
+
+  /**
    * The model identifier (e.g., "gemini-3.8-flash", "claude-sonnet-5-5").
    *
    * @return the id the provider sends as the model; never null
