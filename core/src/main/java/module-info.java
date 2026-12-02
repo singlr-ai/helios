@@ -12,6 +12,7 @@
  *   <li>{@code model} — the {@code Model} interface every provider implements + the message /
  *       streaming / tool-call value types.
  *   <li>{@code tool} — the {@code Tool} builder, executor contract, and result types.
+ *   <li>{@code cloak} — reversible cloaking of sensitive values in what a model is sent.
  *   <li>{@code common} — value types reused across modules ({@code Result}, {@code CostEstimate},
  *       {@code CostCalculator}, {@code Strings}, {@code Ids}, {@code SecretRegistry}, etc.).
  *   <li>{@code context} — {@code TokenCounter} SPI used by the agent loop to estimate conversation
@@ -32,6 +33,7 @@ module com.standardapplied.helios.core {
   requires java.logging;
   requires transitive java.net.http;
 
+  exports com.standardapplied.helios.core.cloak;
   exports com.standardapplied.helios.core.common;
   exports com.standardapplied.helios.core.context;
   exports com.standardapplied.helios.core.embedding;
