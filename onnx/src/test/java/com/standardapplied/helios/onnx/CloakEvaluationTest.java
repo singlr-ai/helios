@@ -24,10 +24,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
+import java.util.concurrent.TimeUnit;
 import java.util.function.Function;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Timeout;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 
 /**
@@ -202,6 +204,7 @@ class CloakEvaluationTest {
   }
 
   @Test
+  @Timeout(value = 3, unit = TimeUnit.HOURS)
   void everySetUnderEveryConfiguration() throws IOException, URISyntaxException {
     var root = Path.of(getClass().getResource("/cloak-eval").toURI());
     var sets = new TreeMap<String, List<CloakEvalDocument>>();
