@@ -1,0 +1,154 @@
+/* Copyright (c) 2026 Standard Applied Intelligence Labs | SPDX-License-Identifier: MIT */
+
+package com.standardapplied.helios.core.cloak;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Objects;
+import java.util.function.Predicate;
+import java.util.regex.Pattern;
+
+/**
+ * A {@link Detector} for values that a pattern, often with a checksum, identifies exactly: email
+ * addresses, phone numbers, national identifiers, payment cards, bank accounts and IP addresses,
+ * plus any pattern the caller adds. It is immutable and safe to call from several threads.
+ *
+ * <p>Each pattern is scanned independently, so detections of different patterns may overlap. When a
+ * match fails its check, scanning for that pattern resumes one character after the start of the
+ * rejected match, so a value that follows rejected look-alike text is still found.
+ */
+public final class PatternDetector implements Detector {
+
+  private static final Comparator<Detection> BY_POSITION =
+      Comparator.comparingInt(Detection::start).thenComparingInt(Detection::end);
+
+  private final List<Rule> rules;
+
+  private PatternDetector(List<Rule> rules) {
+    this.rules = rules;
+  }
+
+  /**
+   * A detector for every {@link StandardPattern}.
+   *
+   * @return the detector
+   */
+  public static PatternDetector standard() {
+    var builder = newBuilder();
+    for (var pattern : StandardPattern.values()) {
+      builder.withStandardPattern(pattern);
+    }
+    return builder.build();
+  }
+
+  /**
+   * A builder with no patterns.
+   *
+   * @return the builder
+   */
+  public static Builder newBuilder() {
+    return new Builder();
+  }
+
+  /**
+   * The values of every pattern found in {@code text}.
+   *
+   * @param text the text to scan
+   * @return the detections ordered by start, then end; unmodifiable
+   * @throws NullPointerException if {@code text} is null
+   */
+  @Override
+  public List<Detection> detect(String text) {
+    Objects.requireNonNull(text, "text must not be null");
+    var found = new ArrayList<Detection>();
+    for (var rule : rules) {
+      rule.collect(text, found);
+    }
+    found.sort(BY_POSITION);
+    return List.copyOf(found);
+  }
+
+  private record Rule(String label, Pattern pattern, Predicate<String> accepts) {
+
+    Rule {
+      new Detection(0, 1, label);
+      Objects.requireNonNull(pattern, "pattern must not be null");
+      Objects.requireNonNull(accepts, "accepts must not be null");
+    }
+
+    void collect(String text, List<Detection> found) {
+      var matcher = pattern.matcher(text);
+      var from = 0;
+      while (from <= text.length() && matcher.find(from)) {
+        var accepted = matcher.end() > matcher.start() && accepts.test(matcher.group());
+        if (accepted) {
+          found.add(new Detection(matcher.start(), matcher.end(), label));
+        }
+        from = accepted ? matcher.end() : matcher.start() + 1;
+      }
+    }
+  }
+
+  /** Builds a {@link PatternDetector}. */
+  public static final class Builder {
+
+    private final List<Rule> rules = new ArrayList<>();
+
+    private Builder() {}
+
+    /**
+     * Adds a built-in pattern, labelled with the constant's name.
+     *
+     * @param pattern the built-in pattern
+     * @return this builder
+     * @throws NullPointerException if {@code pattern} is null
+     */
+    public Builder withStandardPattern(StandardPattern pattern) {
+      Objects.requireNonNull(pattern, "pattern must not be null");
+      return withPattern(pattern.name(), pattern.pattern, pattern.accepts);
+    }
+
+    /**
+     * Adds a custom pattern: every non-empty match is a detection.
+     *
+     * @param label the kind of value, as for {@link Detection#label()}
+     * @param pattern the pattern; it must be safe on large inputs, so bounded or possessive
+     * @return this builder
+     * @throws NullPointerException if an argument is null
+     * @throws IllegalArgumentException if {@code label} is not a valid detection label
+     */
+    public Builder withPattern(String label, Pattern pattern) {
+      return withPattern(label, pattern, text -> true);
+    }
+
+    /**
+     * Adds a custom pattern whose matches must also pass a check on the matched text. When the
+     * check rejects a match, scanning resumes one character after the start of that match.
+     *
+     * @param label the kind of value, as for {@link Detection#label()}
+     * @param pattern the pattern; it must be safe on large inputs, so bounded or possessive
+     * @param accepts the check; it must be thread-safe
+     * @return this builder
+     * @throws NullPointerException if an argument is null
+     * @throws IllegalArgumentException if {@code label} is not a valid detection label
+     */
+    public Builder withPattern(String label, Pattern pattern, Predicate<String> accepts) {
+      rules.add(new Rule(label, pattern, accepts));
+      return this;
+    }
+
+    /**
+     * Builds the detector.
+     *
+     * @return the detector
+     * @throws IllegalStateException if no pattern was added
+     */
+    public PatternDetector build() {
+      if (rules.isEmpty()) {
+        throw new IllegalStateException("a PatternDetector needs at least one pattern");
+      }
+      return new PatternDetector(List.copyOf(rules));
+    }
+  }
+}
