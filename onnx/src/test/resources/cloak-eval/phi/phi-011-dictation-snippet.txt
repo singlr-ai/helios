@@ -1,0 +1,2 @@
+# id: phi-011 | kind: dictation | language: en | difficulty: hard
+dictating for patient [[PERSON|sarah mcallister]] date of birth [[DATE|march third nineteen seventy two]] record number [[MEDICAL_RECORD_NUMBER|eight one four two two six]] seen today for follow up of her hashimoto thyroiditis tsh is two point one on levothyroxine seventy five micrograms continue current dose see back in six months period new paragraph she mentions her sister [[PERSON|kim]] was just diagnosed so we discussed screening

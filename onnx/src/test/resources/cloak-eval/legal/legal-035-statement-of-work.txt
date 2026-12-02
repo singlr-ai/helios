@@ -1,0 +1,68 @@
+# id: legal-035 | kind: statement of work | language: en | difficulty: hard
+STATEMENT OF WORK NO. 3
+under the Master Services Agreement dated as of the Effective Date between [[ORGANIZATION|Kestrel Analytics GmbH]] ("[[ORGANIZATION|Kestrel]]") and [[ORGANIZATION|Harbor Point Dental Group, Inc.]] ("[[ORGANIZATION|Harbor Point]]")
+
+1. PROJECT
+1.1 [[ORGANIZATION|Kestrel]] will migrate [[ORGANIZATION|Harbor Point]]'s practice-management data to the new analytics platform.
+1.2 Project code HP-ANL-26. [[ORGANIZATION|Kestrel]]'s project lead is [[PERSON|Søren Lindqvist]]; [[ORGANIZATION|Harbor Point]]'s sponsor is [[PERSON|Fatima Al-Sayed]].
+1.3 The migration covers Services only; hardware procurement is out of scope.
+1.4 Service levels are in Schedule 2.
+
+2. DELIVERABLES
+2.1 Data inventory report, due 15 business days after kickoff.
+2.2 Migration of 14 clinic databases (approx. 2.3 TB).
+2.3 Dashboards delivered in a Tableau-compatible format.
+2.4 Handover training for up to 12 staff.
+2.5 A runbook describing restore procedures under 45 C.F.R. § 164.308(a)(7).
+
+3. SCHEDULE
+3.1 Phase 1 Discovery: weeks 1-3.
+3.2 Phase 2 Migration: weeks 4-10.
+3.3 Phase 3 Hypercare: weeks 11-14.
+3.4 Weeks are counted from kickoff. Public holidays in Germany and the United States extend the schedule day for day.
+
+4. FEES
+4.1 Fixed fee EUR 148,000, invoiced 40% on kickoff, 40% on completion of Phase 2 and 20% on acceptance.
+4.2 Invoices are payable to [[ORGANIZATION|Kestrel]] by bank transfer to [[ACCOUNT_NUMBER|DE89 3704 0044 0532 0130 00]] (BIC COBADEFF).
+4.3 [[ORGANIZATION|Kestrel]] VAT ID [[TAX_ID|DE298887412]]; [[ORGANIZATION|Harbor Point]]'s US EIN is [[TAX_ID|27-4419088]] for withholding purposes.
+4.4 Expenses over EUR 500 need prior written approval.
+4.5 Invoices not disputed within 15 days are deemed correct.
+
+5. PERSONNEL AND ACCESS
+5.1 [[ORGANIZATION|Kestrel]] personnel require VPN credentials. The initial shared token is [[SECRET|kst-9f27-AA41-c0de]] and must be rotated within 24 hours.
+5.2 Production database host [[IP_ADDRESS|10.40.12.77]]; read replica [[IP_ADDRESS|10.40.12.78]].
+5.3 Any laptop used by [[ORGANIZATION|Kestrel]] staff must be listed by serial number, for example SN [[DEVICE_ID|FVFX3K29Q6L4]].
+5.4 Access is least-privilege and logged. Background checks are required for all staff with access to PHI.
+5.5 [[ORGANIZATION|Kestrel]] shall remove access within one (1) business day of a person leaving the project.
+
+6. ACCEPTANCE
+6.1 [[ORGANIZATION|Harbor Point]] has ten (10) business days to accept or reject each deliverable.
+6.2 Deemed acceptance applies if no response is given.
+6.3 Rejection must state the non-conformity in reasonable detail.
+6.4 [[ORGANIZATION|Kestrel]] shall correct and resubmit within ten (10) business days.
+
+7. CHANGE CONTROL
+7.1 Changes require a written Change Order signed by both parties.
+7.2 Rates for changes: EUR 1,150 per day.
+7.3 [[ORGANIZATION|Kestrel]] shall not start changed work before the Change Order is signed.
+
+8. ASSUMPTIONS
+8.1 [[ORGANIZATION|Harbor Point]] provides source database documentation within five (5) days of kickoff.
+8.2 Source systems run supported versions.
+8.3 No more than 2 rounds of review per dashboard.
+8.4 Data is hosted in the EU region only.
+
+9. RISKS
+9.1 Legacy schemas may need remediation, billed under Section 7.
+9.2 Delays by [[ORGANIZATION|Harbor Point]] in providing access move the schedule day for day.
+9.3 If a Security Incident occurs, [[ORGANIZATION|Kestrel]] shall notify [[ORGANIZATION|Harbor Point]] under the MSA and the Business Associate Agreement.
+
+10. CONTACTS
+10.1 [[ORGANIZATION|Kestrel]]: [[PERSON|Søren Lindqvist]], [[PHONE|+49 30 5550 0171]], [[ADDRESS|Linienstrasse 14, 10115 Berlin]].
+10.2 [[ORGANIZATION|Harbor Point]]: [[PERSON|Fatima Al-Sayed]], [[PHONE|(302) 555-0118]], [[ADDRESS|18 Corporate Way, Wilmington, DE 19808]], [[EMAIL|fal-sayed@harborpointdental.example]].
+10.3 Legal escalation: [[ORGANIZATION|Mendoza Lowry & Pike PC]], attn. [[PERSON|Lucía Mendoza]].
+10.4 Escalation path: project leads, then executive sponsors, then counsel.
+
+11. SIGNATURES
+For [[ORGANIZATION|Kestrel]]: [[PERSON|Søren Lindqvist]], signed [[DATE|4 December 2026]].
+For [[ORGANIZATION|Harbor Point]]: [[PERSON|Fatima Al-Sayed]], signed [[DATE|2 December 2026]].

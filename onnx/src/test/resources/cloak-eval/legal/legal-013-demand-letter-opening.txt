@@ -1,0 +1,5 @@
+# id: legal-013 | kind: demand letter | language: en | difficulty: easy
+VIA EMAIL AND CERTIFIED MAIL
+[[DATE|December 1, 2026]]
+Mr. [[PERSON|Mark Ellison]], [[ORGANIZATION|Quillfeather Billing Services]], [[ADDRESS|400 Pearl Street, Austin, TX 78701]]
+Re: Demand for payment of $42,310.00 under the Services Agreement. Unless the Company receives payment within 14 days, Mr. [[PERSON|Ellison]] and his employer should expect suit.

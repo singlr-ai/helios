@@ -1,0 +1,5 @@
+# id: phi-010 | kind: care-coordination chat | language: en | difficulty: hard
+[09:02] [[PERSON|tessa]]: bed 3B is [[PERSON|hunter]], the one from the ED yesterday. [[MEDICAL_RECORD_NUMBER|55120047]] on the wristband
+[09:03] [[PERSON|ravi]]: [[PERSON|hunter grace]] or [[PERSON|hunter brown]]?
+[09:03] [[PERSON|tessa]]: grace. born [[DATE|7/4/1966]], daughter [[PERSON|april]] is the contact, [[PHONE|646-555-0113]]
+[09:05] [[PERSON|ravi]]: ok calling [[ORGANIZATION|pinecrest rehab]], they want his Medicare MBI first, [[HEALTH_PLAN_ID|1EG4-TE5-MK73]]

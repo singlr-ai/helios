@@ -1,0 +1,67 @@
+# id: legal-041 | kind: non-disclosure agreement | language: en | difficulty: easy
+CONFIDENTIALITY AND NON-DISCLOSURE AGREEMENT
+
+This Confidentiality and Non-Disclosure Agreement (this "Agreement") is made on [[DATE|November 16, 2026]] between [[ORGANIZATION|Northfield Regional Medical Center]], a Delaware nonprofit corporation with offices at [[ADDRESS|1800 Lakeshore Drive, Suite 400, Wilmington, DE 19801]] ("[[ORGANIZATION|Northfield]]"), and [[PERSON|Mark Ellison]], an individual residing at [[ADDRESS|47 Thornbury Road, Newark, DE 19711]] (the "Consultant").
+
+BACKGROUND
+[[ORGANIZATION|Northfield]] has engaged the Consultant to review its revenue-cycle processes. In doing so, the Consultant may receive Confidential Information and Protected Health Information.
+
+1. CONFIDENTIAL INFORMATION
+1.1 "Confidential Information" means all non-public information that [[ORGANIZATION|Northfield]] discloses to the Consultant, in any form, including patient information, financial data, payer contracts and security procedures.
+1.2 Confidential Information excludes information that the Consultant can show (a) is or becomes public without breach, (b) was known to the Consultant before disclosure, or (c) is independently developed.
+
+2. OBLIGATIONS
+2.1 The Consultant shall hold Confidential Information in strict confidence.
+2.2 The Consultant shall use it only to perform the review for [[ORGANIZATION|Northfield]].
+2.3 The Consultant shall not copy Confidential Information except as needed for the review.
+2.4 The Consultant shall limit access to individuals approved in writing by [[ORGANIZATION|Northfield]].
+2.5 The Consultant shall store Confidential Information only on encrypted devices.
+
+3. PROTECTED HEALTH INFORMATION
+3.1 The Consultant acknowledges that PHI is protected by HIPAA, 45 C.F.R. Parts 160 and 164.
+3.2 Before receiving PHI, the Consultant shall sign a Business Associate Agreement with [[ORGANIZATION|Northfield]].
+3.3 The Consultant shall report any unauthorised use of PHI to [[PERSON|Priya Raman]] within twenty-four (24) hours.
+
+4. REQUIRED DISCLOSURE
+4.1 If the Consultant is compelled by law to disclose Confidential Information, the Consultant shall give [[ORGANIZATION|Northfield]] prompt notice so that [[ORGANIZATION|Northfield]] may seek a protective order.
+
+5. RETURN OF MATERIALS
+5.1 On request, and in any event when the review ends, the Consultant shall return or destroy all Confidential Information.
+5.2 The Consultant shall certify destruction in writing.
+
+6. TERM
+6.1 This Agreement applies to disclosures made during the review and for two (2) years afterwards.
+6.2 Obligations regarding PHI continue as long as the Consultant retains it.
+
+7. REMEDIES
+7.1 The Consultant agrees that unauthorised disclosure may cause irreparable harm and that [[ORGANIZATION|Northfield]] may seek injunctive relief without posting bond.
+7.2 The prevailing party recovers reasonable attorneys' fees.
+
+8. NO LICENCE
+8.1 Nothing in this Agreement grants the Consultant any rights in the Confidential Information.
+8.2 [[ORGANIZATION|Northfield]] makes no warranty as to its accuracy.
+
+9. GENERAL
+9.1 Governing law. This Agreement is governed by the laws of the State of Delaware.
+9.2 Entire agreement. This Agreement is the whole agreement on its subject.
+9.3 Amendment. Any change must be in writing and signed by both parties.
+9.4 Waiver. A failure to enforce is not a waiver.
+9.5 Severability. An invalid provision shall be reformed to the minimum extent necessary.
+9.6 Assignment. The Consultant may not assign this Agreement.
+
+10. NOTICES
+10.1 To [[ORGANIZATION|Northfield]]: Attn: General Counsel, [[ADDRESS|1800 Lakeshore Drive]], [[ADDRESS|Suite 400]], [[ADDRESS|Wilmington, DE 19801]], [[EMAIL|legal@northfieldrmc.example]].
+10.2 To the Consultant: at the address above, or by email to [[EMAIL|mellison@ellisonrcm.example]], telephone [[PHONE|(302) 555-0177]].
+10.3 Consultant's business: [[ORGANIZATION|Ellison Revenue Cycle Consulting]], website [[URL|https://www.ellisonrcm.example]], EIN [[TAX_ID|83-1107452]].
+
+11. ACKNOWLEDGMENT
+11.1 The Consultant has read and understood this Agreement and has had the opportunity to seek legal advice.
+
+SIGNATURES
+[[ORGANIZATION|NORTHFIELD REGIONAL MEDICAL CENTER]]
+By: [[PERSON|Priya Raman]], Chief Compliance Officer
+Signed: [[DATE|November 16, 2026]]
+
+CONSULTANT
+[[PERSON|Mark Ellison]]
+Signed: [[DATE|November 17, 2026]]

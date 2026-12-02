@@ -1,0 +1,79 @@
+# id: phi-034 | kind: discharge summary | language: en | difficulty: easy
+[[ORGANIZATION|Larkspur Women's Hospital]]
+Labor and Delivery Discharge Summary
+
+Mother: [[PERSON|Anneliese Brandvold]]
+DOB: [[DATE|03/08/1992]]
+MRN: [[MEDICAL_RECORD_NUMBER|LW-4402917]]
+Admitted: [[DATE|11/12/2026]] at 06:10
+Discharged: [[DATE|11/14/2026]] at 11:00
+Obstetrician: Dr. [[PERSON|Fiona McAllister]], NPI [[LICENSE_NUMBER|1432319485]]
+Pediatrician: Dr. [[PERSON|Joseph Abara]], [[ORGANIZATION|Little Acorn Pediatrics]]
+
+Newborn: Baby girl [[PERSON|Linnea Brandvold-Hayes]]
+Newborn MRN: [[MEDICAL_RECORD_NUMBER|LW-4402918]]
+Date and time of birth: [[DATE|11/12/2026]] at 14:26
+Birth weight 3,310 g.
+Apgar scores 8 and 9.
+
+DIAGNOSES
+1. Term pregnancy at 39 weeks 2 days, delivered
+2. Spontaneous vaginal delivery with second-degree laceration
+3. Group B Streptococcus positive, received adequate prophylaxis
+4. Rh positive, no immune globulin required
+
+PRENATAL COURSE
+Ms. [[PERSON|Brandvold]] is a 34-year-old G2P1 with an uncomplicated pregnancy.
+Glucose challenge normal at 28 weeks.
+She received Tdap at 30 weeks.
+Her partner [[PERSON|Dale Hayes]] attended all visits and was present for the delivery.
+Her doula, [[PERSON|Mirabel Ocampo]], supported labor.
+
+LABOR AND DELIVERY
+Admitted in spontaneous labor at 39 weeks 2 days with a Bishop score of 8.
+Membranes ruptured artificially at 12:40 with clear fluid.
+Epidural placed at 5 cm.
+Pushing lasted 38 minutes.
+Delivery was spontaneous over a second-degree perineal laceration repaired with 3-0 Vicryl.
+Estimated blood loss 380 mL. Placenta delivered intact.
+
+POSTPARTUM COURSE
+Uterine fundus firm.
+Lochia moderate.
+Pain controlled with ibuprofen and acetaminophen.
+Voiding spontaneously.
+Tolerating regular diet.
+Hemoglobin 11.4 g/dL on postpartum day 1.
+Blood pressure normal throughout.
+Edinburgh Postnatal Depression Scale 4.
+Breastfeeding established with lactation support; baby latching well and weight loss 5.2 percent at 40 hours.
+
+NEWBORN COURSE
+Hearing screen passed bilaterally.
+Critical congenital heart disease screen passed.
+Hepatitis B vaccine given.
+Newborn metabolic screen sent.
+Transcutaneous bilirubin 6.1 at 36 hours, low risk.
+Circumcision not requested.
+
+DISCHARGE MEDICATIONS
+Ibuprofen 600 mg every 6 hours as needed with food
+Acetaminophen 650 mg every 6 hours as needed
+Prenatal vitamin once daily
+Docusate 100 mg twice daily
+
+INSTRUCTIONS
+Pelvic rest and nothing in the vagina for 6 weeks.
+Call for fever above 100.4 F, heavy bleeding soaking a pad an hour, severe headache, or calf pain.
+Safe sleep for baby: on the back, in a separate crib.
+
+FOLLOW-UP
+Baby visit with Dr. [[PERSON|Abara]] on [[DATE|11/17/2026]] at 9:00 AM, [[PHONE|(612) 555-0133]]
+Postpartum visit with Dr. [[PERSON|McAllister]] in 3 weeks; blood pressure check in 3 days
+Home address on file: [[ADDRESS|2214 Sycamore Street, Minneapolis, MN 55406]]
+Contact: [[PHONE|612-555-0187]]; email [[EMAIL|anneliese.brandvold@mailbox.example]]
+
+Birth certificate worksheet completed and signed by both parents.
+The social security number application for the newborn was submitted through the state vital records office.
+Insurance: [[ORGANIZATION|North Star Family Health]], subscriber [[PERSON|Anneliese Brandvold]], ID [[HEALTH_PLAN_ID|NSF-2208-47711]]
+Prepared by: [[PERSON|Joyce Kimura]], RN, [[DATE|11/14/2026]]

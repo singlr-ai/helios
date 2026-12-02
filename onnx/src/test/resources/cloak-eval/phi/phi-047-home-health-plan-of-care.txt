@@ -1,0 +1,72 @@
+# id: phi-047 | kind: home health plan of care | language: en | difficulty: easy
+HOME HEALTH CERTIFICATION AND PLAN OF CARE
+Agency: [[ORGANIZATION|Brookside Home Health Services]]
+Agency address: [[ADDRESS|830 Tanglewood Drive, Louisville, KY 40205]]
+Agency phone: [[PHONE|(502) 555-0136]]   Agency NPI [[LICENSE_NUMBER|1895559791]]
+Certification period: [[DATE|11/25/2026]] to [[DATE|01/23/2027]]
+Start of care date: [[DATE|11/25/2026]]
+
+PATIENT
+Name: [[PERSON|Harriet Ellison-Park]]
+Date of birth: [[DATE|06/09/1947]]
+Medicare number: [[HEALTH_PLAN_ID|2YP8-GD3-RV59]]
+Patient record number: [[MEDICAL_RECORD_NUMBER|BHH-114207]]
+Address: [[ADDRESS|412 Larkspur Avenue, Louisville, KY 40206]]
+Phone: [[PHONE|(502) 555-0192]]
+
+CERTIFYING PHYSICIAN
+Dr. [[PERSON|Narendra Bhatt]]
+NPI [[LICENSE_NUMBER|1711471049]]
+Phone [[PHONE|(502) 555-0118]]   Fax [[PHONE|(502) 555-0119]]
+Face-to-face encounter date: [[DATE|11/20/2026]]
+
+DIAGNOSES
+Principal: Heart failure with reduced ejection fraction (I50.22)
+Secondary: Chronic kidney disease stage 3 (N18.30); type 2 diabetes with neuropathy (E11.40); hypertension (I10)
+
+HOMEBOUND STATUS
+Patient requires a walker and the assistance of another person to leave home. Leaving home requires considerable and taxing effort because of dyspnea on minimal exertion. Absences from home are infrequent and for medical care or religious services.
+
+ORDERS FOR SERVICES
+Skilled nursing: 3 visits per week for 2 weeks, then 2 visits per week for 3 weeks, then 1 visit per week for 4 weeks, plus 3 as needed visits for decompensation.
+Physical therapy: 2 visits per week for 4 weeks.
+Home health aide: 2 visits per week for 6 weeks for bathing.
+Medical social worker: 1 evaluation visit.
+
+SKILLED NURSING INTERVENTIONS
+1. Assess cardiopulmonary status, weight, edema and vital signs at each visit.
+2. Teach daily weights; call the agency for a gain of 3 pounds in a day or 5 pounds in a week.
+3. Teach sodium restriction of 2 grams per day and fluid restriction of 1.5 liters per day.
+4. Medication reconciliation and teaching on furosemide, carvedilol, sacubitril-valsartan and spironolactone.
+5. Foot care and glucose log review for diabetes.
+
+MEDICATIONS
+Furosemide 40 mg every morning
+Carvedilol 12.5 mg twice daily
+Sacubitril-valsartan 49/51 mg twice daily
+Spironolactone 25 mg daily
+Insulin glargine 18 units nightly
+Metformin held due to kidney function
+
+GOALS
+Patient will state the signs of fluid overload within 2 weeks.
+Patient will weigh daily and keep a log with 90 percent adherence.
+Patient will have no hospital readmission during the certification period.
+Patient will walk 100 feet with a walker without rest within 4 weeks.
+
+DURABLE EQUIPMENT
+Rolling walker, bathroom scale, shower chair, home oxygen not required.
+
+SAFETY AND CAREGIVERS
+Patient lives with her husband, [[PERSON|Lionel Park]], who is a willing and able caregiver.
+Daughter [[PERSON|Naomi Ellison]] lives nearby and helps with groceries; phone [[PHONE|(502) 555-0121]].
+Fall risk: high. Grab bars recommended for the bathroom. Smoke detectors present.
+Emergency plan: call 911; agency after-hours line [[PHONE|(502) 555-0199]].
+
+REHABILITATION POTENTIAL AND DISCHARGE PLAN
+Good potential to meet goals. Discharge when goals are met and the patient can self-manage, with follow-up by the cardiologist.
+
+PHYSICIAN CERTIFICATION
+I certify that this patient is confined to the home and needs intermittent skilled nursing and therapy services, and that a plan of care has been established and will be reviewed by me.
+Signature: Dr. [[PERSON|Bhatt]]   Date signed: [[DATE|11/27/2026]]
+Verbal start of care order obtained by [[PERSON|Kayla Montgomery]], RN, on [[DATE|11/24/2026]].

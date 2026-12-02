@@ -1,0 +1,64 @@
+# id: legal-047 | kind: board consent and secretary certificate | language: en | difficulty: hard
+ACTION BY UNANIMOUS WRITTEN CONSENT OF THE BOARD OF DIRECTORS OF [[ORGANIZATION|IRONBARK CAPITAL PARTNERS GP, INC.]]
+
+The undersigned, being all of the members of the Board of Directors (the "Board") of [[ORGANIZATION|Ironbark Capital Partners GP, Inc.]], a Delaware corporation (the "Company"), acting without a meeting under Section 141(f) of the Delaware General Corporation Law, adopt the following resolutions effective upon the last signature below.
+
+RESOLUTION 1 - APPROVAL OF CREDIT FACILITY
+WHEREAS, the Company, as general partner of [[ORGANIZATION|Ironbark Capital Partners LP]] ("[[ORGANIZATION|Ironbark]]"), has negotiated a revolving credit facility of $12,000,000 with [[ORGANIZATION|Thames Mercantile Bank]] (the "Lender");
+WHEREAS, the Board has reviewed the term sheet and the advice of counsel;
+NOW, THEREFORE, BE IT RESOLVED, that the facility is approved on the terms presented to the Board.
+RESOLVED FURTHER, that [[PERSON|Hannah Brook]], General Counsel and Secretary, and [[PERSON|Wei Zhang]], Chief Financial Officer, are each authorized to sign the loan documents.
+
+RESOLUTION 2 - BANK ACCOUNTS
+RESOLVED, that the Company may open and maintain the operating account at the Lender, and that the authorized signatories on the account shall be [[PERSON|Brook]] and [[PERSON|Zhang]].
+RESOLVED FURTHER, that [[ORGANIZATION|Ironbark]]'s existing account no. [[ACCOUNT_NUMBER|6609 2174 8830]] (ABA [[ROUTING_NUMBER|011000015]]) will be the source of the initial capital contribution.
+
+RESOLUTION 3 - SECURITY AGREEMENT
+RESOLVED, that [[ORGANIZATION|Ironbark]] may grant the Lender a security interest in its receivables, and that officers may file UCC-1 financing statements with the Delaware Secretary of State.
+RESOLVED FURTHER, that the officers may provide the Company's taxpayer identification number [[TAX_ID|47-3321908]] on all forms.
+
+RESOLUTION 4 - GENERAL AUTHORITY
+RESOLVED, that the officers are authorized to take all actions and pay all fees necessary to carry out these resolutions.
+RESOLVED FURTHER, that prior actions consistent with these resolutions are ratified.
+
+RESOLUTION 5 - SEVERABILITY AND COUNTERPARTS
+This consent may be signed in counterparts, including by electronic signature, each of which is an original.
+This consent shall be filed with the minutes of the proceedings of the Board.
+
+DIRECTORS:
+
+/s/ [[PERSON|HANNAH BROOK]]                     Dated: [[DATE|11/16/2026]]
+/s/ [[PERSON|OLGA PETROV]]                      Dated: [[DATE|11/17/2026]]
+/s/ [[PERSON|WEI ZHANG]]                        Dated: [[DATE|11/17/2026]]
+/s/ [[PERSON|ABIGAIL MARK]]                     Dated: [[DATE|11/18/2026]]
+
+SECRETARY'S CERTIFICATE
+
+I, [[PERSON|Hannah Brook]], Secretary of [[ORGANIZATION|Ironbark Capital Partners GP, Inc.]], certify that:
+1. Attached as Exhibit A is a true copy of the certificate of incorporation.
+2. Attached as Exhibit B is a true copy of the bylaws, which have not been amended.
+3. The foregoing resolutions were duly adopted and remain in full force.
+4. Each person named below holds the office indicated and the signature opposite the name is genuine.
+
+Name                      Office                       Specimen signature
+[[PERSON|Hannah Brook]]              Secretary                    ______________
+[[PERSON|Wei Zhang]]                 Chief Financial Officer      ______________
+[[PERSON|Olga Petrov]]               President                    ______________
+
+Executed on [[DATE|November 19, 2026]].
+
+NOTARY ACKNOWLEDGMENT
+State of New York.
+On [[DATE|November 19, 2026]], before me appeared [[PERSON|Hannah Brook]], who proved her identity by a driver's licence, number [[LICENSE_NUMBER|B 412 889 337]].
+[[PERSON|Beatrice Lund]], Notary Public, commission no. [[LICENSE_NUMBER|01LU6218834]].
+
+COMPANY CONTACT FOR THE LENDER
+[[ORGANIZATION|Ironbark Capital Partners LP]]
+[[ADDRESS|1 Harborview Plaza, 14th Floor]]
+[[ADDRESS|Boston, MA 02110]]
+Attn: [[PERSON|Brook]]
+Tel [[PHONE|(617) 555-0152]]  Email [[EMAIL|hbrook@ironbarkcap.example]]
+
+[End of consent package. Originals retained in the minute book.]
+Distribution: the Lender; the Company's counsel; the Secretary.
+Filing status: not yet filed with the Delaware Division of Corporations.

@@ -1,0 +1,62 @@
+# id: phi-035 | kind: operative note (dictated) | language: en | difficulty: hard
+operative report dictated by doctor [[PERSON|rajiv malhotra]] for patient [[PERSON|walter greene]]
+the patient is a sixty one year old man born [[DATE|february ninth nineteen sixty five]]
+hospital number [[MEDICAL_RECORD_NUMBER|nine zero four four one one eight]]
+date of operation [[DATE|november nineteenth twenty twenty six]]
+the case was done at [[ORGANIZATION|kingsbridge university surgical center]] in operating room four
+preoperative diagnosis adenocarcinoma of the pancreatic head
+postoperative diagnosis same
+procedure performed pylorus preserving pancreaticoduodenectomy modified whipple with reconstruction
+surgeon doctor [[PERSON|malhotra]]
+first assistant doctor [[PERSON|selene marchetti]]
+second assistant [[PERSON|tobias king]] physician assistant
+anesthesiologist doctor [[PERSON|wanjiru kamau]]
+anesthesia general endotracheal with a thoracic epidural
+estimated blood loss four hundred fifty milliliters
+fluids crystalloid three thousand milliliters
+drains two closed suction drains and a feeding jejunostomy tube
+specimen pancreatic head duodenum and gallbladder to pathology
+complications none
+no blood transfusion was required
+the patient has no known drug allergies
+implants none
+sponge count correct at the start of the case
+indications for the procedure
+mister [[PERSON|greene]] presented with painless jaundice and a thirty pound weight loss
+his wife [[PERSON|ruth]] says he stopped working at [[ORGANIZATION|harborview freight lines]] in the spring because of fatigue
+imaging showed a two point two centimeter mass in the head of the pancreas without vascular involvement
+biopsy by endoscopic ultrasound confirmed adenocarcinoma
+he was seen in tumor board and recommended for resection after neoadjuvant therapy
+he completed four cycles of folfirinox with a good response and ca nineteen nine fell from three hundred to forty
+the risks benefits and alternatives were discussed and his wife [[PERSON|ruth]] was present for consent
+description of the procedure
+the patient was brought to the operating room and placed supine
+a time out was performed confirming the patient procedure and site
+after induction a foley catheter was placed and the abdomen was prepped and draped in sterile fashion
+a bilateral subcostal incision was made and the peritoneal cavity entered
+there was no ascites and no evidence of peritoneal or liver metastases
+the lesser sac was opened and the stomach retracted
+a wide kocher maneuver was performed to mobilize the duodenum
+the superior mesenteric vein was identified and a tunnel developed behind the neck of the pancreas
+the gallbladder was taken down from the liver bed and the cystic duct and artery were ligated
+the common hepatic duct was divided above the cystic duct insertion
+the gastroduodenal artery was identified ligated and divided
+the duodenum was divided one centimeter distal to the pylorus with a gia stapler
+the jejunum was divided at the ligament of treitz
+the pancreas was divided at the neck with electrocautery
+the uncinate process was dissected off the superior mesenteric artery with all vessels ligated
+the specimen was passed off and margins were marked for pathology
+frozen section of the pancreatic neck margin was negative for carcinoma
+reconstruction was performed with an end to side pancreaticojejunostomy in two layers
+a hepaticojejunostomy was then fashioned with interrupted four oh pds sutures
+a duodenojejunostomy was created in an antecolic fashion
+a feeding jejunostomy was placed distally
+two drains were left near the anastomoses and brought out through separate stab incisions
+the fascia was closed with looped pds and the skin with staples
+sponge needle and instrument counts were correct times two
+the patient tolerated the procedure and was transferred to the surgical intensive care unit in stable condition
+i was present for the entire procedure
+plan keep drains until amylase is low and the diet is advanced follow up with doctor [[PERSON|malhotra]] in the office
+report to be copied to the referring physician doctor [[PERSON|esperanza cruz]] and to the oncology clinic
+dictated [[DATE|november nineteenth twenty twenty six]] transcribed [[DATE|november twentieth twenty twenty six]]
+end of dictation

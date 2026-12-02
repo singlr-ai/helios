@@ -1,0 +1,5 @@
+# id: phi-014 | kind: patient portal email | language: en | difficulty: easy
+Subject: Your lab results are ready
+Hi [[PERSON|Neha]], new results from [[ORGANIZATION|Prairie Wind Clinic]] are available. Sign in to view them: [[URL|https://portal.prairiewindclinic.example/results/7f3a9c21]]
+Questions? Write to [[EMAIL|nurses@prairiewindclinic.example]] or visit [[URL|www.prairiewindclinic.example]]. Learn about your privacy rights at www.hhs.gov/hipaa.
+[[ORGANIZATION|Prairie Wind Clinic]] Care Team

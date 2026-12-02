@@ -1,0 +1,17 @@
+# id: phi-017 | kind: SOAP note | language: en | difficulty: easy
+SOAP NOTE - ESTABLISHED PATIENT VISIT
+Clinic: [[ORGANIZATION|Cobblestone Internal Medicine]]
+Patient: [[PERSON|Linda Hargrove]]
+DOB: [[DATE|05/12/1971]]
+MRN: [[MEDICAL_RECORD_NUMBER|2208841]]
+Date of service: [[DATE|11/18/2026]]
+Provider: Dr. [[PERSON|Anil Mehta]]
+
+S: Ms. [[PERSON|Hargrove]] returns for follow-up of type 2 diabetes and hypertension. Home glucose 110-160 fasting. Denies polyuria, chest pain or visual change. Her husband [[PERSON|Raymond]] attends and reports she has been walking 30 minutes daily. Family history notable for Parkinson disease in her father.
+O: BP 134/82, HR 76, BMI 31.2. Monofilament sensation intact. HbA1c 7.2% (was 7.9%). Creatinine 0.9 mg/dL. PHQ-9 score 6.
+A: 1. Type 2 diabetes mellitus without complication (E11.9), improving on metformin 1000 mg twice daily.
+   2. Essential hypertension (I10), at goal on lisinopril 20 mg.
+   3. Obesity, class 1.
+P: Continue metformin and lisinopril. Add atorvastatin 20 mg nightly. Referral to the diabetes education program. Repeat HbA1c and lipid panel in 3 months. Return in 3 months, or sooner with symptoms.
+Visit billed 99214. Time spent 32 minutes.
+Signed: Dr. [[PERSON|Mehta]], [[DATE|11/18/2026]]

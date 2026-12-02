@@ -1,0 +1,64 @@
+# id: phi-044 | kind: engineering postmortem | language: en | difficulty: hard
+Postmortem: duplicate appointment reminders sent to patients (SEV2)
+Date of incident: [[DATE|2026-11-19]]
+Authors: [[PERSON|Priyanka Venkataraman]], [[PERSON|Leif Andersson]]
+Status: final, reviewed by the privacy officer [[PERSON|Mona Castellanos]]
+
+SUMMARY
+A retry bug in the reminder worker sent up to 11 copies of the same appointment reminder to 1,904 patients over 40 minutes.
+No messages went to the wrong person. Each message included the patient first name, clinic name, date and time.
+The SMS vendor [[ORGANIZATION|Beacon Messaging]] throttled the account at 06:52.
+Detection: a patient replied with a confused message and the front desk forwarded it to support.
+The alerting rule for queue depth did not fire because depth stayed flat while retries grew.
+The fix was a rollback; the permanent fix is in the action items below.
+
+IMPACT
+Severity 2 because the content was limited and no records were exposed.
+1,904 patients received duplicates. 37 replied STOP. 6 phoned the clinic.
+Two clinics, [[ORGANIZATION|Alder Creek Pediatrics]] and [[ORGANIZATION|Southpoint Dermatology]], paused outbound reminders for the day.
+
+TIMELINE (all times Pacific)
+06:11 deploy of worker 2.8.0 begins
+06:14 first duplicate observed by a patient reply
+06:31 support ticket opened by [[PERSON|Nia Okoye]]
+06:40 on-call engineer [[PERSON|Leif Andersson]] paged
+06:52 vendor throttles the account
+07:05 worker rolled back to 2.7.9
+07:30 queue drained, incident closed
+
+ROOT CAUSE
+The worker acknowledged a queue message only after the vendor call returned. When the vendor responded slowly, the visibility timeout expired and the message was redelivered. Version 2.8.0 reduced the timeout from 60 seconds to 5 seconds.
+
+EVIDENCE (log lines pasted from the aggregator, values are real)
+worker-3 retry=7 to=[[PHONE|+1 206 555 0138]] name=[[PERSON|Tamsin]] appt=[[DATE|2026-11-20]] status=queued
+worker-3 retry=8 to=[[PHONE|+1 206 555 0138]] name=[[PERSON|Tamsin]] appt=[[DATE|2026-11-20]] status=queued
+worker-1 retry=2 to=[[PHONE|+1 425 555 0171]] name=[[PERSON|Jorge]] appt=[[DATE|2026-11-23]] status=queued
+worker-2 vendor 429 from [[IP_ADDRESS|192.0.2.88]] body={"error":"rate_limited"}
+worker-2 POST [[URL|https://api.beaconmsg.example/v2/send]] auth=Bearer [[SECRET|bm_live_8fT3kP0xQ2vN7cLw9ZhA]]
+worker-2 callback_url=[[URL|https://hooks.alderpeds.example/sms/status?token=Zk93LmQ]]
+
+The API key above was logged by the debug formatter and has been rotated. A scan of the aggregator found it in 3,114 lines.
+
+WHAT WENT WELL
+Rollback was fast and the dashboards showed the duplicate rate clearly.
+The privacy officer was reached within 10 minutes.
+
+WHAT WENT POORLY
+The deploy was not canaried. Debug logging of headers was left on in production.
+The vendor throttle was the first hard stop; we had no internal rate limit.
+
+ACTION ITEMS
+1. Acknowledge the message before the vendor call and use an idempotency key per appointment. Owner [[PERSON|Priyanka Venkataraman]].
+2. Add a per-tenant send limit of 5 messages per patient per day. Owner [[PERSON|Leif Andersson]].
+3. Redact Authorization headers and phone numbers in the log formatter. Owner [[PERSON|Henrik Solberg]].
+4. Rotate all vendor keys and review the aggregator access list. Owner security.
+5. Update the reminder template to remove the first name. Owner [[PERSON|Mona Castellanos]].
+6. Add a canary stage for the worker with 1 percent traffic.
+7. Notify the covered entities per the business associate agreements; assessment in progress under 45 C.F.R. section 164.410.
+
+CONTACTS
+Vendor support [[EMAIL|support@beaconmsg.example]], [[PHONE|888-555-0123]]
+Privacy officer [[EMAIL|mona.castellanos@carelinkhealth.example]]
+Internal runbook [[URL|https://wiki.carelinkhealth.example/runbooks/reminder-worker]]
+Incident channel archived. Review meeting held with all authors.
+End of document.

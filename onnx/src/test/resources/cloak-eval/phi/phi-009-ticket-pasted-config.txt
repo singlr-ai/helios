@@ -1,0 +1,7 @@
+# id: phi-009 | kind: support ticket | language: en | difficulty: hard
+ticket 8812, customer pasted their integration config, redact before sharing outside support
+fhir.base=[[URL|https://ehr.hollowbrook-health.example/fhir/r4]]
+fhir.client_id=hb-prod-7731
+fhir.client_secret=[[SECRET|k9Qz-71xLm0pVt3aRb8Nw2Ue]]
+smtp.host=[[IP_ADDRESS|10.20.31.7]]  smtp.user=relay  smtp.password=[[SECRET|Mq7!vL2#zR9w]]
+retry.max=5 timeout.ms=3000 tls=true

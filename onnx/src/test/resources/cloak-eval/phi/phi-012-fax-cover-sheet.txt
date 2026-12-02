@@ -1,0 +1,6 @@
+# id: phi-012 | kind: fax cover sheet | language: en | difficulty: easy
+FAX COVER SHEET          Date: [[DATE|12/01/2026]]          Pages: 4 including cover
+To: Dr. [[PERSON|Elena Moretti]]          Fax: [[PHONE|(215) 555-0198]]
+From: [[ORGANIZATION|Keystone Cardiology Associates]]          Tel: [[PHONE|(215) 555-0100]]
+Re: [[PERSON|Antonio Ferrante]], DOB [[DATE|02/11/1955]], echocardiogram report and ECG tracing
+CONFIDENTIAL: this fax contains protected health information intended only for the addressee. If you received it in error, notify the sender and destroy all copies.

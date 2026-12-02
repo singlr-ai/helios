@@ -1,0 +1,5 @@
+# id: phi-007 | kind: email | language: en | difficulty: medium
+From: [[EMAIL|j.castellano@mailbox.example]]
+To: [[EMAIL|billing@ridgelinepeds.example]]
+Subject: pay statement
+Hi, please charge my Visa [[PAYMENT_CARD|4111 1111 1111 1111]] for statement [[ACCOUNT_NUMBER|ST-70421]], the balance of $186.40 for [[PERSON|Ella]]'s visit. I am [[PERSON|Joaquin Castellano]], parent of [[PERSON|Ella]] ([[DATE|06/21/2019]]). Please email a receipt.

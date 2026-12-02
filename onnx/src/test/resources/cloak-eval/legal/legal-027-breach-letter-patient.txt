@@ -1,0 +1,25 @@
+# id: legal-027 | kind: breach notification letter | language: en | difficulty: easy
+[[ORGANIZATION|Verdant Valley Clinic]]
+[[ADDRESS|725 Fernwood Road, Boise, ID 83702]]
+
+[[DATE|December 1, 2026]]
+
+[[PERSON|Rose Tanaka]]
+[[ADDRESS|1180 Juniper Lane, Meridian, ID 83642]]
+
+NOTICE OF DATA BREACH
+
+Dear Ms. [[PERSON|Tanaka]]:
+
+We are writing to tell you about an incident that involved some of your protected health information.
+
+What happened. On [[DATE|September 14, 2026]], an employee of [[ORGANIZATION|Verdant Valley Clinic]] reported that a laptop had been stolen from a locked vehicle. We discovered on [[DATE|September 16, 2026]] that the laptop was not encrypted.
+
+What information was involved. Your name, date of birth, medical record number [[MEDICAL_RECORD_NUMBER|VV-5530918]], and health plan member ID [[HEALTH_PLAN_ID|WTX-4471029-02]] were stored on the device. Your Social Security number was not.
+
+What we are doing. [[ORGANIZATION|Verdant Valley]] has notified the U.S. Department of Health and Human Services as required by 45 C.F.R. § 164.408 and is offering 24 months of credit monitoring at no cost.
+
+What you can do. Review your explanation of benefits statements. Call [[PERSON|Hannah Brook]] at [[PHONE|1-800-555-0114]] or write to [[EMAIL|privacy@verdantvalley.example]].
+
+Sincerely,
+[[PERSON|Hannah Brook]], Privacy Officer

@@ -1,0 +1,18 @@
+# id: phi-029 | kind: intake form (Spanish) | language: es | difficulty: medium
+FORMULARIO DE INGRESO - [[ORGANIZATION|Centro de Salud Esperanza]]
+Nombre del paciente: [[PERSON|Rosario Elena Gutiérrez Mora]]
+Fecha de nacimiento: [[DATE|22 de agosto de 1961]]
+Dirección: [[ADDRESS|Avenida Juárez 312, Interior 4, El Paso, TX 79901]]
+Teléfono: [[PHONE|(915) 555-0122]]
+Correo electrónico: [[EMAIL|rgutierrez61@correo.example]]
+Número de seguro social: [[SSN|078-05-1120]]
+Empleador: [[ORGANIZATION|Panadería La Estrella]]
+Seguro médico: [[ORGANIZATION|Frontera Salud Plan]], número de miembro [[HEALTH_PLAN_ID|FSP-3310-8872]]
+
+Motivo de la consulta: La paciente refiere dolor de cabeza intenso desde hace tres días, con náuseas y sensibilidad a la luz. Tiene antecedentes de hipertensión y diabetes tipo 2. Toma metformina y enalapril. Su esposo, el señor [[PERSON|Ignacio Mora]], la acompaña y traduce porque ella habla poco inglés.
+
+Alergias: ninguna conocida.
+Contacto de emergencia: [[PERSON|Ignacio Mora]], esposo, [[PHONE|(915) 555-0181]].
+
+English summary for the triage nurse: 64-year-old woman, 3 days of severe headache with nausea and photophobia, history of hypertension and type 2 diabetes. BP 168/100 on arrival. Interpreter requested for the visit.
+Firma de la paciente: [[PERSON|Rosario Gutiérrez]]     Fecha: [[DATE|2 de diciembre de 2026]]

@@ -1,0 +1,2 @@
+# id: phi-015 | kind: voicemail transcript | language: en | difficulty: hard
+hey its [[PERSON|april]] from the front desk at [[ORGANIZATION|harmon street urgent care]] calling for mister [[PERSON|rosen]] about the x ray from monday, the number i have for you is [[PHONE|seven eight one five five five zero one six two]] so if thats wrong call us back and ask for [[PERSON|april]] or leave a message after the tone, thanks so much

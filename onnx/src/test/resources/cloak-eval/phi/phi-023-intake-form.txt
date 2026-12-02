@@ -1,0 +1,29 @@
+# id: phi-023 | kind: new patient intake form | language: en | difficulty: easy
+NEW PATIENT REGISTRATION - [[ORGANIZATION|Sunrise Pediatric and Family Care]]
+
+PATIENT INFORMATION
+Full name: [[PERSON|Daniel Eugene Ruiz]]
+Date of birth: [[DATE|09/09/1994]]
+Social Security number: [[SSN|219-09-9999]]
+Home address: [[ADDRESS|1180 Magnolia Boulevard, Apt 6, Tampa, FL 33606]]
+Mobile phone: [[PHONE|(813) 555-0137]]
+Email: [[EMAIL|d.ruiz94@mailbox.example]]
+Driver's license: [[LICENSE_NUMBER|R200-460-94-209-0]], State of Florida
+Employer: [[ORGANIZATION|Baywater Marine Supply]]
+Preferred language: English
+
+EMERGENCY CONTACT
+Name: [[PERSON|Lucia Ruiz]]     Relationship: mother     Phone: [[PHONE|(813) 555-0171]]
+
+INSURANCE
+Primary insurer: [[ORGANIZATION|Gulfstream Health Partners]]
+Subscriber ID: [[HEALTH_PLAN_ID|GHP9920417731]]     Group number: [[HEALTH_PLAN_ID|88213]]
+Subscriber: Self
+
+MEDICAL HISTORY (check all that apply)
+[x] Asthma   [ ] Diabetes   [x] Seasonal allergies   [ ] Epilepsy   [ ] Heart disease
+Current medications: albuterol inhaler as needed; cetirizine 10 mg
+Allergies: penicillin (rash)
+
+I authorize the practice to bill my insurer and acknowledge receipt of the Notice of Privacy Practices under HIPAA.
+Signature: [[PERSON|Daniel E. Ruiz]]     Date: [[DATE|11/30/2026]]

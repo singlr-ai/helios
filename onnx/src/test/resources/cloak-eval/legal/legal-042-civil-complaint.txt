@@ -1,0 +1,66 @@
+# id: legal-042 | kind: civil complaint | language: en | difficulty: hard
+IN THE UNITED STATES DISTRICT COURT FOR THE DISTRICT OF COLORADO
+
+[[ORGANIZATION|ROSEWOOD SURGICAL ASSOCIATES]],
+                    Plaintiff,
+v.                                                  Civil Action No. [[CASE_NUMBER|1:26-cv-03317-NYW]]
+[[ORGANIZATION|QUILLFEATHER BILLING SERVICES]] and [[PERSON|MARK ELLISON]],
+                    Defendants.
+
+COMPLAINT AND DEMAND FOR JURY TRIAL
+
+Plaintiff [[ORGANIZATION|Rosewood Surgical Associates]] ("[[ORGANIZATION|Rosewood]]"), by its attorneys, for its Complaint against Defendants [[ORGANIZATION|Quillfeather Billing Services]] ("[[ORGANIZATION|Quillfeather]]") and [[PERSON|Mark Ellison]] ("[[PERSON|Ellison]]"), alleges as follows:
+
+NATURE OF THE ACTION
+1. This is an action for breach of contract, conversion and violation of the Colorado Consumer Protection Act arising from the diversion of patient payments.
+2. [[ORGANIZATION|Quillfeather]] contracted to collect payments for [[ORGANIZATION|Rosewood]] and to remit them weekly.
+3. Instead, between [[DATE|February 2, 2026]] and [[DATE|September 25, 2026]], [[ORGANIZATION|Quillfeather]] kept at least $311,408.00.
+
+PARTIES
+4. [[ORGANIZATION|Rosewood]] is a Colorado professional corporation with its principal place of business at [[ADDRESS|4100 Summit Parkway, Suite 220, Denver, CO 80202]].
+5. [[ORGANIZATION|Quillfeather]] is a Texas limited liability company with its principal place of business at [[ADDRESS|400 Pearl Street, Austin, TX 78701]].
+6. [[PERSON|Ellison]] is the founder and sole manager of [[ORGANIZATION|Quillfeather]] and resides in Texas.
+
+JURISDICTION AND VENUE
+7. This Court has jurisdiction under 28 U.S.C. § 1332 because the parties are citizens of different states and the amount in controversy exceeds $75,000.
+8. Venue is proper under 28 U.S.C. § 1391(b)(2) because a substantial part of the events occurred in this District.
+
+FACTUAL ALLEGATIONS
+9. On [[DATE|January 12, 2026]], [[ORGANIZATION|Rosewood]] and [[ORGANIZATION|Quillfeather]] signed a Services Agreement, a copy of which is Exhibit 1.
+10. [[PERSON|Ellison]] signed the Services Agreement for [[ORGANIZATION|Quillfeather]].
+11. Under Section 4, [[ORGANIZATION|Quillfeather]] was to deposit all collections into [[ORGANIZATION|Rosewood]]'s lockbox account no. [[ACCOUNT_NUMBER|2208 5531 907]] at [[ORGANIZATION|Front Range Bank & Trust]] (routing [[ROUTING_NUMBER|121000248]]).
+12. Beginning on [[DATE|February 2, 2026]], deposits were instead sent to an account controlled by [[ORGANIZATION|Quillfeather]], account no. [[ACCOUNT_NUMBER|6630 4418 8841]].
+13. On [[DATE|August 14, 2026]], [[ORGANIZATION|Rosewood]]'s controller, [[PERSON|Beatrice Lund]], discovered the shortfall in a reconciliation.
+14. [[PERSON|Lund]] emailed [[PERSON|Ellison]] at [[EMAIL|mark@quillfeatherbilling.example]] the same day and received no answer.
+15. [[ORGANIZATION|Rosewood]] sent written demand on [[DATE|September 29, 2026]].
+16. [[ORGANIZATION|Quillfeather]] has not paid.
+17. Patient accounts were also handled improperly; the affected records include patient account [[MEDICAL_RECORD_NUMBER|RS-0045518]].
+
+COUNT I - BREACH OF CONTRACT (against [[ORGANIZATION|Quillfeather]])
+18. [[ORGANIZATION|Rosewood]] incorporates the preceding paragraphs.
+19. The Services Agreement is a valid contract.
+20. [[ORGANIZATION|Rosewood]] performed its obligations.
+21. [[ORGANIZATION|Quillfeather]] breached Section 4 by failing to remit collections.
+22. [[ORGANIZATION|Rosewood]] has been damaged in an amount to be proven at trial.
+
+COUNT II - CONVERSION (against all Defendants)
+23. [[ORGANIZATION|Rosewood]] owned the funds collected.
+24. [[ORGANIZATION|Quillfeather]] and [[PERSON|Ellison]] exercised dominion over the funds without authority.
+25. [[ORGANIZATION|Rosewood]] demanded their return.
+
+PRAYER FOR RELIEF
+Plaintiff requests judgment for damages, pre- and post-judgment interest, costs, and attorneys' fees.
+
+Dated: [[DATE|November 30, 2026]]
+Respectfully submitted,
+[[ORGANIZATION|MENDOZA LOWRY & PIKE PC]]
+s/ [[PERSON|Jordan Pike]]
+[[PERSON|Jordan Pike]], Colo. Atty. Reg. No. [[LICENSE_NUMBER|51207]]
+[[ADDRESS|1700 Lincoln Street, Suite 3300, Denver, CO 80203]]
+[[PHONE|(303) 555-0114]]
+[[EMAIL|jpike@mendozalowry.example]]
+Attorneys for Plaintiff
+
+Plaintiff's address:
+[[ORGANIZATION|Rosewood Surgical Associates]]
+[[ADDRESS|4100 Summit Parkway, Suite 220, Denver, CO 80202]]

@@ -1,0 +1,3 @@
+# id: legal-007 | kind: breach notification email | language: en | difficulty: easy
+Subject: Notice of data security incident
+Dear Ms. [[PERSON|Tanaka]], on [[DATE|September 14, 2026]] [[ORGANIZATION|Verdant Valley Clinic]] discovered that an employee laptop was stolen. The laptop held your name and member ID [[HEALTH_PLAN_ID|VVX-882931044]]. We are notifying you under 45 C.F.R. § 164.404. Questions: [[PHONE|1-800-555-0114]].

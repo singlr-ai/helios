@@ -1,0 +1,6 @@
+# id: legal-006 | kind: subpoena caption | language: en | difficulty: medium
+UNITED STATES DISTRICT COURT FOR THE DISTRICT OF DELAWARE
+[[PERSON|ELENA MARIN]], Plaintiff, v. [[ORGANIZATION|BRIGHTWATER HEALTH PARTNERS LLC]], Defendant.
+Civil Action No. [[CASE_NUMBER|1:26-cv-00412-GBW]]
+SUBPOENA TO PRODUCE DOCUMENTS. TO: Custodian of Records, [[ORGANIZATION|Rosewood Surgical Associates]]. You must produce the records described in Attachment A, as permitted by Fed. R. Civ. P. 45 and 45 C.F.R. § 164.512(e).
+Issued [[DATE|December 1, 2026]] by [[PERSON|Jordan Pike]], Bar No. [[LICENSE_NUMBER|DE-5521]].

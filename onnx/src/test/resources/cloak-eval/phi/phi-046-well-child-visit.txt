@@ -1,0 +1,75 @@
+# id: phi-046 | kind: pediatric well-child visit note | language: en | difficulty: easy
+[[ORGANIZATION|Little Acorn Pediatrics]]
+Well Child Visit, 4 Years
+
+Patient: [[PERSON|Mateo Santiago Rivera]]
+DOB: [[DATE|10/06/2022]]
+MRN: [[MEDICAL_RECORD_NUMBER|LA-312204]]
+Visit date: [[DATE|11/30/2026]]
+Accompanied by: mother, [[PERSON|Valentina Rivera]]; father [[PERSON|Andrés Rivera]] joined by phone
+Provider: Dr. [[PERSON|Joseph Abara]]
+Insurance: [[ORGANIZATION|Sunbridge Kids Health]], member [[HEALTH_PLAN_ID|SKH-7712-0033-1]]
+Parent phone: [[PHONE|(305) 555-0182]]
+
+CONCERNS TODAY
+Mother reports he is a picky eater and wakes once most nights asking for water.
+No snoring or pauses in breathing.
+Preschool teacher at [[ORGANIZATION|Rainbow Steps Preschool]] notes he is shy but plays well with others.
+
+INTERVAL HISTORY
+No hospitalizations or emergency visits since the last visit.
+One ear infection in March, treated with amoxicillin.
+No asthma, seizures or surgeries.
+Lives with parents and a baby sister at [[ADDRESS|1550 Coral Ridge Way, Miami, FL 33143]].
+Sees the dentist every 6 months.
+Screen time about 1 hour on weekdays.
+
+NUTRITION
+Eats fruit and yogurt, refuses most vegetables. Drinks 2 cups of milk and 1 cup of juice daily.
+Takes a multivitamin gummy.
+
+DEVELOPMENT
+Speech is clear to strangers. Uses 5 word sentences.
+Counts to 10 and names 4 colors.
+Hops on one foot. Draws a person with 3 parts.
+Dresses with help for buttons.
+Ages and Stages Questionnaire, 4 year form: all domains above the cutoff.
+
+GROWTH
+Weight 16.8 kg (45th percentile)
+Height 103 cm (52nd percentile)
+BMI 15.8 (46th percentile)
+Head circumference not required at this age.
+Blood pressure 92/56
+
+VISION AND HEARING
+Vision screen passed in both eyes, 20/30 each.
+Hearing screen passed at all frequencies.
+
+PHYSICAL EXAMINATION
+Alert, interactive, in no distress. Ears, nose and throat normal. Heart regular without murmur.
+Lungs clear. Abdomen soft. Normal male genitalia, testes descended.
+Skin clear. Spine straight. Gait normal.
+
+IMMUNIZATIONS GIVEN TODAY
+DTaP, IPV, MMR and varicella. Influenza vaccine given.
+Vaccine information statements provided. Mother consented.
+Previous immunization dates reviewed in the state registry.
+
+LABORATORY
+Hemoglobin 12.4 g/dL. Lead level 1.1 mcg/dL.
+
+ASSESSMENT
+Healthy 4-year-old boy with normal growth and development. Picky eating, within normal limits.
+
+PLAN
+1. Offer one new vegetable at each dinner without pressure.
+2. Limit juice to 4 ounces a day.
+3. Read together every day.
+4. Car seat in a booster with a harness until the weight limit.
+5. Kindergarten readiness visit in the spring.
+6. Return for the 5 year visit on [[DATE|11/2027]] or sooner for concerns.
+
+Anticipatory guidance provided on safety, sleep and school readiness.
+Forms completed for preschool at the parent's request.
+Electronically signed by Dr. [[PERSON|Abara]], [[DATE|11/30/2026]].

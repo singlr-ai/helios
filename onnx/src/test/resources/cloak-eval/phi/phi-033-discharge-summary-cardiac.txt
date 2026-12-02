@@ -1,0 +1,84 @@
+# id: phi-033 | kind: discharge summary | language: en | difficulty: easy
+[[ORGANIZATION|Wexford Memorial Hospital]]
+[[ADDRESS|1500 Hawthorne Parkway, Cleveland, OH 44106]]
+Phone [[PHONE|(216) 555-0100]]   Medical Records fax [[PHONE|(216) 555-0105]]
+
+DISCHARGE SUMMARY
+
+Patient name: [[PERSON|Gerald Anthony Whitcombe]]
+Date of birth: [[DATE|07/19/1953]]
+Medical record number: [[MEDICAL_RECORD_NUMBER|WM-0381127]]
+Admission date: [[DATE|11/21/2026]]
+Discharge date: [[DATE|11/26/2026]]
+Attending: Dr. [[PERSON|Priscilla Anand]]
+Primary care physician: Dr. [[PERSON|Leonard Sokolov]]
+Insurance: [[ORGANIZATION|Lakeshore Health Network]], member ID [[HEALTH_PLAN_ID|LHN-60213-884]]
+
+PRINCIPAL DIAGNOSIS
+Non-ST-elevation myocardial infarction (I21.4)
+
+SECONDARY DIAGNOSES
+1. Coronary artery disease, three-vessel
+2. Type 2 diabetes mellitus
+3. Hypertension
+4. Hyperlipidemia
+5. Chronic kidney disease stage 3a
+
+PROCEDURES
+[[DATE|11/22/2026]]: Left heart catheterization with coronary angiography.
+[[DATE|11/23/2026]]: Percutaneous coronary intervention with two drug-eluting stents to the proximal and mid left anterior descending artery.
+
+CONSULTANTS
+Cardiology, Dr. [[PERSON|Anand]]. Nephrology, Dr. [[PERSON|Tomasz Kowalczyk]]. Diabetes educator, [[PERSON|Marisol Vega]], RN.
+
+HISTORY OF PRESENT ILLNESS
+Mr. [[PERSON|Whitcombe]] is a 73-year-old retired machinist who presented to the Emergency Department with 2 hours of substernal chest pressure radiating to the left arm, with diaphoresis. His wife [[PERSON|Constance]] called 911. Initial troponin I was 2.8 ng/mL and rose to 9.4 ng/mL. ECG showed ST depression in leads V3 through V6. He was loaded with aspirin and ticagrelor and started on a heparin infusion.
+
+HOSPITAL COURSE
+1. NSTEMI and coronary disease: Angiography showed 90 percent proximal LAD stenosis and 70 percent right coronary stenosis. Two stents were placed to the LAD without complication. Residual right coronary disease will be managed medically with staged intervention considered as an outpatient. Ejection fraction on echocardiogram was 50 percent. No heart failure was evident. TIMI risk score was 5 and Killip class I.
+2. Kidney function: Creatinine peaked at 1.7 mg/dL after contrast and returned to 1.3 mg/dL by discharge. Metformin was held for 48 hours and resumed on [[DATE|11/25/2026]].
+3. Diabetes: HbA1c 8.1 percent. Basal insulin glargine was started at 12 units nightly. He was taught injection technique and teach-back was successful.
+4. Hypertension: Metoprolol succinate and lisinopril were titrated; blood pressure 124/72 at discharge.
+5. Rhythm: Telemetry showed no sustained arrhythmia. A 24-hour Holter will be arranged by cardiology.
+
+CONDITION AT DISCHARGE
+Stable. Alert and oriented. Walking 300 feet independently with no chest pain.
+Vitals: BP 124/72, HR 64, RR 16, SpO2 97 percent on room air, weight 88.4 kg.
+
+LABORATORY DATA AT DISCHARGE
+Sodium 138 mmol/L, potassium 4.4 mmol/L, creatinine 1.3 mg/dL, hemoglobin 13.1 g/dL
+Platelets 212 K/uL, LDL cholesterol 118 mg/dL, HbA1c 8.1 percent
+
+DISCHARGE MEDICATIONS
+1. Aspirin 81 mg daily
+2. Ticagrelor 90 mg twice daily for at least 12 months; do not stop without calling cardiology
+3. Atorvastatin 80 mg nightly
+4. Metoprolol succinate 50 mg daily
+5. Lisinopril 10 mg daily
+6. Metformin 500 mg twice daily
+7. Insulin glargine 12 units subcutaneously at bedtime
+8. Nitroglycerin 0.4 mg sublingual as needed for chest pain
+
+ALLERGIES
+Sulfa antibiotics (rash)
+
+DIET AND ACTIVITY
+2 gram sodium, carbohydrate-controlled diet. No driving for 1 week. No lifting over 10 pounds for 1 week. Cardiac rehabilitation referral placed.
+
+FOLLOW-UP
+Dr. [[PERSON|Sokolov]], [[ORGANIZATION|Cuyahoga Family Physicians]], within 7 days, [[PHONE|(216) 555-0142]], on [[DATE|12/02/2026]] at 10:30 AM
+Cardiology clinic with Dr. [[PERSON|Anand]] on [[DATE|12/10/2026]] at 1:00 PM
+Nephrology in 4 weeks; the office will call Mr. [[PERSON|Whitcombe]] with a time
+
+PENDING RESULTS
+None at discharge.
+
+PATIENT EDUCATION
+Reviewed warning signs of heart attack, stent thrombosis and bleeding. Mr. [[PERSON|Whitcombe]] and Mrs. [[PERSON|Whitcombe]] verbalized understanding. A copy of the instructions was given in large print.
+
+Discharge instructions were mailed to [[ADDRESS|47 Birchwood Lane, Parma, OH 44129]] and sent to the patient portal.
+Contact for questions after discharge: [[PHONE|(216) 555-0119]], cardiology nurse line, 24 hours.
+
+Dictated by: Dr. [[PERSON|Priscilla Anand]]
+Electronically signed: [[DATE|11/26/2026]] 16:42
+cc: Dr. [[PERSON|Sokolov]], Dr. [[PERSON|Kowalczyk]]

@@ -1,0 +1,17 @@
+# id: legal-019 | kind: settlement payment instructions | language: en | difficulty: medium
+SETTLEMENT PAYMENT SCHEDULE (Exhibit B)
+
+1. Settlement Amount. Within 20 days after the Execution Date, [[ORGANIZATION|Sable Creek Properties LLC]] ("[[ORGANIZATION|Sable Creek]]") shall pay $38,500.00 in full satisfaction of all claims in [[CASE_NUMBER|2026-CH-004471]].
+2. Payee. Payment shall be made to [[ORGANIZATION|Bell Mechanical]] ("[[ORGANIZATION|Bell]]") by wire transfer only.
+3. Wire details:
+   Beneficiary name: [[ORGANIZATION|Bell Mechanical]]
+   Beneficiary bank: [[ORGANIZATION|Peachtree Community Bank]]
+   ABA routing number: [[ROUTING_NUMBER|026009593]]
+   Account number: [[ACCOUNT_NUMBER|7788 2210 5566]]
+   SWIFT: PCBKUS33
+4. Verification. [[ORGANIZATION|Sable Creek]] shall confirm the instructions by telephone with [[PERSON|Marcus Bell]] at [[PHONE|404-555-0172]] before releasing funds. No change to this Exhibit is effective unless signed by [[PERSON|Marcus Bell]].
+5. Tax. [[ORGANIZATION|Bell]] shall furnish a Form W-9 showing taxpayer identification number [[TAX_ID|58-1203746]] before payment.
+6. Default. If payment is late, interest accrues at the rate in Section 7(c). Executed by [[PERSON|Marcus Bell]] on [[DATE|November 25, 2026]] and by [[PERSON|Will Strong]] for [[ORGANIZATION|Sable Creek]] on [[DATE|November 24, 2026]].
+7. Dismissal. Within five (5) days after the Settlement Amount clears, the parties shall file a stipulation of dismissal with prejudice in [[CASE_NUMBER|2026-CH-004471]].
+8. Confidentiality. The terms of this Exhibit are confidential except to the parties' lenders, insurers and tax advisers.
+9. Counsel. [[ORGANIZATION|Sable Creek]] is represented by [[ORGANIZATION|Ostrander Hale LLP]]; [[ORGANIZATION|Bell]] by [[ORGANIZATION|Calloway & Finch LLP]].

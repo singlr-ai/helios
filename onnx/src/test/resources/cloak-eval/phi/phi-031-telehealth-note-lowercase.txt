@@ -1,0 +1,17 @@
+# id: phi-031 | kind: telehealth visit note | language: en | difficulty: hard
+tele visit last tuesday on the video platform
+pt [[PERSON|dana whitaker]] 52f, birth [[DATE|4-19-74]], chart [[MEDICAL_RECORD_NUMBER|5530177]]
+session came from [[IP_ADDRESS|73.162.44.9]] per the platform log
+cc: three weeks of low back pain after lifting boxes at work, she is a stockroom lead at [[ORGANIZATION|kestrel aerospace]]
+no saddle numbness, no bowel or bladder change, no fever
+hx: hypothyroid, takes synthroid 100
+husband [[PERSON|tom]] listening in off camera, says she has been sleeping on the floor
+exam by video: walks without antalgic gait, forward flexion limited
+negative straight leg raise on the left, cannot test reflexes remotely
+assessment: mechanical low back strain, no red flags
+plan: naproxen 500 bid with food for 10 days, home stretching, heat
+work note for light duty for 2 weeks sent to hr
+xray if not better, order placed at [[ORGANIZATION|dunmore imaging]]
+return precautions reviewed, she verbalized understanding
+rx sent to the pharmacy near her home, paper copy mailed to [[ADDRESS|14 elm court, apt 3b, dayton, oh 45402]]
+signed dr [[PERSON|o'neill]] [[DATE|12/01/2026]], 24 min

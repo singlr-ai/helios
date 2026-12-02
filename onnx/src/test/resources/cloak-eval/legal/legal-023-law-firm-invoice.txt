@@ -1,0 +1,19 @@
+# id: legal-023 | kind: law firm invoice | language: en | difficulty: easy
+[[ORGANIZATION|Calloway & Finch LLP]]
+[[ADDRESS|55 Wacker Drive, Suite 3000, Chicago, IL 60601]]
+Tax ID: [[TAX_ID|36-4410982]]
+
+INVOICE No. 2026-0417
+Bill to: [[ORGANIZATION|Northfield Regional Medical Center]], Attn: Accounts Payable
+Client matter: [[CASE_NUMBER|NRMC-2026-014]]
+Billing attorney: [[PERSON|Dana Whitfield]]
+
+Services rendered:
+[[DATE|October 5, 2026]]  [[PERSON|D. Whitfield]]  Draft business associate agreement for [[ORGANIZATION|Northfield]]  2.5 h  $1,625.00
+[[DATE|October 12, 2026]]  [[PERSON|Dana Whitfield]]  Negotiation call with [[ORGANIZATION|Brightwater]] counsel  1.0 h  $650.00
+[[DATE|October 19, 2026]]  Paralegal [[PERSON|Grace Holloway]]  Cite check for Section 4 exhibit  3.0 h  $450.00
+
+Subtotal $2,725.00. Tax $0.00. Total due: $2,725.00, net 30 days.
+
+Pay by ACH to [[ORGANIZATION|Calloway & Finch LLP]] operating account [[ACCOUNT_NUMBER|5503 1198 27]], ABA [[ROUTING_NUMBER|121000248]].
+Questions: [[EMAIL|billing@calloway-finch.example]] or [[PHONE|(312) 555-0100]].

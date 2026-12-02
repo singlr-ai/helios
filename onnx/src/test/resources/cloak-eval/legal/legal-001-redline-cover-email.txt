@@ -1,0 +1,9 @@
+# id: legal-001 | kind: redline cover email | language: en | difficulty: easy
+From: [[PERSON|Dana Whitfield]] <[[EMAIL|dwhitfield@calloway-finch.example]]>
+To: [[PERSON|Priya Raman]] <[[EMAIL|praman@brightwaterhealth.example]]>
+Subject: Brightwater / Northfield BAA - our redline
+
+[[PERSON|Priya]], attached is our redline of the Business Associate Agreement. We moved the breach notice period in Section 4.2 from 5 to 10 business days to track 45 C.F.R. § 164.410. Happy to discuss Thursday.
+
+Best,
+[[PERSON|Dana Whitfield]] / Partner, [[ORGANIZATION|Calloway & Finch LLP]] / [[PHONE|(312) 555-0143]]

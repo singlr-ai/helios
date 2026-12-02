@@ -1,0 +1,21 @@
+# id: phi-021 | kind: radiology report | language: en | difficulty: medium
+EXAM: CT chest with contrast         Facility: [[ORGANIZATION|Lantern Hill Imaging]]
+PATIENT: [[PERSON|Okonkwo, Adaeze]]           DOB: [[DATE|06/02/1983]]
+MRN: [[MEDICAL_RECORD_NUMBER|7731082]]        EXAM DATE: [[DATE|12/01/2026]]
+REFERRING: Dr. [[PERSON|Rafael Quintero]]     NPI [[LICENSE_NUMBER|1082462817]]
+
+INDICATION: Persistent cough for 8 weeks, former smoker, 12 pack-years.
+
+TECHNIQUE: Helical acquisition from thoracic inlet to adrenals after 80 mL Omnipaque 350. Comparison: none.
+
+FINDINGS:
+Lungs: 7 mm solid nodule in the right upper lobe, new. No consolidation or effusion. Mild centrilobular emphysema.
+Mediastinum: No adenopathy by size criteria. Heart size normal. No pericardial effusion.
+Upper abdomen: Hepatic cyst, benign (Bosniak I equivalent). Adrenals unremarkable.
+Bones: Degenerative change of the thoracic spine.
+
+IMPRESSION:
+1. 7 mm right upper lobe nodule; Fleischner guidelines suggest optional CT at 12 months for a low-risk patient, earlier if risk factors are present.
+2. Mild emphysema.
+Findings discussed with Dr. [[PERSON|Quintero]] by phone on [[DATE|12/01/2026]].
+Dictated by Dr. [[PERSON|Ingrid Haugen]], radiologist.

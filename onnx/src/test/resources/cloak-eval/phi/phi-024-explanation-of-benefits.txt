@@ -1,0 +1,18 @@
+# id: phi-024 | kind: explanation of benefits | language: en | difficulty: medium
+[[ORGANIZATION|Summit Valley Health Plan]]
+EXPLANATION OF BENEFITS - THIS IS NOT A BILL
+Statement date: [[DATE|11/15/2026]]
+Member: [[PERSON|Oluwaseun Adeyemi]]          Member ID: [[HEALTH_PLAN_ID|SVH772019384]]
+Patient: [[PERSON|Temitope Adeyemi]] (child)   Group: [[HEALTH_PLAN_ID|0112-B]]
+Claim number: [[CASE_NUMBER|SV20261107-004417]]
+Provider: [[ORGANIZATION|Ashbury Children's Clinic]], NPI [[LICENSE_NUMBER|1518190933]]
+
+Date of service   Description                    Billed    Allowed   Plan paid   You owe
+[[DATE|11/03/2026]]        Office visit 99213             $145.00   $98.40    $78.72      $19.68
+[[DATE|11/03/2026]]        Rapid strep test 87880         $32.00    $18.25    $18.25      $0.00
+[[DATE|11/03/2026]]        Influenza vaccine 90686        $41.00    $0.00     $0.00       $0.00
+Totals                                           $218.00   $116.65   $96.97      $19.68
+
+Your plan pays preventive vaccines at 100 percent when given by an in-network provider. Deductible met to date: $1,200.00 of $1,500.00.
+If you disagree with this decision you may appeal within 180 days. Call [[PHONE|1-800-555-0108]].
+Member services portal: [[URL|https://members.summitvalleyhp.example/login]]

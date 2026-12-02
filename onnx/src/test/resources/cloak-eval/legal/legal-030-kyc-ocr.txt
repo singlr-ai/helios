@@ -1,0 +1,17 @@
+# id: legal-030 | kind: KYC form (OCR text) | language: en | difficulty: hard
+KNOW YOUR CUSTOMER - ENTITY  FORM  KYC-3
+Entity name : [[ORGANIZATION|G r e y w e l l  L o g i s t i c s]]
+EIN : [[TAX_ID|4 5 - 1 2 0 9 7 7 3]]
+Reg. addr. : [[ADDRESS|3 3 0 Dock Street, Baltimore MD 2 1 2 0 2]]
+Authorised signatory : [[PERSON|Wi1l Strong]]  (Pres.)
+Passp0rt no. : [[LICENSE_NUMBER|X 4 4 8 1 9 0 2]]
+Contact tel. : [[PHONE|4 1 0 - 5 5 5 - 0 1 6 1]]
+Bank : [[ORGANIZATION|Chesapeake Trust Bank]]   ABA [[ROUTING_NUMBER|0 2 1 0 0 0 0 2 1]]
+Acct : [[ACCOUNT_NUMBER|0 0 7 7 4 1 2 9 0 3]]
+Card on file (T&E) : [[PAYMENT_CARD|4111 1111 1111 1111]]
+PEP? NO    Sanctions hit? NO    Risk rating: LOW
+Beneficial owner 1 : [[PERSON|Wi1l Strong]]  60 %
+Beneficial owner 2 : [[PERSON|Abigail Mark]]  40 %
+Doc. verified by : [[PERSON|Grace Holloway]]  on [[DATE|1 1 / 1 7 / 2 0 2 6]]
+Notes : source of funds = operating revenue; no adverse media found.
+Next periodic review due in 12 months.

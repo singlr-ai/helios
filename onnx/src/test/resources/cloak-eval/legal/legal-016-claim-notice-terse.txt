@@ -1,0 +1,3 @@
+# id: legal-016 | kind: insurance claim notice | language: en | difficulty: hard
+RE: INSD [[PERSON|GRACE HOLLOWAY]] CLM [[CASE_NUMBER|7730019-A]] POL [[HEALTH_PLAN_ID|DIC4481207]] DOL [[DATE|09/02/26]].
+pls confirm cvg ltr sent to [[ORGANIZATION|Dunmore Insurance Company]] atty office [[PHONE|212.555.0190]] fax [[PHONE|212.555.0191]]

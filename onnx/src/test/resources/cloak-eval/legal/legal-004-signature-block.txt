@@ -1,0 +1,8 @@
+# id: legal-004 | kind: signature block | language: en | difficulty: easy
+IN WITNESS WHEREOF, the parties have executed this Agreement.
+
+[[ORGANIZATION|Tamarind Data Systems, Inc.]]
+By: ______________________
+Name: [[PERSON|Chidi Okafor]]
+Title: Chief Executive Officer
+Date: [[DATE|November 12, 2026]]

@@ -1,0 +1,21 @@
+# id: legal-024 | kind: subpoena duces tecum | language: en | difficulty: medium
+SUPERIOR COURT OF THE STATE OF CALIFORNIA
+
+[[PERSON|ROSE TANAKA]], Plaintiff,
+v.
+[[ORGANIZATION|MIRABEL LABS LLC]], et al., Defendants.
+
+Case No. [[CASE_NUMBER|24STCV18833]]
+
+DEPOSITION SUBPOENA FOR PERSONAL APPEARANCE AND PRODUCTION OF DOCUMENTS
+
+THE PEOPLE OF THE STATE OF CALIFORNIA, TO: Custodian of Records, [[ORGANIZATION|San Anselmo Community Health]], [[ADDRESS|210 Laurel Way, San Anselmo, CA 94960]]:
+
+YOU ARE ORDERED TO PRODUCE the medical billing records for plaintiff [[PERSON|Rose Tanaka]], date of birth [[DATE|February 8, 1983]], medical record number [[MEDICAL_RECORD_NUMBER|SA-0092817]].
+
+The requested records fall within Code of Civil Procedure section 1985.3. Failure to comply may subject you to civil penalties.
+
+Date issued: [[DATE|November 30, 2026]]
+Attorney: [[PERSON|Lucía Mendoza]], State Bar No. [[LICENSE_NUMBER|298145]]
+[[ORGANIZATION|Mendoza Lowry & Pike PC]], [[ADDRESS|1400 Grant Avenue, San Francisco, CA 94133]]
+Telephone [[PHONE|(415) 555-0129]]

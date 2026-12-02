@@ -1,0 +1,16 @@
+# id: legal-022 | kind: email thread | language: en | difficulty: medium
+From: [[PERSON|Hannah Brook]] <[[EMAIL|hbrook@ironbarkcap.example]]>
+To: [[PERSON|Wei Zhang]]
+Date: [[DATE|Tue, 24 Nov 2026]]
+Subject: RE: RE: Termination fee
+
+[[PERSON|Wei]], [[ORGANIZATION|Ironbark]] can live with a 2% termination fee but not the uncapped indemnity in 9.1. Can [[ORGANIZATION|Ironbark]] get a cap at 12 months of fees?
+
+> On Mon, [[PERSON|Wei Zhang]] wrote:
+> We need 3%. Our client, [[ORGANIZATION|Greywell Logistics]], is firm on the indemnity. Call me on [[PHONE|646-555-0133]].
+
+[[PERSON|Hannah]]
+--
+[[PERSON|Hannah Brook]]
+General Counsel, [[ORGANIZATION|Ironbark Capital Partners LP]]
+[[ADDRESS|1 Harborview Plaza, 14th Floor, Boston, MA 02110]]

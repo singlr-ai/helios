@@ -1,0 +1,67 @@
+# id: legal-038 | kind: commercial lease | language: en | difficulty: medium
+COMMERCIAL LEASE AGREEMENT
+
+This Lease is made as of the Effective Date between [[ORGANIZATION|Sable Creek Properties LLC]], a Colorado limited liability company ("[[ORGANIZATION|Sable Creek]]" or "Landlord"), and [[ORGANIZATION|Rosewood Surgical Associates]], a Colorado professional corporation ("[[ORGANIZATION|Rosewood]]" or "Tenant").
+
+ARTICLE 1 - PREMISES
+1.1 Landlord leases to Tenant Suite 220 of the building at [[ADDRESS|4100 Summit Parkway, Denver, CO 80202]] (the "Premises"), containing approximately 6,800 rentable square feet.
+1.2 Tenant may use the common areas, including the parking structure, on a non-exclusive basis.
+1.3 Landlord has not made any representation about the condition of the Premises except as stated in this Lease.
+
+ARTICLE 2 - TERM
+2.1 The Term is sixty (60) months from the Commencement Date.
+2.2 Tenant may renew for one additional term of five (5) years by giving 270 days' notice.
+2.3 If Tenant holds over, rent is 150% of the last monthly rent.
+
+ARTICLE 3 - RENT
+3.1 Base Rent is $24.50 per rentable square foot per year, payable monthly in advance.
+3.2 Base Rent increases by 3% on each anniversary of the Commencement Date.
+3.3 Tenant shall pay Base Rent by ACH to [[ORGANIZATION|Sable Creek]]'s operating account no. [[ACCOUNT_NUMBER|1100 6742 389]], routing [[ROUTING_NUMBER|121000248]].
+3.4 Rent not paid within five (5) days after due bears a late charge of 5%.
+
+ARTICLE 4 - SECURITY DEPOSIT
+4.1 Tenant shall deposit $41,650.00 on signing.
+4.2 Landlord shall return the deposit within sixty (60) days after the Term ends, less lawful deductions.
+
+ARTICLE 5 - USE AND COMPLIANCE
+5.1 Tenant shall use the Premises as an outpatient surgical practice and for no other purpose.
+5.2 Tenant is responsible for compliance with HIPAA, OSHA and the Americans with Disabilities Act within the Premises.
+5.3 Tenant shall hold all licences required for its business, including Colorado facility licence no. [[LICENSE_NUMBER|CO-ASC-20418]].
+5.4 Tenant shall not store hazardous materials except medical supplies in compliance with law.
+
+ARTICLE 6 - MAINTENANCE
+6.1 Tenant shall maintain the interior and non-structural systems.
+6.2 [[ORGANIZATION|Sable Creek]] shall maintain the roof, structure and common areas.
+6.3 Tenant shall give prompt notice of any damage.
+
+ARTICLE 7 - INSURANCE AND INDEMNITY
+7.1 Tenant shall carry commercial general liability insurance of $2,000,000 per occurrence naming [[ORGANIZATION|Sable Creek]] as an additional insured.
+7.2 Tenant's current carrier is [[ORGANIZATION|Dunmore Insurance Company]], policy no. [[HEALTH_PLAN_ID|CGL-77310442]].
+7.3 Each party shall indemnify the other for third-party claims caused by its negligence.
+
+ARTICLE 8 - DEFAULT
+8.1 It is a default if Tenant fails to pay rent within ten (10) days after notice.
+8.2 On default, Landlord may terminate this Lease or relet the Premises for Tenant's account.
+
+ARTICLE 9 - GUARANTY
+9.1 Dr. [[PERSON|Beatrice Lund]] ("Guarantor") personally guarantees Tenant's obligations for the first twenty-four (24) months.
+9.2 Guarantor's address is [[ADDRESS|88 Larkspur Court, Englewood, CO 80110]].
+
+ARTICLE 10 - NOTICES
+10.1 To Landlord: [[ORGANIZATION|Sable Creek]], Attn: [[PERSON|Will Strong]], Managing Member,
+     [[ADDRESS|9 Cherry Creek Drive]]
+     [[ADDRESS|Denver, CO 80206]]
+10.2 To Tenant: [[ORGANIZATION|Rosewood]], Attn: Dr. [[PERSON|Lund]], [[ADDRESS|4100 Summit Parkway, Suite 220, Denver, CO 80202]].
+10.3 Copies of default notices to [[ORGANIZATION|Mendoza Lowry & Pike PC]], [[EMAIL|notices@mendozalowry.example]].
+
+ARTICLE 11 - GENERAL
+11.1 This Lease is governed by Colorado law.
+11.2 Time is of the essence.
+11.3 If any provision is held invalid, the remainder is not affected.
+11.4 This Lease may not be recorded.
+11.5 Landlord's EIN is [[TAX_ID|84-2217730]]; Tenant's EIN is [[TAX_ID|20-8815043]].
+
+SIGNATURES
+LANDLORD: [[ORGANIZATION|Sable Creek Properties LLC]], by [[PERSON|Will Strong]], signed [[DATE|September 22, 2026]]
+TENANT: [[ORGANIZATION|Rosewood Surgical Associates]], by [[PERSON|Beatrice Lund]], M.D., signed [[DATE|September 24, 2026]]
+GUARANTOR: [[PERSON|Beatrice Lund]], signed [[DATE|September 24, 2026]]

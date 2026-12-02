@@ -1,0 +1,86 @@
+# id: legal-043 | kind: engagement letter | language: en | difficulty: easy
+[[ORGANIZATION|Calloway & Finch LLP]]
+Attorneys at Law
+[[ADDRESS|55 Wacker Drive, Suite 3000, Chicago, IL 60601]]
+Telephone [[PHONE|(312) 555-0100]] / Facsimile [[PHONE|(312) 555-0101]]
+[[URL|https://www.calloway-finch.example]]
+
+[[DATE|November 2, 2026]]
+
+PRIVILEGED AND CONFIDENTIAL
+ATTORNEY-CLIENT COMMUNICATION
+
+Dr. [[PERSON|Samuel Oyelaran]]
+Managing Member
+[[ORGANIZATION|Pinecrest Pediatrics PLLC]]
+[[ADDRESS|2015 Rainier Avenue South, Seattle, WA 98144]]
+
+Re: Engagement for regulatory defense and contract advice, matter no. [[CASE_NUMBER|CF-2026-1183]]
+
+Dear Dr. [[PERSON|Oyelaran]]:
+
+We are pleased that [[ORGANIZATION|Pinecrest Pediatrics PLLC]] ("[[ORGANIZATION|Pinecrest]]") has asked [[ORGANIZATION|Calloway & Finch LLP]] (the "Firm") to represent it. This letter explains the terms of our engagement. Please read it carefully.
+
+1. CLIENT
+Our client is [[ORGANIZATION|Pinecrest]] only. We do not represent its owners, employees or patients unless we agree in writing. In particular, we do not represent you personally, Dr. [[PERSON|Oyelaran]], in any individual capacity.
+
+2. SCOPE OF SERVICES
+We will (a) advise [[ORGANIZATION|Pinecrest]] on its response to the inquiry from the Washington State Department of Health; (b) negotiate the Master Services Agreement with [[ORGANIZATION|Lumen Ridge Software Ltd]]; and (c) review related business associate agreements under 45 C.F.R. § 164.504(e).
+The engagement does not include tax, immigration or employment advice, appeals or litigation, unless we later agree in writing.
+
+3. STAFFING
+[[PERSON|Dana Whitfield]] will be the lead partner. She will be assisted by associate [[PERSON|Hannah Brook]] and by paralegal [[PERSON|Grace Holloway]]. Ms. [[PERSON|Whitfield]] may be reached at [[EMAIL|dwhitfield@calloway-finch.example]] or [[PHONE|(312) 555-0143]].
+
+4. FEES
+Our hourly rates for this matter are: partners $640; associates $390; paralegals $185. Rates are reviewed each January 1. We bill in tenth-of-an-hour increments.
+
+5. EXPENSES
+You will be billed for filing fees, courier charges, transcripts and travel at cost. We will consult you before incurring any single expense above $2,500.
+
+6. RETAINER
+[[ORGANIZATION|Pinecrest]] shall pay an initial retainer of $20,000.00 by wire to the Firm's client trust account:
+   Bank: [[ORGANIZATION|Lakeview National Bank]]
+   ABA routing number: [[ROUTING_NUMBER|026009593]]
+   Account number: [[ACCOUNT_NUMBER|8840 1129 6633]]
+   Reference: [[CASE_NUMBER|CF-2026-1183]]
+We will apply the retainer to the final invoice. Any unused balance will be refunded.
+
+7. BILLING AND PAYMENT
+Invoices are issued monthly and are due within thirty (30) days. Unpaid balances accrue interest at 1% per month. Please send invoice questions to [[EMAIL|billing@calloway-finch.example]].
+
+8. CLIENT RESPONSIBILITIES
+[[ORGANIZATION|Pinecrest]] agrees to be truthful and complete with us, to provide documents promptly, to keep us informed of developments, and to pay our invoices on time.
+
+9. CONFIDENTIALITY AND PROTECTED HEALTH INFORMATION
+We will protect client confidences under the Rules of Professional Conduct. If we receive PHI, we will do so as a business associate of [[ORGANIZATION|Pinecrest]] under a separate agreement.
+
+10. DOCUMENT RETENTION
+We will retain the file for seven (7) years after the matter ends and may then destroy it without further notice.
+
+11. NO GUARANTEE
+We cannot guarantee any outcome. Any statements about possible outcomes are expressions of opinion only.
+
+12. CONFLICTS
+We have searched our records and found no conflict. We have previously represented [[ORGANIZATION|Brightwater Health Partners LLC]] in unrelated matters.
+
+13. TERMINATION
+You may end this engagement at any time by written notice. We may withdraw as permitted by the Rules of Professional Conduct.
+
+14. GOVERNING LAW AND ARBITRATION
+This letter is governed by Illinois law. Fee disputes will be resolved through the fee arbitration program of the relevant bar association before any court action.
+
+15. ENTIRE AGREEMENT
+This letter is our entire agreement. It may be modified only in writing.
+
+If these terms are acceptable, please sign and return a copy. We appreciate your confidence in the Firm.
+
+Sincerely,
+[[ORGANIZATION|CALLOWAY & FINCH LLP]]
+[[PERSON|Dana Whitfield]], Partner
+Illinois ARDC No. [[LICENSE_NUMBER|6291347]]
+
+ACKNOWLEDGED AND AGREED:
+[[ORGANIZATION|Pinecrest Pediatrics PLLC]]
+By: [[PERSON|Samuel Oyelaran]]
+Title: Managing Member
+Date: [[DATE|November 6, 2026]]

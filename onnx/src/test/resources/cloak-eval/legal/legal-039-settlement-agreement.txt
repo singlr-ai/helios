@@ -1,0 +1,75 @@
+# id: legal-039 | kind: settlement agreement | language: en | difficulty: hard
+CONFIDENTIAL SETTLEMENT AGREEMENT AND MUTUAL RELEASE
+
+[[PERSON|APRIL ROSE]] v. [[ORGANIZATION|ASPEN GROVE HOME HEALTH]], Maricopa County Superior Court, No. [[CASE_NUMBER|CV2026-009144]]
+
+This Settlement Agreement (the "Agreement") is made by [[PERSON|April Rose]] ("[[PERSON|Rose]]") and [[ORGANIZATION|Aspen Grove Home Health]] ("[[ORGANIZATION|Aspen Grove]]"), together the "Parties."
+
+RECITALS
+A. [[PERSON|Rose]] was employed by [[ORGANIZATION|Aspen Grove]] as a home health aide from [[DATE|May 1, 2022]] until [[DATE|March 15, 2026]].
+B. On [[DATE|February 10, 2026]], [[PERSON|Rose]] was injured while lifting a patient, and she filed workers' compensation claim no. [[CASE_NUMBER|WC-26-318842]].
+C. [[PERSON|Rose]] later filed the above action alleging retaliation. [[ORGANIZATION|Aspen Grove]] denies the allegations.
+D. The Parties wish to settle without further litigation.
+
+1. SETTLEMENT PAYMENT
+1.1 [[ORGANIZATION|Aspen Grove]] shall pay a total of $72,500.00 (the "Settlement Amount") within twenty (20) days after the Effective Date and receipt of the forms in Section 6.
+1.2 $22,500.00 is for alleged lost wages, less withholding, reported on Form W-2.
+1.3 $50,000.00 is for non-wage damages, reported on Form 1099, and is paid to [[PERSON|Rose]] directly.
+1.4 No other payment is owed.
+
+2. PAYMENT INSTRUCTIONS
+2.1 Payment of the Settlement Amount shall be made by wire transfer to:
+    Account holder: [[PERSON|April Rose]]
+    Bank: [[ORGANIZATION|Westmoor Savings Bank]]
+    IBAN: [[ACCOUNT_NUMBER|GB82 WEST 1234 5698 7654 32]]
+2.2 If [[PERSON|Rose]] chooses a US account instead, she shall provide routing and account numbers by letter signed by her.
+2.3 [[ORGANIZATION|Aspen Grove]] is not liable for delay caused by incorrect instructions.
+2.4 Wire fees are borne by [[ORGANIZATION|Aspen Grove]].
+
+3. RELEASE BY [[PERSON|ROSE]]
+3.1 [[PERSON|Rose]] releases [[ORGANIZATION|Aspen Grove]] and its insurers from all claims arising before the Effective Date, except workers' compensation benefits.
+3.2 [[PERSON|Rose]] waives any right to reinstatement.
+3.3 This release includes claims under the Arizona Employment Protection Act.
+
+4. RELEASE BY [[ORGANIZATION|ASPEN GROVE]]
+4.1 [[ORGANIZATION|Aspen Grove]] releases [[PERSON|Rose]] from all claims known to it as of the Effective Date.
+
+5. CONFIDENTIALITY
+5.1 The Parties shall keep the Settlement Amount confidential.
+5.2 [[PERSON|Rose]] may disclose it to her spouse, tax adviser and attorney.
+5.3 A breach of this Section 5 entitles the other Party to liquidated damages of $5,000.00.
+
+6. TAX FORMS
+6.1 [[PERSON|Rose]] shall deliver a completed Form W-9 stating her SSN [[SSN|612-48-3377]] before payment.
+6.2 [[ORGANIZATION|Aspen Grove]] makes no representation about tax treatment.
+6.3 [[PERSON|Rose]] shall pay her share of any taxes.
+
+7. MEDICARE
+7.1 [[PERSON|Rose]] represents that she is not a Medicare beneficiary. Her Medicare number, if any, is not known to [[ORGANIZATION|Aspen Grove]].
+7.2 Medicare Secondary Payer Act obligations are the responsibility of [[PERSON|Rose]].
+
+8. DISMISSAL
+8.1 Within five (5) days after payment, the Parties shall file a stipulation dismissing the action with prejudice.
+8.2 Each Party bears its own fees and costs.
+
+9. REPRESENTATIONS
+9.1 Each Party has been advised by counsel.
+9.2 [[PERSON|Rose]] has not assigned any claim.
+9.3 [[PERSON|Rose]]'s attorney is [[PERSON|Lucía Mendoza]], State Bar No. [[LICENSE_NUMBER|309118]]; [[ORGANIZATION|Aspen Grove]]'s attorney is [[PERSON|Tomas Ibarra]], Bar No. [[LICENSE_NUMBER|TX-24081559]].
+
+10. NOTICES
+10.1 To [[PERSON|Rose]]: c/o [[ORGANIZATION|Mendoza Lowry & Pike PC]]
+     [[ADDRESS|1400 Grant Avenue]]
+     [[ADDRESS|San Francisco, CA 94133]]
+10.2 To [[ORGANIZATION|Aspen Grove]]: [[ADDRESS|750 Desert Willow Parkway, Tucson, AZ 85701]], Attn: [[PERSON|Hannah Brook]].
+
+11. GOVERNING LAW
+11.1 Arizona law governs. The court retains jurisdiction to enforce this Agreement.
+
+12. ENTIRE AGREEMENT
+12.1 This Agreement is the whole agreement of the Parties.
+12.2 It may be signed in counterparts, including by electronic signature.
+
+SIGNATURES
+[[PERSON|April Rose]]   Dated: [[DATE|November 19, 2026]]
+For [[ORGANIZATION|Aspen Grove Home Health]]: [[PERSON|Hannah Brook]], CEO   Dated: [[DATE|November 20, 2026]]

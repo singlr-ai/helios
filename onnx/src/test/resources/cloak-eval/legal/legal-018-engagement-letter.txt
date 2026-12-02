@@ -1,0 +1,30 @@
+# id: legal-018 | kind: engagement letter | language: en | difficulty: easy
+[[ORGANIZATION|Ostrander Hale LLP]]
+[[ADDRESS|600 Congress Avenue, Suite 2100, Austin, TX 78701]]
+Tel [[PHONE|(512) 555-0147]]
+
+[[DATE|November 30, 2026]]
+
+Ms. [[PERSON|Priya Raman]]
+Chief Compliance Officer
+[[ORGANIZATION|Brightwater Health Partners LLC]]
+[[ADDRESS|9 Orchard Lane, Nashville, TN 37203]]
+
+Re: Engagement of [[ORGANIZATION|Ostrander Hale LLP]] - OCR investigation, Transaction No. [[CASE_NUMBER|16-492011]]
+
+Dear Ms. [[PERSON|Raman]]:
+
+Thank you for choosing [[ORGANIZATION|Ostrander Hale]] to represent [[ORGANIZATION|Brightwater]] in the above matter. This letter sets out the scope and terms of our engagement.
+
+Scope. We will represent [[ORGANIZATION|Brightwater]] before the U.S. Department of Health and Human Services, Office for Civil Rights, regarding the data incident under 45 C.F.R. Part 164, Subpart D. The engagement does not include any litigation.
+
+Staffing. [[PERSON|Tomas Ibarra]] (Bar No. [[LICENSE_NUMBER|TX-24081559]]) will lead the matter, assisted by associate [[PERSON|Jordan Pike]].
+
+Fees. Our rates are $640 per hour for partners and $390 per hour for associates. A retainer of $15,000 is due on signing and is held in our trust account.
+
+Please sign below and return a copy to [[EMAIL|tibarra@ostranderhale.example]].
+
+Sincerely,
+[[PERSON|Tomas Ibarra]], Partner
+
+ACCEPTED AND AGREED: [[ORGANIZATION|Brightwater Health Partners LLC]], by [[PERSON|Priya Raman]], on [[DATE|December 1, 2026]]

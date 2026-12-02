@@ -1,0 +1,4 @@
+# id: phi-002 | kind: appointment reminder | language: en | difficulty: easy
+Reminder from [[ORGANIZATION|Brightwater Family Medicine]]: [[PERSON|Tobias Lindqvist]] has a visit with Dr. [[PERSON|Yamamoto]] on [[DATE|January 14, 2027]] at 9:30 AM at [[ADDRESS|2210 Alder Street, Suite 4, Spokane, WA 99201]].
+Reply C to confirm, or call [[PHONE|509-555-0127]] to reschedule. Please bring your insurance card and a list of current medications.
+Msg and data rates may apply. Reply STOP to opt out.

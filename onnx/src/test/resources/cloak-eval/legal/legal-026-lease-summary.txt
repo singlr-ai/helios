@@ -1,0 +1,18 @@
+# id: legal-026 | kind: commercial lease abstract | language: en | difficulty: medium
+LEASE ABSTRACT - PRIVILEGED AND CONFIDENTIAL
+
+Landlord: [[ORGANIZATION|Sable Creek Properties LLC]] (EIN [[TAX_ID|84-2217730]])
+Tenant: [[ORGANIZATION|Rosewood Surgical Associates]], a Colorado professional corporation
+Guarantor: Dr. [[PERSON|Beatrice Lund]], individually
+Premises: [[ADDRESS|4100 Summit Parkway, Suite 220, Denver, CO 80202]], approximately 6,800 rentable square feet
+Term: sixty (60) months commencing on the Commencement Date
+Base rent: $24.50 per square foot, escalating 3% annually
+Security deposit: $41,650.00, held under the Colorado Revised Statutes
+Permitted use: outpatient surgical practice and related administrative offices
+Notices to Tenant: [[ADDRESS|4100 Summit Parkway, Suite 220, Denver, CO 80202]], with copy to [[ORGANIZATION|Mendoza Lowry & Pike PC]]
+Notices to Landlord: [[PERSON|Will Strong]], [[ADDRESS|9 Cherry Creek Drive, Denver, CO 80206]]
+Insurance: tenant to carry $2,000,000 general liability; certificate to name [[ORGANIZATION|Sable Creek]] as additional insured
+Signed by [[PERSON|Will Strong]] for Landlord on [[DATE|September 22, 2026]] and by Dr. [[PERSON|Lund]] on [[DATE|September 24, 2026]].
+Renewal option: one additional term of five (5) years on 270 days' notice
+Late charge: 5% of any rent more than five (5) days overdue
+Landlord contact line: [[PHONE|303-555-0149]]

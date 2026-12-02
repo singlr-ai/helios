@@ -1,0 +1,5 @@
+# id: phi-004 | kind: pharmacy message | language: en | difficulty: medium
+RX MESSAGE from [[ORGANIZATION|Cedar & Pine Pharmacy]] store 112 to the office of Dr. [[PERSON|Halvorsen]]
+Patient [[PERSON|Deshawn Whitfield]], DOB [[DATE|09/30/1991]]. Sertraline 100 mg, qty 30, rejected: PA required by [[ORGANIZATION|Meridian Health Alliance]], subscriber ID [[HEALTH_PLAN_ID|MHA-55012387-02]].
+Prescriber NPI on the claim is [[LICENSE_NUMBER|1526018159]] and DEA is [[LICENSE_NUMBER|BH2917031]]; please confirm both are current.
+Call [[PHONE|(404) 555-0172]] or fax [[PHONE|(404) 555-0173]]. Ticket closed after 3 attempts.

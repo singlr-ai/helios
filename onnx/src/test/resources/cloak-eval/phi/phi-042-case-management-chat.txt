@@ -1,0 +1,62 @@
+# id: phi-042 | kind: care-coordination chat | language: en | difficulty: hard
+#4west-dischargeplanning
+[10:02] [[PERSON|lena]]: ok mrs [[PERSON|rourke]] in 408, [[PERSON|mae]] to her friends, home with hospice yes?
+[10:02] [[PERSON|tariq]]: family meeting yesterday, daughter in law [[PERSON|olive]] and son [[PERSON|chase]] both agreed. [[PERSON|mae]] wants to be at home
+[10:03] [[PERSON|lena]]: great. who is the hospice
+[10:04] [[PERSON|tariq]]: [[ORGANIZATION|lantern light hospice]], intake rn is [[PERSON|gwen]], her cell [[PHONE|971 555 0183]]
+[10:05] [[PERSON|lena]]: do they have her insurance already
+[10:05] [[PERSON|tariq]]: medicare a, mbi is [[HEALTH_PLAN_ID|3AW5-QT6-NR48]], and the secondary is [[ORGANIZATION|pacific rim supplemental]] id [[HEALTH_PLAN_ID|PRS8841230]]
+[10:06] [[PERSON|lena]]: dob and mrn for the referral form pls
+[10:07] [[PERSON|tariq]]: [[DATE|1/15/1939]] and [[MEDICAL_RECORD_NUMBER|4411067]]
+[10:07] [[PERSON|lena]]: thx. dme needs?
+[10:08] [[PERSON|tariq]]: hospital bed, oxygen concentrator 3 L, bedside commode. [[ORGANIZATION|cascade home medical]] delivers by 4pm
+[10:09] [[PERSON|lena]]: address for delivery
+[10:09] [[PERSON|tariq]]: [[ADDRESS|7714 SE Holgate Lane, Portland, OR 97206]]. [[PERSON|chase]] will meet them there, his number is [[PHONE|503-555-0129]]
+[10:10] [[PERSON|lena]]: [[PERSON|mae]] is a fall risk, make sure the bed alarm is on the dme order
+[10:11] [[PERSON|tariq]]: noted
+[10:12] [[PERSON|lena]]: meds list: morphine concentrate 5 mg sl q4h prn, lorazepam 0.5 mg q6h prn, senna, scopolamine patch
+[10:13] [[PERSON|tariq]]: comfort kit is being sent home with the family, pharmacy filled it
+[10:14] [[PERSON|lena]]: which pharmacy
+[10:14] [[PERSON|tariq]]: [[ORGANIZATION|hawthorne apothecary]], fax [[PHONE|503-555-0166]]
+[10:15] [[PERSON|lena]]: dnr/polst signed?
+[10:15] [[PERSON|tariq]]: yes polst signed [[DATE|11/29/2026]] by dr [[PERSON|brightman]] and by [[PERSON|mae]]
+[10:16] [[PERSON|lena]]: perfect. what about chaplain
+[10:17] [[PERSON|tariq]]: [[PERSON|olive]] asked for father [[PERSON|dominic]] from [[ORGANIZATION|st thomas]], he visited this morning
+[10:18] [[PERSON|lena]]: any equipment she owns already
+[10:18] [[PERSON|tariq]]: a walker and a shower chair, no need to reorder
+[10:20] [[PERSON|lena]]: transport?
+[10:20] [[PERSON|tariq]]: stretcher van booked for 2:30 with [[ORGANIZATION|rosebud ambulance]], they want the auth number
+[10:21] [[PERSON|lena]]: its medicare so no auth. just give them the mbi
+[10:22] [[PERSON|tariq]]: ok. also dr [[PERSON|brightman]] wants the dc summary sent to the hospice by email, [[PERSON|gwen]]'s is [[EMAIL|gwen.ito@lanternlight.example]]
+[10:23] [[PERSON|lena]]: sending now. is the patient aware of the plan
+[10:24] [[PERSON|tariq]]: yes she said "tell the nurses thank you, the soup was good"
+[10:25] [[PERSON|lena]]: aww
+[10:26] [[PERSON|tariq]]: also her late husband [[PERSON|ed]] was a veteran so [[PERSON|chase]] asked about the burial benefit, i gave him the number for the va. social work will follow up
+[10:27] [[PERSON|lena]]: good. any pending labs
+[10:27] [[PERSON|tariq]]: none, we stopped all labs
+[10:28] [[PERSON|lena]]: iv access?
+[10:28] [[PERSON|tariq]]: pic line to be removed before she goes, pharmacy says no home infusions needed
+[10:30] [[PERSON|lena]]: wound care? she had the sacral stage 2
+[10:30] [[PERSON|tariq]]: hydrocolloid dressing, rn at hospice will do it twice weekly, supplies in the bag
+[10:31] [[PERSON|lena]]: ok i think we're good. i'll tell the charge nurse
+[10:32] [[PERSON|tariq]]: i'll walk the paperwork to 408 and meet [[PERSON|olive]]
+[10:34] [[PERSON|tariq]]: pharmacy called, the comfort kit copay is zero under the hospice benefit
+[10:34] [[PERSON|lena]]: good
+[10:35] [[PERSON|tariq]]: nurse manager wants one more fall risk note in the transfer packet
+[10:36] [[PERSON|lena]]: added to the packet
+[10:37] [[PERSON|tariq]]: do we have the dnr copy for the van crew
+[10:37] [[PERSON|lena]]: yes in the folder at the front desk
+[10:38] [[PERSON|tariq]]: cool
+[10:39] [[PERSON|lena]]: one sec
+[10:40] [[PERSON|lena]]: charge nurse says discharge order is in
+[10:41] [[PERSON|tariq]]: yes signed at 10:35
+[10:42] [[PERSON|lena]]: bed 408 will need cleaning after 3
+[10:43] [[PERSON|tariq]]: environmental services notified
+[11:15] [[PERSON|tariq]]: update, [[PERSON|gwen]] from [[ORGANIZATION|lantern light]] is on the unit, doing the admission visit at bedside
+[11:16] [[PERSON|lena]]: great, thank you both
+[11:20] [[PERSON|tariq]]: family signed the hospice consent. i scanned it to the chart
+[11:21] [[PERSON|lena]]: closing this thread when the van leaves
+[14:35] [[PERSON|tariq]]: van left. [[PERSON|mae]] was smiling
+[14:36] [[PERSON|lena]]: closing thread
+[14:37] [[PERSON|tariq]]: thanks [[PERSON|lena]]
+[14:38] [[PERSON|lena]]: thank you [[PERSON|tariq]]
