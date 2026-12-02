@@ -4,6 +4,8 @@ All notable changes to Helios are documented here. Versions follow [SemVer](http
 
 ## Unreleased
 
+## [3.2.0] — 2026-12-02 — Cloak: reversible PII and PHI cloaking, GLiNER detectors, ONNX Runtime 1.32.0, killed-command secret trimming
+
 ### Added
 
 - `core.cloak`: reversible cloaking of sensitive values in what a model is sent.
