@@ -13,8 +13,10 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.DynamicTest;
@@ -26,8 +28,9 @@ import tools.jackson.databind.ObjectMapper;
  * Parity with the official {@code gliner2} 2.2.0 package on {@code fastino/gliner2.5-multi-v1}: for
  * each input in {@code gliner-golden.json} the real model, loaded through the detector SPI, reports
  * exactly the spans, labels and UTF-16 offsets the package did, with scores within a thousandth. A
- * detector holds its labels, so the model is loaded once for each distinct label set, and cases are
- * run grouped by label set.
+ * detector holds its labels and their descriptions, so the model is loaded once for each distinct
+ * set, and cases are run grouped by set; a case with {@code descriptions} gives its labels as
+ * described labels, in that order.
  */
 class GlinerGoldenTest {
 
@@ -35,10 +38,15 @@ class GlinerGoldenTest {
 
   private record Entity(String label, int start, int end, double score) {}
 
-  private record Golden(String id, String text, List<String> labels, List<Entity> entities) {}
+  private record Golden(
+      String id,
+      String text,
+      List<String> labels,
+      Map<String, String> descriptions,
+      List<Entity> entities) {}
 
   private static LoadedDetector detector;
-  private static List<String> loadedLabels = List.of();
+  private static Golden loaded;
 
   @AfterAll
   static void release() {
@@ -50,14 +58,13 @@ class GlinerGoldenTest {
   @TestFactory
   Stream<DynamicTest> reportsWhatTheReferencePackageReported() throws IOException {
     return goldens().stream()
-        .sorted(Comparator.comparing(golden -> golden.labels().toString()))
+        .sorted(Comparator.comparing(golden -> setup(golden)))
         .map(golden -> DynamicTest.dynamicTest(golden.id(), () -> matches(golden)));
   }
 
   private static void matches(Golden golden) {
     var findings =
-        assertInstanceOf(GlinerDetector.class, detectorFor(golden.labels()))
-            .findings(golden.text());
+        assertInstanceOf(GlinerDetector.class, detectorFor(golden)).findings(golden.text());
 
     var expected = golden.entities().stream().map(GlinerGoldenTest::key).sorted().toList();
     var actual =
@@ -80,7 +87,7 @@ class GlinerGoldenTest {
     }
     assertEquals(
         findings.stream().map(GlinerDetector.Finding::detection).toList(),
-        detectorFor(golden.labels()).detect(golden.text()),
+        detectorFor(golden).detect(golden.text()),
         golden.id());
   }
 
@@ -97,14 +104,22 @@ class GlinerGoldenTest {
     return "%s [%d, %d)".formatted(detection.label(), detection.start(), detection.end());
   }
 
-  private static LoadedDetector detectorFor(List<String> labels) {
-    if (!labels.equals(loadedLabels)) {
+  private static String setup(Golden golden) {
+    return golden.labels().toString() + golden.descriptions();
+  }
+
+  private static LoadedDetector detectorFor(Golden golden) {
+    if (loaded == null || !setup(loaded).equals(setup(golden))) {
       release();
+      var builder = DetectorConfig.newBuilder();
+      if (golden.descriptions().isEmpty()) {
+        builder.withLabels(golden.labels());
+      } else {
+        golden.descriptions().forEach(builder::withLabel);
+      }
       detector =
-          DetectorProvider.resolve(
-              OnnxDetectorModelId.GLINER_2_5_MULTI.id(),
-              DetectorConfig.newBuilder().withLabels(labels).build());
-      loadedLabels = labels;
+          DetectorProvider.resolve(OnnxDetectorModelId.GLINER_2_5_MULTI.id(), builder.build());
+      loaded = golden;
     }
     return detector;
   }
@@ -120,6 +135,7 @@ class GlinerGoldenTest {
               node.get("id").asText(),
               node.get("text").asText(),
               strings(node.get("labels")),
+              descriptions(node.get("descriptions")),
               entities(node.get("entities"))));
     }
     return goldens;
@@ -129,6 +145,16 @@ class GlinerGoldenTest {
     var strings = new ArrayList<String>();
     array.forEach(node -> strings.add(node.asText()));
     return strings;
+  }
+
+  private static Map<String, String> descriptions(JsonNode object) {
+    var descriptions = new LinkedHashMap<String, String>();
+    if (object != null) {
+      object
+          .properties()
+          .forEach(entry -> descriptions.put(entry.getKey(), entry.getValue().asText()));
+    }
+    return descriptions;
   }
 
   private static List<Entity> entities(JsonNode array) {

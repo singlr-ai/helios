@@ -31,6 +31,8 @@ All notable changes to Helios are documented here. Versions follow [SemVer](http
   ONNX export): the labels you choose, such as `person` or `medical record number`, found on the
   CPU in a text of any length, reported as `PERSON`-style labels with UTF-16 offsets. It matches the
   official `gliner2` package on its golden inputs.
+  `DetectorConfig.Builder.withLabel(label, description)` adds a label with a natural-language
+  description that hints the model what it means.
 - `CachingDetector`: remembers what a slow detector found in each text, least recently used first
   out up to a bound on total characters, so a cloak that rescans the history each turn pays only for
   new messages.

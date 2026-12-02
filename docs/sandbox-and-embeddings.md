@@ -124,7 +124,8 @@ the model behind a `CachingDetector`, so each turn scans only its new messages:
 ```java
 var config =
     DetectorConfig.newBuilder()
-        .withLabels(List.of("person", "street address", "medical record number"))
+        .withLabels(List.of("person", "street address"))
+        .withLabel("medical record number", "the number a clinic gives a patient")
         .build();
 var gliner = DetectorProvider.resolve(OnnxDetectorModelId.GLINER_2_5_MULTI.id(), config);
 var cloak =
@@ -134,6 +135,10 @@ var cloak =
         .build();
 var options = SessionOptions.newBuilder().withModel(model).withCloak(cloak).build();
 ```
+
+A label can carry a description, as `withLabel("medical record number", "the number a clinic gives a
+patient")` does above: a sentence of at most 200 characters that tells the model what the label
+means. It is a hint, not a guarantee, and how much it helps depends on the text.
 
 The detector holds the model until you close it. The model takes about 1.1 GB on disk and about
 2 GB of memory, and runs on the CPU: roughly 80 ms for a 20-word text and 260 ms for 200 words on

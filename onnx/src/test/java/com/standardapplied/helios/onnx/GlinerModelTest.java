@@ -16,6 +16,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -32,6 +33,7 @@ class GlinerModelTest {
           Prompt.build(
               model.tokenizer(),
               List.of("person", "email"),
+              Map.of(),
               List.of(new Word("alice", 0, 5), new Word("bob", 6, 9)));
 
       var scores = model.run(prompt);
@@ -70,7 +72,8 @@ class GlinerModelTest {
     try (var model =
         GlinerModel.open(TinyGliner.TOKENIZER, TinyGliner.BOUNDARY, TinyGliner.BOUNDARY)) {
       var prompt =
-          Prompt.build(model.tokenizer(), List.of("person"), List.of(new Word("alice", 0, 5)));
+          Prompt.build(
+              model.tokenizer(), List.of("person"), Map.of(), List.of(new Word("alice", 0, 5)));
 
       var error = assertThrows(OnnxModelException.class, () -> model.run(prompt));
 

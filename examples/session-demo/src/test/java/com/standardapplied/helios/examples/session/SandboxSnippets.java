@@ -76,7 +76,8 @@ final class SandboxSnippets {
   static void glinerDetector(Model model) {
     var config =
         DetectorConfig.newBuilder()
-            .withLabels(List.of("person", "street address", "medical record number"))
+            .withLabels(List.of("person", "street address"))
+            .withLabel("medical record number", "the number a clinic gives a patient")
             .build();
     var gliner = DetectorProvider.resolve(OnnxDetectorModelId.GLINER_2_5_MULTI.id(), config);
     var cloak =
