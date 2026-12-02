@@ -147,6 +147,9 @@ cost of some over-cloaking (see [cloaking](security.md#cloaking-sensitive-values
 
 The detector holds the model until you close it. The model takes about 1.1 GB on disk and about
 2 GB of memory, and runs on the CPU: roughly 80 ms for a 20-word text and 260 ms for 200 words on
-4 cores. A text of more than 384 words is read in overlapping windows. How much it finds depends on
+4 cores. `OnnxDetectorModelId.GLINER_2_5_SMALL` is the English-only model of the same family, about
+280 MB on disk, under 1 GB of memory and about half the latency, for English text.
+Both are ONNX exports of Fastino's weights, published under
+[`standardapplied`](https://huggingface.co/standardapplied) and pinned to a commit. A text of more than 384 words is read in overlapping windows. How much it finds depends on
 the labels you choose and on the text: it is an aid that raises recall, not a guarantee, so a
 value it misses is sent as it is.
