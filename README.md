@@ -23,7 +23,7 @@ Each jar is published on its own; most applications want `helios-session` and on
 
 | Artifact | What it gives you | External dependencies |
 |---|---|---|
-| `helios-core` | `Model` and its value types, `Tool` and `CommandGrant`, `OutputSchema` and `Provenanced<T>`, `TokenCounter`, `FaultTolerance`, `SecretRegistry` and `Redactor`, `CostEstimate` and `CostCalculator` | none |
+| `helios-core` | `Model` and its value types, `Tool` and `CommandGrant`, `OutputSchema` and `Provenanced<T>`, `TokenCounter`, `FaultTolerance`, `SecretRegistry` and `Redactor`, `Cloak` and `PatternDetector`, `CostEstimate` and `CostCalculator` | none |
 | `helios-session` | `AgentSession`, `SessionPresets`, hooks, `Permission`, workspace file tools, memory, `ExecutionProvider`, `ContextCompactor`, session stores | Jackson 3, OpenTelemetry API |
 | `helios-anthropic` | Anthropic Claude provider (Messages API) | Jackson 3 |
 | `helios-gemini` | Google Gemini provider (Interactions API) | Jackson 3 |
@@ -147,7 +147,7 @@ curl -s '127.0.0.1:8080/v1/sessions/sess-…/result?timeout=60'
 - [Sandboxed execution and embeddings](docs/sandbox-and-embeddings.md): `helios-repl` and
   `helios-onnx`.
 - [HTTP surface](docs/http.md): routes, questions and approvals, authentication and limits.
-- [Security](docs/security.md): secret redaction, the sandbox's layers and deployment, workspace
+- [Security](docs/security.md): secret redaction, reversible cloaking of personal data, the sandbox's layers and deployment, workspace
   confinement.
 
 ## Production readiness
@@ -159,6 +159,9 @@ Helios runs in production. What is hardened:
   Every request is admitted against finite bounds. See [Authentication and limits](docs/http.md#authentication-and-limits).
 - **One secret registry per session**, applied where tool output enters it, before events, hooks
   and history. See [Secret redaction](docs/security.md#secret-redaction).
+- **Personal data kept from the provider.** A `Cloak` sends a model placeholders for the emails,
+  card numbers and other identifiers its detectors find and restores them in the answer, failing
+  closed. See [Cloaking sensitive values](docs/security.md#cloaking-sensitive-values).
 - **A layered code sandbox**: a separate JVM per session with a private RPC socket, a bytecode
   policy and descendant reaping, under an OS boundary you provide. See
   [Sandbox security model](docs/security.md#sandbox-security-model).

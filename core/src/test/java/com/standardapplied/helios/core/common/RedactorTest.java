@@ -337,6 +337,22 @@ class RedactorTest {
   }
 
   @Test
+  void occurrencesListEveryStandOfEverySecretEarliestThenLongestFirst() {
+    var redactor = build("LONG", "abcabcab", "SHORT", "abcabcabcd");
+    assertEquals(
+        List.of(
+            new Redactor.Occurrence(1, 11, "SHORT"),
+            new Redactor.Occurrence(1, 9, "LONG"),
+            new Redactor.Occurrence(12, 20, "LONG")),
+        redactor.occurrences("-abcabcabcd-abcabcab"));
+  }
+
+  @Test
+  void occurrencesAreEmptyWhereNoSecretStands() {
+    assertEquals(List.of(), build("T", "abcdefgh").occurrences("nothing here"));
+  }
+
+  @Test
   void redactorOfRefusesANonAsciiValue() {
     var bad = Map.of("T", "ab\u0080defgh");
     var ex = assertThrows(IllegalArgumentException.class, () -> Redactor.of(bad));

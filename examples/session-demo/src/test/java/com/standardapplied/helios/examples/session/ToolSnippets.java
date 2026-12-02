@@ -3,6 +3,10 @@ package com.standardapplied.helios.examples.session;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import com.standardapplied.helios.core.cloak.Cloak;
+import com.standardapplied.helios.core.cloak.PatternDetector;
+import com.standardapplied.helios.core.cloak.SecretDetector;
+import com.standardapplied.helios.core.cloak.StandardPattern;
 import com.standardapplied.helios.core.common.SecretRegistry;
 import com.standardapplied.helios.core.model.Model;
 import com.standardapplied.helios.core.model.ToolCall;
@@ -30,6 +34,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.logging.Logger;
+import java.util.regex.Pattern;
 
 /**
  * The {@code docs/tools-and-permissions.md} and {@code docs/security.md} blocks that build tools
@@ -38,6 +44,8 @@ import java.util.Optional;
  * method's body; none of these methods runs.
  */
 final class ToolSnippets {
+
+  private static final Logger LOGGER = Logger.getLogger(ToolSnippets.class.getName());
 
   private ToolSnippets() {}
 
@@ -129,5 +137,22 @@ final class ToolSnippets {
     registry.register("GH_TOKEN", System.getenv("GH_TOKEN"));
 
     var options = SessionOptions.newBuilder().withModel(model).withSecretRegistry(registry).build();
+  }
+
+  static void cloak(Model model, SecretRegistry registry) {
+    var cloak =
+        Cloak.newBuilder()
+            .withDetector(
+                PatternDetector.newBuilder()
+                    .withStandardPattern(StandardPattern.EMAIL)
+                    .withStandardPattern(StandardPattern.SSN)
+                    .withStandardPattern(StandardPattern.PAYMENT_CARD)
+                    .withPattern("MEDICAL_RECORD_NUMBER", Pattern.compile("MRN-\\d{8}"))
+                    .build())
+            .withDetector(new SecretDetector(registry))
+            .withObserver(counts -> LOGGER.info(() -> "cloaked " + counts))
+            .build();
+
+    var options = SessionOptions.newBuilder().withModel(model).withCloak(cloak).build();
   }
 }

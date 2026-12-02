@@ -2,6 +2,7 @@
 
 package com.standardapplied.helios.session;
 
+import com.standardapplied.helios.core.cloak.Cloak;
 import com.standardapplied.helios.core.common.CostEstimate;
 import com.standardapplied.helios.core.common.Ids;
 import com.standardapplied.helios.core.common.Strings;
@@ -69,9 +70,14 @@ final class AgentTool {
 
   private final Map<String, Subagent> subagents = new LinkedHashMap<>();
   private final SessionLimits limits;
+  private final Optional<Cloak> cloak;
 
-  /** The tool over {@code subagents}, under the parent session's {@code limits}. */
-  AgentTool(List<Subagent> subagents, SessionLimits limits) {
+  /**
+   * The tool over {@code subagents}, under the parent session's {@code limits} and, for a subagent
+   * that sets none, its {@code cloak}.
+   */
+  AgentTool(List<Subagent> subagents, SessionLimits limits, Optional<Cloak> cloak) {
+    this.cloak = cloak;
     subagents.forEach(subagent -> this.subagents.put(subagent.name(), subagent));
     this.limits = limits;
   }
@@ -204,14 +210,17 @@ final class AgentTool {
   }
 
   /**
-   * The child's options: the subagent's, under a fresh id and its name, and under the parent's
-   * budget the lower of its own and what the parent run has left after {@code spent}; empty when
-   * nothing is left.
+   * The child's options: the subagent's, under a fresh id and its name, under the parent's cloak
+   * when it sets none, and under the parent's budget the lower of its own and what the parent run
+   * has left after {@code spent}; empty when nothing is left.
    */
   private Optional<SessionOptions> childOptions(Subagent subagent, CostEstimate spent) {
     var own = subagent.options();
     var builder =
         own.toBuilder().withSessionId("sess-" + Ids.newId()).withAgentName(subagent.name());
+    if (own.cloak().isEmpty()) {
+      cloak.ifPresent(builder::withCloak);
+    }
     if (limits.maxBudgetMicroUsd().isEmpty()) {
       return Optional.of(builder.build());
     }
