@@ -76,7 +76,11 @@ class CloakEvaluationTest {
   private interface Source extends Function<CloakEvalDocument, Detector> {}
 
   private record Configuration(
-      String name, String note, List<Source> deterministic, List<GlinerSpec> models) {}
+      String name,
+      String note,
+      List<Source> deterministic,
+      List<GlinerSpec> models,
+      boolean nameParts) {}
 
   private static Source fixed(Detector detector) {
     return document -> detector;
@@ -96,6 +100,11 @@ class CloakEvaluationTest {
     var loaded = (LoadedDetector) DetectorProvider.resolve(GLINER, config.build());
     OPEN.put(spec, loaded);
     return new CachingDetector(loaded, CACHE_CHARACTERS);
+  }
+
+  private static Detector detector(Configuration configuration, GlinerSpec spec) {
+    var model = model(spec);
+    return configuration.nameParts() ? new NameParts(model) : model;
   }
 
   private static void keepOnly(List<GlinerSpec> wanted) {
@@ -147,10 +156,14 @@ class CloakEvaluationTest {
 
   private static Configuration configuration(
       String name, List<Source> deterministic, List<GlinerSpec> models) {
-    return new Configuration(name, null, deterministic, models);
+    return new Configuration(name, null, deterministic, models, false);
   }
 
   private static final List<Source> PATTERNS_AND_DATES = List.of(standardPatterns(), dates());
+
+  private static Configuration withNameParts(String name, List<GlinerSpec> models) {
+    return new Configuration(name, null, PATTERNS_AND_DATES, models, true);
+  }
 
   private static final List<Configuration> CONFIGURATIONS =
       List.of(
@@ -158,14 +171,17 @@ class CloakEvaluationTest {
           configuration("patterns+dates", PATTERNS_AND_DATES, List.of()),
           configuration("gliner-wide", List.of(), List.of(gliner(WIDE, DEFAULT))),
           configuration("patterns+dates+gliner-grouped", PATTERNS_AND_DATES, grouped(DEFAULT)),
-          configuration("patterns+dates+gliner-grouped@0.3", PATTERNS_AND_DATES, grouped(RELAXED)),
+          withNameParts("patterns+dates+gliner-grouped+parts", grouped(DEFAULT)),
           new Configuration(
               "patterns+dates+gliner-grouped+known",
               "uses gold metadata: the gold PERSON and ORGANIZATION values of the first "
                   + HEADER_LINES
                   + " lines of each document",
               List.of(standardPatterns(), dates(), knownParties()),
-              grouped(DEFAULT)));
+              grouped(DEFAULT),
+              false),
+          configuration("patterns+dates+gliner-grouped@0.3", PATTERNS_AND_DATES, grouped(RELAXED)),
+          withNameParts("patterns+dates+gliner-grouped+parts@0.3", grouped(RELAXED)));
 
   @AfterAll
   static void closeModels() {
@@ -233,7 +249,7 @@ class CloakEvaluationTest {
     for (var document : documents) {
       var cloak = Cloak.newBuilder();
       configuration.deterministic().forEach(source -> cloak.withDetector(source.apply(document)));
-      configuration.models().forEach(spec -> cloak.withDetector(model(spec)));
+      configuration.models().forEach(spec -> cloak.withDetector(detector(configuration, spec)));
       scores.add(CloakScorer.score(document, CloakProbe.run(cloak.build(), document.text())));
     }
     return scores;
