@@ -3,7 +3,6 @@
 package com.standardapplied.helios.core.cloak;
 
 import java.util.List;
-import java.util.function.Predicate;
 
 /**
  * The identifiers {@link PatternDetector} recognises by the cue phrase before them, because their
@@ -82,32 +81,19 @@ public enum StandardIdentifier {
 
   /**
    * A password, API key or token, after password, passwd, pwd, API key, token, secret or bearer. It
-   * is 6 to 80 characters without white space, needs no digit and stops before closing quotes,
-   * brackets and trailing punctuation.
+   * is 6 to 80 characters without white space and holds at least one digit, so a plain word after
+   * the cue is not taken for one, and it stops before closing quotes, brackets and trailing
+   * punctuation.
    */
-  SECRET(
-      CuedIdentifier.SECRET_TOKEN,
-      text -> true,
-      "password",
-      "passwd",
-      "pwd",
-      "api key",
-      "apikey",
-      "token",
-      "secret",
-      "bearer");
+  SECRET("password", "passwd", "pwd", "api key", "apikey", "token", "secret", "bearer");
 
   final List<String> cues;
-  final String token;
-  final Predicate<String> accepts;
 
   StandardIdentifier(String... cues) {
-    this(CuedIdentifier.IDENTIFIER, CuedIdentifier::hasDigit, cues);
+    this.cues = List.of(cues);
   }
 
-  StandardIdentifier(String token, Predicate<String> accepts, String... cues) {
-    this.cues = List.of(cues);
-    this.token = token;
-    this.accepts = accepts;
+  String token() {
+    return this == SECRET ? CuedIdentifier.SECRET_TOKEN : CuedIdentifier.IDENTIFIER;
   }
 }

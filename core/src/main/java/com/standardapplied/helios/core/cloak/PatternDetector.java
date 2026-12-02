@@ -157,7 +157,7 @@ public final class PatternDetector implements Detector {
      */
     public Builder withStandardIdentifier(StandardIdentifier identifier) {
       Objects.requireNonNull(identifier, "identifier must not be null");
-      return addCued(identifier.name(), identifier.cues, identifier.token, identifier.accepts);
+      return addCued(identifier.name(), identifier.cues, identifier.token());
     }
 
     /**
@@ -182,12 +182,11 @@ public final class PatternDetector implements Detector {
         throw new IllegalArgumentException("at least one cue is required");
       }
       var checked = Arrays.stream(cues).map(Builder::checkedCue).toList();
-      return addCued(label, checked, CuedIdentifier.IDENTIFIER, CuedIdentifier::hasDigit);
+      return addCued(label, checked, CuedIdentifier.IDENTIFIER);
     }
 
-    private Builder addCued(
-        String label, List<String> cues, String token, Predicate<String> accepts) {
-      rules.add(new Rule(label, CuedIdentifier.pattern(cues, token), 1, accepts));
+    private Builder addCued(String label, List<String> cues, String token) {
+      rules.add(new Rule(label, CuedIdentifier.pattern(cues, token), 1, CuedIdentifier::hasDigit));
       return this;
     }
 

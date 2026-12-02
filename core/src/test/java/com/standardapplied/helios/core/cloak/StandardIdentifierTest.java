@@ -141,14 +141,27 @@ class StandardIdentifierTest {
     assertFinds("SECRET", "hunter2!x", text);
   }
 
-  @Test
-  void aSecretNeedsNoDigit() {
-    assertFinds("SECRET", "correcthorse", "password: correcthorse.");
+  @ParameterizedTest
+  @ValueSource(
+      strings = {
+        "the token expired yesterday",
+        "password required to continue",
+        "password: correcthorse.",
+        "our secret santa list",
+        "the API key rotation policy"
+      })
+  void aWordWithoutADigitAfterASecretCueIsProseNotASecret(String text) {
+    assertEquals(
+        List.of(),
+        PatternDetector.newBuilder()
+            .withStandardIdentifier(StandardIdentifier.SECRET)
+            .build()
+            .detect(text));
   }
 
   @Test
   void aSecretStopsAtEightyCharacters() {
-    assertFinds("SECRET", "a".repeat(80), "token: " + "a".repeat(100));
+    assertFinds("SECRET", "7" + "a".repeat(79), "token: 7" + "a".repeat(100));
   }
 
   @Test
