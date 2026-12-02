@@ -4,6 +4,8 @@ All notable changes to Helios are documented here. Versions follow [SemVer](http
 
 ## Unreleased
 
+## [3.1.6] — 2026-12-02 — Typed run result, Retry-After outside the session, Gemini and OpenAI prices, retired models removed
+
 ### Added
 
 - `AgentSession.runStructured(UserMessage, OutputSchema<T>)` and the sealed `StructuredResult<T>`:
