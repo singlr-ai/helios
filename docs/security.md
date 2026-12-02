@@ -18,7 +18,9 @@ what is left to the deployer. Back to the [README](../README.md#production-readi
 `<redacted:NAME>`. A session has one (`SessionOptions.withSecretRegistry`, default empty). **A
 secret a tool returns never reaches the model or anything the session emits:** the session redacts
 every tool result once, before its event, hooks and history, and the error text it reports. Output
-cut at a size cap loses any trailing start of a secret. User messages, the system prompt and the
+cut at a size cap, or by a kill at a timeout or a cancel, loses any trailing start of a secret.
+Redaction matches the exact value: a tool that prints a secret encoded (base64, as in a Basic
+`Authorization` header, or URL-encoded) or in another case is not redacted. User messages, the system prompt and the
 model's output are not redacted; the `withSecretRegistry` Javadoc lists what else is not.
 Accepted values: `SecretRegistry` Javadoc.
 

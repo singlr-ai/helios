@@ -4,6 +4,14 @@ All notable changes to Helios are documented here. Versions follow [SemVer](http
 
 ## Unreleased
 
+### Fixed
+
+- A command killed at its timeout or by a cancel in the middle of writing a registered secret no
+  longer leaves the start of that secret in its captured output: `BoundedProcess` drops a trailing
+  partial secret from each stream of a child it killed, as it already did for a stream cut at the
+  cap. Found by a new session-level suite, `CommandGrantSessionTest`, that runs real child
+  processes through a `CommandGrant` and checks every observer (model, event, hook, history, span).
+
 ## [3.1.6] — 2026-12-02 — Typed run result, Retry-After outside the session, Gemini and OpenAI prices, retired models removed
 
 ### Added

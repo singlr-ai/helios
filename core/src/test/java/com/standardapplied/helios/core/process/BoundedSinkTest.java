@@ -29,7 +29,8 @@ class BoundedSinkTest {
     sink.drain(new FailingAfter("partial".getBytes(StandardCharsets.UTF_8)));
 
     assertArrayEquals(
-        "partial".getBytes(StandardCharsets.UTF_8), sink.bytes(new SecretRegistry().redactor()));
+        "partial".getBytes(StandardCharsets.UTF_8),
+        sink.bytes(new SecretRegistry().redactor(), false));
     assertFalse(sink.truncated());
   }
 
@@ -57,7 +58,7 @@ class BoundedSinkTest {
     }
     Await.termination("the drain", drain);
     Await.termination("the contender", contender);
-    assertArrayEquals(new byte[] {'x'}, sink.bytes(new SecretRegistry().redactor()));
+    assertArrayEquals(new byte[] {'x'}, sink.bytes(new SecretRegistry().redactor(), false));
   }
 
   /**
