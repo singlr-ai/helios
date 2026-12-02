@@ -26,6 +26,13 @@ All notable changes to Helios are documented here. Versions follow [SemVer](http
   ONNX export): the labels you choose, such as `person` or `medical record number`, found on the
   CPU in a text of any length, reported as `PERSON`-style labels with UTF-16 offsets. It matches the
   official `gliner2` package on its golden inputs.
+- `CachingDetector`: remembers what a slow detector found in each text, least recently used first
+  out up to a bound on total characters, so a cloak that rescans the history each turn pays only for
+  new messages.
+
+### Changed
+
+- `OnnxEmbeddingException` is renamed `OnnxModelException`, since a detector model throws it too.
 
 ## [3.1.6] — 2026-12-02 — Typed run result, Retry-After outside the session, Gemini and OpenAI prices, retired models removed
 

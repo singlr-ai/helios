@@ -72,7 +72,7 @@ class GlinerModelTest {
       var prompt =
           Prompt.build(model.tokenizer(), List.of("person"), List.of(new Word("alice", 0, 5)));
 
-      var error = assertThrows(OnnxEmbeddingException.class, () -> model.run(prompt));
+      var error = assertThrows(OnnxModelException.class, () -> model.run(prompt));
 
       assertInstanceOf(OrtException.class, error.getCause());
       assertEquals(

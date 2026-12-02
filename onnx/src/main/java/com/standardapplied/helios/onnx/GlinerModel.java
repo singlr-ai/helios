@@ -57,7 +57,7 @@ final class GlinerModel implements AutoCloseable {
   /**
    * Downloads the model if it is not cached under {@code workingDirectory} and loads it.
    *
-   * @throws OnnxEmbeddingException if a file is missing after the download, or the download or ONNX
+   * @throws OnnxModelException if a file is missing after the download, or the download or ONNX
    *     Runtime failed
    */
   static GlinerModel load(OnnxDetectorModelId model, String workingDirectory) {
@@ -73,7 +73,7 @@ final class GlinerModel implements AutoCloseable {
       requireFile(files.tokenizer(), "Tokenizer file");
       return open(files.tokenizer(), files.model(), boundaryPath);
     } catch (IOException | OrtException e) {
-      throw new OnnxEmbeddingException(
+      throw new OnnxModelException(
           "Failed to initialize ONNX detector model: %s".formatted(e.getMessage()), e);
     }
   }
@@ -100,14 +100,14 @@ final class GlinerModel implements AutoCloseable {
    *
    * @param prompt at least two words and one label
    * @return one entry per label, in the order of the prompt's labels
-   * @throws OnnxEmbeddingException if ONNX Runtime fails
+   * @throws OnnxModelException if ONNX Runtime fails
    */
   List<LabelScores> run(Prompt prompt) {
     try {
       var hidden = encode(prompt.ids());
       return score(pick(hidden, prompt.wordPositions()), pick(hidden, prompt.labelPositions()));
     } catch (OrtException e) {
-      throw new OnnxEmbeddingException(
+      throw new OnnxModelException(
           "Failed to run the ONNX detector model: %s".formatted(e.getMessage()), e);
     }
   }
@@ -179,7 +179,7 @@ final class GlinerModel implements AutoCloseable {
 
   private static void requireFile(Path file, String description) {
     if (!Files.exists(file)) {
-      throw new OnnxEmbeddingException("%s not found: %s".formatted(description, file));
+      throw new OnnxModelException("%s not found: %s".formatted(description, file));
     }
   }
 }

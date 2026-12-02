@@ -79,7 +79,7 @@ class OnnxDetectorProviderTest {
   void aCacheWithoutTheEncoderFailsToCreate() throws IOException {
     var modelDir = finishedModelDirectory();
 
-    var error = assertThrows(OnnxEmbeddingException.class, this::create);
+    var error = assertThrows(OnnxModelException.class, this::create);
 
     assertEquals(
         "ONNX model file not found: " + modelDir.resolve("encoder.onnx"), error.getMessage());
@@ -90,7 +90,7 @@ class OnnxDetectorProviderTest {
     var modelDir = finishedModelDirectory();
     Files.copy(TinyGliner.ENCODER, modelDir.resolve("encoder.onnx"));
 
-    var error = assertThrows(OnnxEmbeddingException.class, this::create);
+    var error = assertThrows(OnnxModelException.class, this::create);
 
     assertEquals(
         "ONNX boundary file not found: " + modelDir.resolve("boundary.onnx"), error.getMessage());
@@ -102,7 +102,7 @@ class OnnxDetectorProviderTest {
     Files.copy(TinyGliner.ENCODER, modelDir.resolve("encoder.onnx"));
     Files.copy(TinyGliner.BOUNDARY, modelDir.resolve("boundary.onnx"));
 
-    var error = assertThrows(OnnxEmbeddingException.class, this::create);
+    var error = assertThrows(OnnxModelException.class, this::create);
 
     assertEquals(
         "Tokenizer file not found: " + modelDir.resolve("tokenizer.json"), error.getMessage());
@@ -115,7 +115,7 @@ class OnnxDetectorProviderTest {
     Files.copy(TinyGliner.BOUNDARY, modelDir.resolve("boundary.onnx"));
     Files.copy(TinyGliner.TOKENIZER, modelDir.resolve("tokenizer.json"));
 
-    var error = assertThrows(OnnxEmbeddingException.class, this::create);
+    var error = assertThrows(OnnxModelException.class, this::create);
 
     assertInstanceOf(OrtException.class, error.getCause());
     assertEquals(

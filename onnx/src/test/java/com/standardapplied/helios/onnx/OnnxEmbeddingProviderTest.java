@@ -53,7 +53,7 @@ class OnnxEmbeddingProviderTest {
   void aCacheWithoutTheModelFileFailsToCreate() throws IOException {
     var modelDir = finishedModelDirectory();
 
-    var error = assertThrows(OnnxEmbeddingException.class, this::create);
+    var error = assertThrows(OnnxModelException.class, this::create);
 
     assertEquals(
         "ONNX model file not found: " + modelDir.resolve("model.onnx"), error.getMessage());
@@ -64,7 +64,7 @@ class OnnxEmbeddingProviderTest {
     var modelDir = finishedModelDirectory();
     Files.writeString(modelDir.resolve("model.onnx"), "weights");
 
-    var error = assertThrows(OnnxEmbeddingException.class, this::create);
+    var error = assertThrows(OnnxModelException.class, this::create);
 
     assertEquals(
         "Tokenizer file not found: " + modelDir.resolve("tokenizer.json"), error.getMessage());
@@ -76,7 +76,7 @@ class OnnxEmbeddingProviderTest {
     Files.writeString(modelDir.resolve("model.onnx"), "not an onnx model");
     Files.copy(cachedNomicTokenizer(), modelDir.resolve("tokenizer.json"));
 
-    var error = assertThrows(OnnxEmbeddingException.class, this::create);
+    var error = assertThrows(OnnxModelException.class, this::create);
 
     assertInstanceOf(OrtException.class, error.getCause());
     assertEquals(

@@ -135,7 +135,7 @@ class GlinerDetectorTest {
         new GlinerDetector(
             GlinerModel.open(TinyGliner.TOKENIZER, TinyGliner.BOUNDARY, TinyGliner.BOUNDARY),
             config)) {
-      assertThrows(OnnxEmbeddingException.class, () -> failing.detect("Alice met Bob"));
+      assertThrows(OnnxModelException.class, () -> failing.detect("Alice met Bob"));
     }
   }
 }
