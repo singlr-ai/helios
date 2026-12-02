@@ -11,6 +11,7 @@ import com.standardapplied.helios.onnx.WordSplitter.Word;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
@@ -24,12 +25,14 @@ final class GlinerDetector implements LoadedDetector {
 
   private final GlinerModel model;
   private final List<String> labels;
+  private final Map<String, String> descriptions;
   private final List<String> detectionLabels;
   private final double threshold;
 
   GlinerDetector(GlinerModel model, DetectorConfig config) {
     this.model = model;
     this.labels = config.labels();
+    this.descriptions = config.descriptions();
     this.detectionLabels =
         labels.stream().map(label -> label.toUpperCase(Locale.ROOT).replace(' ', '_')).toList();
     this.threshold = config.threshold();
@@ -82,7 +85,7 @@ final class GlinerDetector implements LoadedDetector {
     if (words.size() < 2) {
       return labels.stream().map(label -> List.<Span>of()).toList();
     }
-    var scores = model.run(Prompt.build(model.tokenizer(), labels, words));
+    var scores = model.run(Prompt.build(model.tokenizer(), labels, descriptions, words));
     return scores.stream()
         .map(label -> SpanDecoder.decode(label, threshold, words.size()))
         .map(spans -> characterSpans(window.start(), words, spans))

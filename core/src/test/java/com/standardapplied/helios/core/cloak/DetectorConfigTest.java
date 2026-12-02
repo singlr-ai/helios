@@ -3,10 +3,12 @@
 package com.standardapplied.helios.core.cloak;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.standardapplied.helios.core.embedding.EmbeddingConfig;
 import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -112,5 +114,101 @@ class DetectorConfigTest {
     var builder = withPerson().withWorkingDirectory(null);
 
     assertThrows(IllegalArgumentException.class, builder::build);
+  }
+
+  @Test
+  void noDescriptionsByDefault() {
+    assertEquals(Map.of(), withPerson().build().descriptions());
+  }
+
+  @Test
+  void aLabelWithADescriptionIsAppendedAfterTheLabelsAlreadySet() {
+    var config =
+        withPerson().withLabel("party", "who signs").withLabel("date", "when it is signed").build();
+
+    assertEquals(List.of("person", "party", "date"), config.labels());
+    assertEquals(List.of("party", "date"), List.copyOf(config.descriptions().keySet()));
+    assertEquals("who signs", config.descriptions().get("party"));
+    assertEquals("when it is signed", config.descriptions().get("date"));
+  }
+
+  @Test
+  void descriptionsComeBackInLabelOrder() {
+    var config =
+        DetectorConfig.newBuilder()
+            .withLabel("zeta", "z")
+            .withLabel("alpha", "a")
+            .withLabel("mid", "m")
+            .build();
+
+    assertEquals(List.of("zeta", "alpha", "mid"), List.copyOf(config.descriptions().keySet()));
+  }
+
+  @Test
+  void settingLabelsAgainDropsTheDescriptionsSetBefore() {
+    var config = withPerson().withLabel("party", "who signs").withLabels(List.of("email")).build();
+
+    assertEquals(List.of("email"), config.labels());
+    assertEquals(Map.of(), config.descriptions());
+  }
+
+  @Test
+  void aDescribedLabelFollowsTheLabelRules() {
+    var builder = DetectorConfig.newBuilder().withLabel("party2", "who signs");
+
+    assertThrows(IllegalArgumentException.class, builder::build);
+  }
+
+  @Test
+  void aDescribedLabelRepeatingAnotherIsRefused() {
+    var builder = withPerson().withLabel("Person", "who");
+
+    var error = assertThrows(IllegalArgumentException.class, builder::build);
+
+    assertEquals("Duplicate label: Person", error.getMessage());
+  }
+
+  @Test
+  void aDescriptionOfTheLongestAllowedLengthIsAccepted() {
+    var longest = "a".repeat(DetectorConfig.MAX_DESCRIPTION_LENGTH);
+
+    var config = withPerson().withLabel("party", longest).build();
+
+    assertEquals(longest, config.descriptions().get("party"));
+  }
+
+  @Test
+  void aDescriptionLongerThanAllowedIsRefused() {
+    var builder =
+        withPerson().withLabel("party", "a".repeat(DetectorConfig.MAX_DESCRIPTION_LENGTH + 1));
+
+    var error = assertThrows(IllegalArgumentException.class, builder::build);
+
+    assertEquals(
+        "A description is not blank, has no line break or control character, and is at most 200 characters: party",
+        error.getMessage());
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"", "  ", "a\nb", "a\rb", "a\tb", "a\u0000b", "a\u2028b", "a\u2029b"})
+  void aBlankOrMultilineOrControlDescriptionIsRefused(String description) {
+    var builder = withPerson().withLabel("party", description);
+
+    assertThrows(IllegalArgumentException.class, builder::build);
+  }
+
+  @Test
+  void aNullDescriptionIsRefused() {
+    var builder = withPerson().withLabel("party", null);
+
+    assertThrows(IllegalArgumentException.class, builder::build);
+  }
+
+  @Test
+  void descriptionsCannotBeChanged() {
+    var descriptions = withPerson().withLabel("party", "who signs").build().descriptions();
+
+    assertNotNull(descriptions);
+    assertThrows(UnsupportedOperationException.class, () -> descriptions.put("x", "y"));
   }
 }
