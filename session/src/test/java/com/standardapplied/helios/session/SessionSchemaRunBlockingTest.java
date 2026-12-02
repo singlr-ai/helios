@@ -52,7 +52,7 @@ final class SessionSchemaRunBlockingTest {
               () -> session.runBlocking(UserMessage.text("rate"), OutputSchema.of(Other.class)));
 
       assertEquals(
-          "runBlocking schema "
+          "schema "
               + Other.class.getName()
               + " differs from the session's output schema "
               + Verdict.class.getName(),

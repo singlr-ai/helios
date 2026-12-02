@@ -8,7 +8,6 @@ package com.standardapplied.helios.openai;
 import com.standardapplied.helios.core.common.CostCalculator;
 import com.standardapplied.helios.core.common.CostCalculator.Pricing;
 import java.time.LocalDate;
-import java.util.Map;
 import java.util.Objects;
 
 /**
@@ -38,8 +37,7 @@ import java.util.Objects;
  * requests get because it sets none. The page's 12-hour-retention write rate, twice that, is never
  * requested. Models before gpt-5.6 report no cache writes and have no write price.
  *
- * <p>{@code gpt-5.6}, {@code gpt-4.1-nano} and {@code o4-mini} have no published price: pricing
- * them, like an id outside the catalogue, throws. A dated snapshot id is outside the catalogue.
+ * <p>An id outside the catalogue throws, a dated snapshot id included.
  */
 public final class OpenAIPricing {
 
@@ -48,69 +46,16 @@ public final class OpenAIPricing {
 
   private static final long SHORT_CONTEXT_LIMIT = 272_000L;
 
-  private record Rates(Pricing shortContext, Pricing longContext) {}
-
-  private static final Map<OpenAIModelId, Rates> RATES =
-      Map.ofEntries(
-          both(
-              OpenAIModelId.GPT_6_ASTRA,
-              pricing(10_000_000L, 1_000_000L, 50_000_000L, 12_500_000L),
-              pricing(20_000_000L, 2_000_000L, 75_000_000L, 25_000_000L)),
-          both(
-              OpenAIModelId.GPT_6_1_SOL,
-              pricing(2_000_000L, 100_000L, 10_000_000L, 2_500_000L),
-              pricing(4_000_000L, 200_000L, 15_000_000L, 5_000_000L)),
-          both(
-              OpenAIModelId.GPT_6_1_TERRA,
-              pricing(1_000_000L, 50_000L, 5_000_000L, 1_250_000L),
-              pricing(2_000_000L, 100_000L, 7_500_000L, 2_500_000L)),
-          both(
-              OpenAIModelId.GPT_6_SOL,
-              pricing(2_000_000L, 200_000L, 10_000_000L, 2_500_000L),
-              pricing(4_000_000L, 400_000L, 15_000_000L, 5_000_000L)),
-          both(
-              OpenAIModelId.GPT_6_LUNA,
-              pricing(100_000L, 10_000L, 500_000L, 125_000L),
-              pricing(200_000L, 20_000L, 750_000L, 250_000L)),
-          both(
-              OpenAIModelId.GPT_5_6_SOL,
-              pricing(5_000_000L, 500_000L, 30_000_000L, 6_250_000L),
-              pricing(10_000_000L, 1_000_000L, 45_000_000L, 12_500_000L)),
-          both(
-              OpenAIModelId.GPT_5_6_TERRA,
-              pricing(2_000_000L, 200_000L, 12_000_000L, 2_500_000L),
-              pricing(4_000_000L, 400_000L, 18_000_000L, 5_000_000L)),
-          both(
-              OpenAIModelId.GPT_5_6_LUNA,
-              pricing(200_000L, 20_000L, 1_200_000L, 250_000L),
-              pricing(400_000L, 40_000L, 1_800_000L, 500_000L)),
-          both(
-              OpenAIModelId.GPT_5_5,
-              pricing(5_000_000L, 500_000L, 30_000_000L, 0L),
-              pricing(10_000_000L, 1_000_000L, 45_000_000L, 0L)),
-          both(
-              OpenAIModelId.GPT_5_4,
-              pricing(2_500_000L, 250_000L, 15_000_000L, 0L),
-              pricing(5_000_000L, 500_000L, 22_500_000L, 0L)),
-          single(OpenAIModelId.GPT_5_4_MINI, pricing(750_000L, 75_000L, 4_500_000L, 0L)),
-          single(OpenAIModelId.GPT_5_4_NANO, pricing(200_000L, 20_000L, 1_250_000L, 0L)),
-          single(OpenAIModelId.GPT_4_1, pricing(2_000_000L, 500_000L, 8_000_000L, 0L)),
-          single(OpenAIModelId.GPT_4_1_MINI, pricing(400_000L, 100_000L, 1_600_000L, 0L)),
-          single(OpenAIModelId.GPT_4O, pricing(2_500_000L, 1_250_000L, 10_000_000L, 0L)),
-          single(OpenAIModelId.GPT_4O_MINI, pricing(150_000L, 75_000L, 600_000L, 0L)),
-          single(OpenAIModelId.O3, pricing(2_000_000L, 500_000L, 8_000_000L, 0L)));
-
   private OpenAIPricing() {}
 
   /**
-   * A calculator pricing every catalogued model that has a published price at list price, a request
-   * over 272,000 prompt tokens at the long-context rates where the model has them. A model id
-   * outside the catalogue, or without a published price, throws, matching {@link
-   * CostCalculator#staticTable(java.util.Map)}: an unknown rate is a configuration gap, never a
-   * price of zero.
+   * A calculator pricing every catalogued model at list price, a request over 272,000 prompt tokens
+   * at the long-context rates where the model has them. A model id outside the catalogue throws,
+   * matching {@link CostCalculator#staticTable(java.util.Map)}: an unknown rate is a configuration
+   * gap, never a price of zero.
    *
    * @return a calculator whose {@code cost} throws {@link IllegalArgumentException} for an id
-   *     {@link OpenAIModelId#fromId} does not resolve and for a model without a published price
+   *     {@link OpenAIModelId#fromId} does not resolve
    */
   public static CostCalculator calculator() {
     return (modelId, usage) -> {
@@ -121,9 +66,8 @@ public final class OpenAIPricing {
         throw new IllegalArgumentException(
             "no price for model '" + modelId + "'; add it to the pricing table");
       }
-      var rates = rates(model);
       var longContext = usage.promptTokens() > SHORT_CONTEXT_LIMIT;
-      return (longContext ? rates.longContext() : rates.shortContext()).cost(usage);
+      return (longContext ? longContextPricing(model) : pricing(model)).cost(usage);
     };
   }
 
@@ -134,31 +78,38 @@ public final class OpenAIPricing {
    * @param model the model to price; non-null
    * @return the per-million-token rates in micro-USD
    * @throws NullPointerException if {@code model} is null
-   * @throws IllegalArgumentException if OpenAI has published no price for {@code model}
    */
   public static Pricing pricing(OpenAIModelId model) {
-    return rates(model).shortContext();
-  }
-
-  private static Rates rates(OpenAIModelId model) {
     Objects.requireNonNull(model, "model must not be null");
-    var rates = RATES.get(model);
-    if (rates == null) {
-      throw new IllegalArgumentException(
-          "no price for model '"
-              + model.id()
-              + "'; OpenAI has published none, add it to a static pricing table");
-    }
-    return rates;
+    return switch (model) {
+      case GPT_6_ASTRA -> pricing(10_000_000L, 1_000_000L, 50_000_000L, 12_500_000L);
+      case GPT_6_1_SOL -> pricing(2_000_000L, 100_000L, 10_000_000L, 2_500_000L);
+      case GPT_6_1_TERRA -> pricing(1_000_000L, 50_000L, 5_000_000L, 1_250_000L);
+      case GPT_6_SOL -> pricing(2_000_000L, 200_000L, 10_000_000L, 2_500_000L);
+      case GPT_6_LUNA -> pricing(100_000L, 10_000L, 500_000L, 125_000L);
+      case GPT_5_6_SOL -> pricing(5_000_000L, 500_000L, 30_000_000L, 6_250_000L);
+      case GPT_5_6_TERRA -> pricing(2_000_000L, 200_000L, 12_000_000L, 2_500_000L);
+      case GPT_5_6_LUNA -> pricing(200_000L, 20_000L, 1_200_000L, 250_000L);
+      case GPT_5_5 -> pricing(5_000_000L, 500_000L, 30_000_000L, 0L);
+      case GPT_5_4 -> pricing(2_500_000L, 250_000L, 15_000_000L, 0L);
+      case GPT_5_4_MINI -> pricing(750_000L, 75_000L, 4_500_000L, 0L);
+    };
   }
 
-  private static Map.Entry<OpenAIModelId, Rates> both(
-      OpenAIModelId model, Pricing shortContext, Pricing longContext) {
-    return Map.entry(model, new Rates(shortContext, longContext));
-  }
-
-  private static Map.Entry<OpenAIModelId, Rates> single(OpenAIModelId model, Pricing price) {
-    return Map.entry(model, new Rates(price, price));
+  private static Pricing longContextPricing(OpenAIModelId model) {
+    return switch (model) {
+      case GPT_6_ASTRA -> pricing(20_000_000L, 2_000_000L, 75_000_000L, 25_000_000L);
+      case GPT_6_1_SOL -> pricing(4_000_000L, 200_000L, 15_000_000L, 5_000_000L);
+      case GPT_6_1_TERRA -> pricing(2_000_000L, 100_000L, 7_500_000L, 2_500_000L);
+      case GPT_6_SOL -> pricing(4_000_000L, 400_000L, 15_000_000L, 5_000_000L);
+      case GPT_6_LUNA -> pricing(200_000L, 20_000L, 750_000L, 250_000L);
+      case GPT_5_6_SOL -> pricing(10_000_000L, 1_000_000L, 45_000_000L, 12_500_000L);
+      case GPT_5_6_TERRA -> pricing(4_000_000L, 400_000L, 18_000_000L, 5_000_000L);
+      case GPT_5_6_LUNA -> pricing(400_000L, 40_000L, 1_800_000L, 500_000L);
+      case GPT_5_5 -> pricing(10_000_000L, 1_000_000L, 45_000_000L, 0L);
+      case GPT_5_4 -> pricing(5_000_000L, 500_000L, 22_500_000L, 0L);
+      case GPT_5_4_MINI -> pricing(model);
+    };
   }
 
   private static Pricing pricing(long input, long cachedInput, long output, long cacheWrite) {

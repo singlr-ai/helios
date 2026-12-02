@@ -15,7 +15,7 @@ class OpenAIStreamCloseTest extends StreamCloseContract {
   @Override
   protected Model model(URI server, Duration streamIdleTimeout) {
     return OpenAIFixture.createModel(
-        OpenAIModelId.GPT_4O,
+        OpenAIModelId.GPT_6_LUNA,
         ModelConfig.newBuilder()
             .withApiKey("test-key")
             .withBaseUrl(server + "/v1/responses")

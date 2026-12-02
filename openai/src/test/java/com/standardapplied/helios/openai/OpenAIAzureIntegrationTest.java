@@ -130,13 +130,13 @@ final class OpenAIAzureIntegrationTest {
   }
 
   /**
-   * The Azure deployment named by {@code CLIENT_OPENAI_DEPLOYMENT}, else {@code gpt-4o}. The name
-   * becomes the request's {@code model} field and Azure maps it to the deployment.
+   * The Azure deployment named by {@code CLIENT_OPENAI_DEPLOYMENT}, else {@code gpt-6-luna}. The
+   * name becomes the request's {@code model} field and Azure maps it to the deployment.
    */
   private static Model deployment() {
     var name = System.getenv("CLIENT_OPENAI_DEPLOYMENT");
     return new OpenAIProvider()
-        .create((name == null || name.isBlank()) ? "gpt-4o" : name, azureConfig());
+        .create((name == null || name.isBlank()) ? "gpt-6-luna" : name, azureConfig());
   }
 
   @Test

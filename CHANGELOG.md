@@ -23,23 +23,49 @@ All notable changes to Helios are documented here. Versions follow [SemVer](http
   failures wait the back-off as before.
 - `GeminiPricing`: Gemini's Standard paid-tier list prices as a `CostCalculator`
   (`GeminiPricing.calculator()`, `pricing(GeminiModelId)`, `AS_OF`), with thought tokens charged
-  once at the output rate and cached tokens once at the cached rate. `gemini-3.7-flash` has no
-  published price and throws, as does an id outside the catalogue.
+  once at the output rate and cached tokens once at the cached rate. An id outside the catalogue
+  throws.
 - `OpenAIPricing`: OpenAI's Standard processing list prices as a `CostCalculator`
   (`OpenAIPricing.calculator()`, `pricing(OpenAIModelId)`, `AS_OF`). A request whose prompt is over
   272,000 tokens is priced whole at the model's long-context rates where it has them (the page does
   not say whether only the excess is; the whole-request reading errs high); cache writes, reported
-  on gpt-5.6 and later, are priced at the 30-minute-retention rate. `gpt-5.6`, `gpt-4.1-nano` and
-  `o4-mini` have no published price and throw, as does an id outside the catalogue, a dated
-  snapshot included.
+  on gpt-5.6 and later, are priced at the 30-minute-retention rate. An id outside the catalogue
+  throws, a dated snapshot included.
 
 ### Changed
 
 - `CostCalculator`'s Javadoc no longer says the framework ships no rate cards: a provider module
   may ship a dated list-price calculator.
+- `AgentSession.runStructured` and the typed `runBlocking` refuse a schema other than the
+  session's with `schema <B> differs from the session's output schema <A>`; the message no longer
+  begins with `runBlocking`.
+
+### Removed
+
+- `GeminiModelId.GEMINI_3_7_FLASH` (`gemini-3.7-flash`): withdrawn; Google routes it to
+  `gemini-3.8-flash`. Use `GEMINI_3_8_FLASH`.
+- `GeminiModelId.GEMINI_3_6_FLASH` (`gemini-3.6-flash`): superseded by `gemini-3.8-flash`. Use
+  `GEMINI_3_8_FLASH`.
+- `OpenAIModelId.GPT_4_1_NANO` (`gpt-4.1-nano`) and `O4_MINI` (`o4-mini`): shut down 2026-10-23.
+- `OpenAIModelId.O3` (`o3`): shuts down 2026-12-11.
+- `OpenAIModelId.GPT_4_1` (`gpt-4.1`), `GPT_4_1_MINI` (`gpt-4.1-mini`), `GPT_4O` (`gpt-4o`) and
+  `GPT_4O_MINI` (`gpt-4o-mini`): shut down 2027-01-14.
+- `OpenAIModelId.GPT_5_4_NANO` (`gpt-5.4-nano`): shuts down 2027-04-01.
+- `OpenAIModelId.GPT_5_6` (`gpt-5.6`): no longer listed by OpenAI. `gpt-5.6-sol`, `-terra` and
+  `-luna` stay.
+- With them, `OpenAIModelId.ReasoningRules.LOW_TO_HIGH` and `NOT_REASONING`, `OpenAIModelId.Off.OMITTED`
+  and `OpenAIModelId.Sampling.ACCEPTED`, which only those models used.
+- The removed wire ids are now ids outside the catalogue: `OpenAIProvider` and `GeminiProvider`
+  throw their unsupported-model error, whose list of supported ids no longer holds them. Without a
+  `ModelConfig.baseUrl()` that is every use of them; an OpenAI-compatible endpoint, which takes
+  any id, still gets them as uncatalogued models.
 
 ### Compatibility
 
+- Code naming a removed `GeminiModelId` or `OpenAIModelId` constant, or a removed
+  `ReasoningRules`, `Off` or `Sampling` constant, no longer compiles; use the replacement listed
+  under Removed. A `switch` over `OpenAIModelId.ReasoningRules`, `Off` or `Sampling` loses its
+  removed cases.
 - `ResultMessage.ErrorTransientStream` has a new component, `Optional<Duration> retryAfter`, after
   `error`: a caller of the canonical constructor adds an argument. JSON written before this change
   has no such field and reads as empty.

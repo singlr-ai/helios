@@ -21,18 +21,9 @@ public enum GeminiModelId {
   // operators can override per-call via ModelConfig.Builder.withMaxOutputTokens.
   // reasoning lists each model's documented thinking_level set (Gemini thinking guide, Gemini 3
   // guide and Gemini 4 Argon page, 2026-10-20; Gemini 4 Carbon page, 2026-11-11; Gemini 4 Neon and
-  // Hydrogen pages, 2026-11-22): 3.7 Flash, 3.8 Flash, 4 Argon and 4 Carbon accept low/medium/high;
-  // 3.6 Flash also accepts minimal; 4 Neon and 4 Hydrogen also accept xhigh. None can turn thinking
-  // off; thought summaries are on or off through thinking_summaries.
-  /**
-   * Gemini 3.6 Flash: thinking level {@code minimal} to {@code high}; thinking cannot be turned
-   * off.
-   */
-  GEMINI_3_6_FLASH("gemini-3.6-flash", 1_048_576, 65_536, Level.MINIMAL, Level.HIGH),
-  /**
-   * Gemini 3.7 Flash: thinking level {@code low} to {@code high}; thinking cannot be turned off.
-   */
-  GEMINI_3_7_FLASH("gemini-3.7-flash", 1_048_576, 65_536, Level.LOW, Level.HIGH),
+  // Hydrogen pages, 2026-11-22): 3.8 Flash, 4 Argon and 4 Carbon accept low/medium/high; 4 Neon and
+  // 4 Hydrogen also accept xhigh. None can turn thinking off; thought summaries are on or off
+  // through thinking_summaries.
   /**
    * Gemini 3.8 Flash: thinking level {@code low} to {@code high}; thinking cannot be turned off.
    */

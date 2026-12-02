@@ -83,7 +83,7 @@ class OpenAIJsonTest {
             .withApiKey("test-key")
             .withRawOutputCapture(RawOutputCapturePolicy.DISABLED)
             .build();
-    var model = createModel(OpenAIModelId.GPT_4O, config);
+    var model = createModel(OpenAIModelId.GPT_6_LUNA, config);
 
     var error =
         assertThrows(

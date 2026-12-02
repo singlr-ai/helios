@@ -22,9 +22,6 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 class OpenAIPricingTest {
 
-  private static final EnumSet<OpenAIModelId> UNPRICED =
-      EnumSet.of(OpenAIModelId.GPT_5_6, OpenAIModelId.GPT_4_1_NANO, OpenAIModelId.O4_MINI);
-
   private record Rates(Pricing shortContext, Pricing longContext) {}
 
   private static Pricing rate(long input, long cachedInput, long output, long cacheWrite) {
@@ -91,13 +88,7 @@ class OpenAIPricingTest {
               both(
                   rate(2_500_000L, 250_000L, 15_000_000L, 0L),
                   rate(5_000_000L, 500_000L, 22_500_000L, 0L))),
-          Map.entry(OpenAIModelId.GPT_5_4_MINI, single(rate(750_000L, 75_000L, 4_500_000L, 0L))),
-          Map.entry(OpenAIModelId.GPT_5_4_NANO, single(rate(200_000L, 20_000L, 1_250_000L, 0L))),
-          Map.entry(OpenAIModelId.GPT_4_1, single(rate(2_000_000L, 500_000L, 8_000_000L, 0L))),
-          Map.entry(OpenAIModelId.GPT_4_1_MINI, single(rate(400_000L, 100_000L, 1_600_000L, 0L))),
-          Map.entry(OpenAIModelId.GPT_4O, single(rate(2_500_000L, 1_250_000L, 10_000_000L, 0L))),
-          Map.entry(OpenAIModelId.GPT_4O_MINI, single(rate(150_000L, 75_000L, 600_000L, 0L))),
-          Map.entry(OpenAIModelId.O3, single(rate(2_000_000L, 500_000L, 8_000_000L, 0L))));
+          Map.entry(OpenAIModelId.GPT_5_4_MINI, single(rate(750_000L, 75_000L, 4_500_000L, 0L))));
 
   private static Usage reported(int input, int output, int cached, int written, int reasoning) {
     return OpenAIResponseAssembler.usage(
@@ -115,43 +106,25 @@ class OpenAIPricingTest {
   }
 
   @Test
-  void everyModelIsEitherPricedInTheTableOrListedAsUnpriced() {
-    var covered = EnumSet.copyOf(LIST_PRICES.keySet());
-    covered.addAll(UNPRICED);
-
-    assertEquals(EnumSet.allOf(OpenAIModelId.class), covered);
+  void everyModelIsPricedInTheTable() {
+    assertEquals(EnumSet.allOf(OpenAIModelId.class), LIST_PRICES.keySet());
   }
 
   @ParameterizedTest
   @EnumSource(OpenAIModelId.class)
-  void pricingIsTheShortContextListPriceOrRefusesToBePriced(OpenAIModelId model) {
-    if (UNPRICED.contains(model)) {
-      var ex = assertThrows(IllegalArgumentException.class, () -> OpenAIPricing.pricing(model));
-      assertEquals(
-          "no price for model '"
-              + model.id()
-              + "'; OpenAI has published none, add it to a static pricing table",
-          ex.getMessage());
-    } else {
-      assertEquals(
-          LIST_PRICES.get(model).shortContext(), OpenAIPricing.pricing(model), model.name());
-    }
+  void pricingIsTheShortContextListPrice(OpenAIModelId model) {
+    assertEquals(LIST_PRICES.get(model).shortContext(), OpenAIPricing.pricing(model), model.name());
   }
 
   @ParameterizedTest
   @EnumSource(OpenAIModelId.class)
-  void theCalculatorChargesEachContextLengthAtItsRatesOrRefusesTheModel(OpenAIModelId model) {
+  void theCalculatorChargesEachContextLengthAtItsRates(OpenAIModelId model) {
     var calculator = OpenAIPricing.calculator();
     var shortUsage = reported(100_000, 30_000, 40_000, 10_000, 20_000);
     var longUsage = reported(1_000_000, 300_000, 400_000, 100_000, 200_000);
-
-    if (UNPRICED.contains(model)) {
-      assertThrows(IllegalArgumentException.class, () -> calculator.cost(model.id(), shortUsage));
-      assertThrows(IllegalArgumentException.class, () -> calculator.cost(model.id(), longUsage));
-      return;
-    }
     var rates = LIST_PRICES.get(model);
     var longPrice = rates.longContext() != null ? rates.longContext() : rates.shortContext();
+
     assertEquals(
         rates.shortContext().cost(shortUsage),
         calculator.cost(model.id(), shortUsage),
@@ -190,8 +163,8 @@ class OpenAIPricingTest {
   @Test
   void aModelWithoutALongContextPriceIsChargedItsOnePriceAtAnyLength() {
     assertEquals(
-        CostEstimate.ofMicroUsd(2_000_000L),
-        OpenAIPricing.calculator().cost("gpt-4.1", reported(1_000_000, 0, 0, 0, 0)));
+        CostEstimate.ofMicroUsd(750_000L),
+        OpenAIPricing.calculator().cost("gpt-5.4-mini", reported(1_000_000, 0, 0, 0, 0)));
   }
 
   @Test
@@ -232,7 +205,8 @@ class OpenAIPricingTest {
   }
 
   @ParameterizedTest
-  @ValueSource(strings = {"gpt-5.5-20261101", "gpt-9", "claude-opus-5-5", " "})
+  @ValueSource(
+      strings = {"gpt-5.5-20261101", "gpt-5.6", "gpt-4.1", "o3", "gpt-9", "claude-opus-5-5", " "})
   void theCalculatorRefusesAModelOutsideTheCatalogue(String modelId) {
     var calculator = OpenAIPricing.calculator();
     var usage = Usage.of(1_000, 1_000);

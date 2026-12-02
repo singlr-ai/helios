@@ -49,7 +49,7 @@ class OpenAIRestructuredPartsTest {
     var model =
         new OpenAIProvider()
             .create(
-                OpenAIModelId.GPT_5_6.id(),
+                OpenAIModelId.GPT_5_6_SOL.id(),
                 ModelConfig.newBuilder().withApiKey("k").withBaseUrl("http://127.0.0.1:1").build());
     var tool = ConversationFixture.unwritableTool();
 

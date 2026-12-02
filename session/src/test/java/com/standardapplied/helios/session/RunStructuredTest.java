@@ -191,7 +191,7 @@ final class RunStructuredTest {
           assertThrows(IllegalArgumentException.class, () -> session.runStructured(ASK, other));
 
       assertEquals(
-          "runBlocking schema "
+          "schema "
               + Other.class.getName()
               + " differs from the session's output schema "
               + Answer.class.getName(),

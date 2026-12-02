@@ -30,7 +30,7 @@ class OpenAIRequestBuilderTest {
   @Test
   void buildRequestWithTools() {
     var config = ModelConfig.newBuilder().withApiKey("test-key").build();
-    var requests = requests(OpenAIModelId.GPT_4O, config);
+    var requests = requests(OpenAIModelId.GPT_6_LUNA, config);
 
     var messages = List.of(Message.user("Weather?"));
     var request = requests.build(messages, ConversationFixture.tools(), null);
@@ -46,7 +46,7 @@ class OpenAIRequestBuilderTest {
   @Test
   void buildRequestExtractsSystemMessage() {
     var config = ModelConfig.newBuilder().withApiKey("test-key").build();
-    var requests = requests(OpenAIModelId.GPT_4O, config);
+    var requests = requests(OpenAIModelId.GPT_6_LUNA, config);
 
     var messages = List.of(Message.system("You are helpful"), Message.user("Hello"));
 
@@ -60,7 +60,7 @@ class OpenAIRequestBuilderTest {
   @Test
   void buildRequestUserMessage() {
     var config = ModelConfig.newBuilder().withApiKey("test-key").build();
-    var requests = requests(OpenAIModelId.GPT_4O, config);
+    var requests = requests(OpenAIModelId.GPT_6_LUNA, config);
 
     var messages = List.of(Message.user("Hello"));
     var request = requests.build(messages, List.of(), null);
@@ -74,7 +74,7 @@ class OpenAIRequestBuilderTest {
   @Test
   void userMessageWithImageAttachmentEmitsInputImagePart() {
     var config = ModelConfig.newBuilder().withApiKey("test-key").build();
-    var requests = requests(OpenAIModelId.GPT_4O, config);
+    var requests = requests(OpenAIModelId.GPT_6_LUNA, config);
     var pngBytes = new byte[] {(byte) 0x89, 'P', 'N', 'G', 1, 2};
     var msg = Message.user("see this", List.of(InlineFile.of(pngBytes, "image/png")));
 
@@ -97,7 +97,7 @@ class OpenAIRequestBuilderTest {
   @Test
   void userMessageWithPdfAttachmentEmitsInputFilePart() {
     var config = ModelConfig.newBuilder().withApiKey("test-key").build();
-    var requests = requests(OpenAIModelId.GPT_4O, config);
+    var requests = requests(OpenAIModelId.GPT_6_LUNA, config);
     var pdfBytes = "%PDF-1.4\n".getBytes(java.nio.charset.StandardCharsets.UTF_8);
     var msg = Message.user("summarize", List.of(InlineFile.of(pdfBytes, "application/pdf")));
 
@@ -112,7 +112,7 @@ class OpenAIRequestBuilderTest {
   @Test
   void buildRequestToolMessages() {
     var config = ModelConfig.newBuilder().withApiKey("test-key").build();
-    var requests = requests(OpenAIModelId.GPT_4O, config);
+    var requests = requests(OpenAIModelId.GPT_6_LUNA, config);
 
     var toolCalls = List.of(ToolCall.newBuilder().withId("call_1").withName("tool1").build());
     var messages =
@@ -135,30 +135,17 @@ class OpenAIRequestBuilderTest {
   @Test
   void buildRequestDefaultMaxTokensFallsBackToModelId() {
     var config = ModelConfig.newBuilder().withApiKey("test-key").build();
-    var requests = requests(OpenAIModelId.GPT_4O, config);
+    var requests = requests(OpenAIModelId.GPT_6_LUNA, config);
 
     var request = requests.build(List.of(Message.user("Hi")), List.of(), null);
 
-    assertEquals(OpenAIModelId.GPT_4O.maxOutputTokens(), request.maxOutputTokens());
-  }
-
-  @Test
-  void buildRequestPerModelDefaultDiffersByModelId() {
-    var config = ModelConfig.newBuilder().withApiKey("test-key").build();
-    var gpt4oRequests = requests(OpenAIModelId.GPT_4O, config);
-    var o3Requests = requests(OpenAIModelId.O3, config);
-
-    var gpt4oReq = gpt4oRequests.build(List.of(Message.user("Hi")), List.of(), null);
-    var o3Req = o3Requests.build(List.of(Message.user("Hi")), List.of(), null);
-
-    assertEquals(16_384, gpt4oReq.maxOutputTokens());
-    assertEquals(100_000, o3Req.maxOutputTokens());
+    assertEquals(OpenAIModelId.GPT_6_LUNA.maxOutputTokens(), request.maxOutputTokens());
   }
 
   @Test
   void buildRequestCustomMaxTokens() {
     var config = ModelConfig.newBuilder().withApiKey("test-key").withMaxOutputTokens(8192).build();
-    var requests = requests(OpenAIModelId.GPT_4O, config);
+    var requests = requests(OpenAIModelId.GPT_6_LUNA, config);
 
     var request = requests.build(List.of(Message.user("Hi")), List.of(), null);
 
@@ -168,7 +155,7 @@ class OpenAIRequestBuilderTest {
   @Test
   void buildRequestWithOutputSchema() {
     var config = ModelConfig.newBuilder().withApiKey("test-key").build();
-    var requests = requests(OpenAIModelId.GPT_4O, config);
+    var requests = requests(OpenAIModelId.GPT_6_LUNA, config);
 
     var schema = Map.<String, Object>of("type", "object", "properties", Map.of());
     var request = requests.build(List.of(Message.user("Extract")), List.of(), schema);
@@ -185,7 +172,7 @@ class OpenAIRequestBuilderTest {
     // record Out(Map<String, List<String>> targetToSources) — strict mode rejects with HTTP 400
     // ("'required' is required to be supplied"); the schema must ship with strict=false.
     var config = ModelConfig.newBuilder().withApiKey("test-key").build();
-    var requests = requests(OpenAIModelId.GPT_4O, config);
+    var requests = requests(OpenAIModelId.GPT_6_LUNA, config);
 
     var openMapSchema =
         Map.<String, Object>of(
@@ -226,7 +213,7 @@ class OpenAIRequestBuilderTest {
   void buildRequestToolChoiceAuto() {
     var config =
         ModelConfig.newBuilder().withApiKey("test-key").withToolChoice(ToolChoice.auto()).build();
-    var requests = requests(OpenAIModelId.GPT_4O, config);
+    var requests = requests(OpenAIModelId.GPT_6_LUNA, config);
 
     var tool =
         Tool.newBuilder()
@@ -243,7 +230,7 @@ class OpenAIRequestBuilderTest {
   void buildRequestToolChoiceAny() {
     var config =
         ModelConfig.newBuilder().withApiKey("test-key").withToolChoice(ToolChoice.any()).build();
-    var requests = requests(OpenAIModelId.GPT_4O, config);
+    var requests = requests(OpenAIModelId.GPT_6_LUNA, config);
 
     var tool =
         Tool.newBuilder()
@@ -260,7 +247,7 @@ class OpenAIRequestBuilderTest {
   void buildRequestToolChoiceNone() {
     var config =
         ModelConfig.newBuilder().withApiKey("test-key").withToolChoice(ToolChoice.none()).build();
-    var requests = requests(OpenAIModelId.GPT_4O, config);
+    var requests = requests(OpenAIModelId.GPT_6_LUNA, config);
 
     var tool =
         Tool.newBuilder()
@@ -281,7 +268,7 @@ class OpenAIRequestBuilderTest {
             .withApiKey("test-key")
             .withToolChoice(ToolChoice.required("my_tool"))
             .build();
-    var requests = requests(OpenAIModelId.GPT_4O, config);
+    var requests = requests(OpenAIModelId.GPT_6_LUNA, config);
 
     var tool =
         Tool.newBuilder()
@@ -305,7 +292,7 @@ class OpenAIRequestBuilderTest {
             .withTopP(0.9)
             .withStopSequences(List.of("END"))
             .build();
-    var requests = requests(OpenAIModelId.GPT_4O, config);
+    var requests = requests(OpenAIModelId.GPT_5_4_MINI, config);
 
     var request = requests.build(List.of(Message.user("Hi")), List.of(), null);
 
@@ -317,7 +304,7 @@ class OpenAIRequestBuilderTest {
   @Test
   void buildRequestStreamsAlways() {
     var config = ModelConfig.newBuilder().withApiKey("test-key").build();
-    var requests = requests(OpenAIModelId.GPT_4O, config);
+    var requests = requests(OpenAIModelId.GPT_6_LUNA, config);
 
     var request = requests.build(List.of(Message.user("Hi")), List.of(), null);
 
@@ -327,7 +314,7 @@ class OpenAIRequestBuilderTest {
   @Test
   void buildRequestNoToolsReturnsNullToolDefs() {
     var config = ModelConfig.newBuilder().withApiKey("test-key").build();
-    var requests = requests(OpenAIModelId.GPT_4O, config);
+    var requests = requests(OpenAIModelId.GPT_6_LUNA, config);
 
     var request = requests.build(List.of(Message.user("Hi")), List.of(), null);
 
@@ -337,7 +324,7 @@ class OpenAIRequestBuilderTest {
   @Test
   void buildRequestNullToolsReturnsNullToolDefs() {
     var config = ModelConfig.newBuilder().withApiKey("test-key").build();
-    var requests = requests(OpenAIModelId.GPT_4O, config);
+    var requests = requests(OpenAIModelId.GPT_6_LUNA, config);
 
     var request = requests.build(List.of(Message.user("Hi")), null, null);
 
@@ -361,7 +348,7 @@ class OpenAIRequestBuilderTest {
             .withApiKey("test-key")
             .withPromptCacheKey("tenant:acme:support-v1")
             .build();
-    var requests = requests(OpenAIModelId.GPT_5_6, config);
+    var requests = requests(OpenAIModelId.GPT_5_6_SOL, config);
 
     var request = requests.build(List.of(Message.user("Hi")), List.of(), null);
 
@@ -378,7 +365,7 @@ class OpenAIRequestBuilderTest {
   @Test
   void buildRequestMultipleSystemMessages() {
     var config = ModelConfig.newBuilder().withApiKey("test-key").build();
-    var requests = requests(OpenAIModelId.GPT_4O, config);
+    var requests = requests(OpenAIModelId.GPT_6_LUNA, config);
 
     var messages =
         List.of(Message.system("Be helpful"), Message.system("Be concise"), Message.user("Hello"));
@@ -393,7 +380,7 @@ class OpenAIRequestBuilderTest {
   @Test
   void buildRequestNoToolChoiceReturnsNull() {
     var config = ModelConfig.newBuilder().withApiKey("test-key").build();
-    var requests = requests(OpenAIModelId.GPT_4O, config);
+    var requests = requests(OpenAIModelId.GPT_6_LUNA, config);
 
     var request = requests.build(List.of(Message.user("Hi")), List.of(), null);
 
@@ -403,7 +390,7 @@ class OpenAIRequestBuilderTest {
   @Test
   void buildRequestMultipleToolCallsInAssistant() {
     var config = ModelConfig.newBuilder().withApiKey("test-key").build();
-    var requests = requests(OpenAIModelId.GPT_4O, config);
+    var requests = requests(OpenAIModelId.GPT_6_LUNA, config);
 
     var tc1 = ToolCall.newBuilder().withId("call_1").withName("tool1").build();
     var tc2 = ToolCall.newBuilder().withId("call_2").withName("tool2").build();
@@ -427,7 +414,7 @@ class OpenAIRequestBuilderTest {
   @Test
   void buildRequestNoReasoningPreservesTemperature() {
     var config = ModelConfig.newBuilder().withApiKey("test-key").withTemperature(0.5).build();
-    var requests = requests(OpenAIModelId.GPT_4O, config);
+    var requests = requests(OpenAIModelId.GPT_5_4_MINI, config);
 
     var request = requests.build(List.of(Message.user("Hi")), List.of(), null);
 
@@ -476,7 +463,7 @@ class OpenAIRequestBuilderTest {
   private static String sentToolChoice(ToolChoice toolChoice) {
     var config = ModelConfig.newBuilder().withApiKey("test-key").withToolChoice(toolChoice).build();
     var request =
-        requests(OpenAIModelId.GPT_4O, config)
+        requests(OpenAIModelId.GPT_6_LUNA, config)
             .build(List.of(Message.user("File it")), DeclarationOrderFixture.tools(), null);
     return OpenAIJson.LENIENT
         .readTree(OpenAIJson.LENIENT.writeValueAsString(request))

@@ -35,7 +35,7 @@ class OpenAIDeclarationOrderTest {
         uri ->
             new OpenAIProvider()
                 .create(
-                    OpenAIModelId.GPT_4_1.id(),
+                    OpenAIModelId.GPT_6_LUNA.id(),
                     ModelConfig.newBuilder()
                         .withApiKey("test-key")
                         .withBaseUrl(uri + "/v1/responses")

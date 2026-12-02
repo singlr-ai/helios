@@ -43,7 +43,6 @@ class OpenAIReasoningTest {
 
   /** When {@code temperature} and {@code top_p} are accepted. */
   private enum Sampling {
-    ALWAYS,
     ONLY_WITH_OFF,
     NOT_WITH_EFFORT,
     NEVER
@@ -66,12 +65,6 @@ class OpenAIReasoningTest {
           DISPLAYS,
           Sampling.NOT_WITH_EFFORT);
 
-  private static final Documented NOT_REASONING =
-      new Documented(Map.of(), Set.of(), Set.of(), Sampling.ALWAYS);
-
-  private static final Documented O_SERIES =
-      new Documented(null, EnumSet.range(Level.LOW, Level.HIGH), DISPLAYS, Sampling.NEVER);
-
   private static final Map<OpenAIModelId, Documented> DOCUMENTED =
       Map.ofEntries(
           Map.entry(OpenAIModelId.GPT_6_ASTRA, ALWAYS_REASONS),
@@ -79,7 +72,6 @@ class OpenAIReasoningTest {
           Map.entry(OpenAIModelId.GPT_6_1_TERRA, NONE_TO_MAX),
           Map.entry(OpenAIModelId.GPT_6_SOL, NONE_TO_MAX),
           Map.entry(OpenAIModelId.GPT_6_LUNA, NONE_TO_MAX),
-          Map.entry(OpenAIModelId.GPT_5_6, NONE_TO_MAX),
           Map.entry(OpenAIModelId.GPT_5_6_SOL, NONE_TO_MAX),
           Map.entry(OpenAIModelId.GPT_5_6_TERRA, NONE_TO_MAX),
           Map.entry(OpenAIModelId.GPT_5_6_LUNA, NONE_TO_MAX),
@@ -91,21 +83,13 @@ class OpenAIReasoningTest {
                   DISPLAYS,
                   Sampling.ONLY_WITH_OFF)),
           Map.entry(OpenAIModelId.GPT_5_4, NONE_BY_DEFAULT),
-          Map.entry(OpenAIModelId.GPT_5_4_MINI, NONE_BY_DEFAULT),
-          Map.entry(OpenAIModelId.GPT_5_4_NANO, NONE_BY_DEFAULT),
-          Map.entry(OpenAIModelId.GPT_4_1, NOT_REASONING),
-          Map.entry(OpenAIModelId.GPT_4_1_MINI, NOT_REASONING),
-          Map.entry(OpenAIModelId.GPT_4_1_NANO, NOT_REASONING),
-          Map.entry(OpenAIModelId.GPT_4O, NOT_REASONING),
-          Map.entry(OpenAIModelId.GPT_4O_MINI, NOT_REASONING),
-          Map.entry(OpenAIModelId.O3, O_SERIES),
-          Map.entry(OpenAIModelId.O4_MINI, O_SERIES));
+          Map.entry(OpenAIModelId.GPT_5_4_MINI, NONE_BY_DEFAULT));
 
   /**
    * What a model accepts and how its off is spelled.
    *
-   * @param off the {@code reasoning} field sent for {@code Reasoning.Off}: empty when it is left
-   *     out, {@code null} when off is rejected
+   * @param off the {@code reasoning} field sent for {@code Reasoning.Off}, {@code null} when off is
+   *     rejected
    * @param levels the accepted levels
    * @param displays the accepted displays
    * @param sampling when sampling parameters are accepted
@@ -119,7 +103,6 @@ class OpenAIReasoningTest {
 
     boolean acceptsSampling(Reasoning reasoning) {
       return switch (sampling) {
-        case ALWAYS -> true;
         case ONLY_WITH_OFF -> reasoning instanceof Reasoning.Off;
         case NOT_WITH_EFFORT -> !(reasoning instanceof Reasoning.Effort);
         case NEVER -> false;
@@ -285,7 +268,7 @@ class OpenAIReasoningTest {
 
   private static Map<String, Object> reasoning(Documented documented, Reasoning reasoning) {
     return switch (reasoning) {
-      case Reasoning.Off _ -> documented.off().isEmpty() ? null : documented.off();
+      case Reasoning.Off _ -> documented.off();
       case Reasoning.Effort e when e.display() == Display.SUMMARY ->
           Map.of("effort", e.level().name().toLowerCase(Locale.ROOT), "summary", "auto");
       case Reasoning.Effort e -> Map.of("effort", e.level().name().toLowerCase(Locale.ROOT));

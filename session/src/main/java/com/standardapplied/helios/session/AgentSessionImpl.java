@@ -158,7 +158,7 @@ public final class AgentSessionImpl implements AgentSession {
         && (!outputSchema.type().equals(schema.type())
             || !outputSchema.schema().equals(schema.schema()))) {
       throw new IllegalArgumentException(
-          "runBlocking schema "
+          "schema "
               + schema.type().getName()
               + " differs from the session's output schema "
               + outputSchema.type().getName());

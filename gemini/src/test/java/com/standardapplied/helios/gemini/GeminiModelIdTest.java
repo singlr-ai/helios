@@ -18,11 +18,9 @@ import org.junit.jupiter.params.provider.EnumSource;
 class GeminiModelIdTest {
 
   @Test
-  void theCatalogueIsExactlyTheSevenSupportedModels() {
+  void theCatalogueIsExactlyTheFiveSupportedModels() {
     assertEquals(
         EnumSet.of(
-            GeminiModelId.GEMINI_3_6_FLASH,
-            GeminiModelId.GEMINI_3_7_FLASH,
             GeminiModelId.GEMINI_3_8_FLASH,
             GeminiModelId.GEMINI_4_ARGON,
             GeminiModelId.GEMINI_4_CARBON,
@@ -33,8 +31,6 @@ class GeminiModelIdTest {
 
   @Test
   void enumHasCorrectId() {
-    assertEquals("gemini-3.6-flash", GeminiModelId.GEMINI_3_6_FLASH.id());
-    assertEquals("gemini-3.7-flash", GeminiModelId.GEMINI_3_7_FLASH.id());
     assertEquals("gemini-3.8-flash", GeminiModelId.GEMINI_3_8_FLASH.id());
     assertEquals("gemini-4-argon", GeminiModelId.GEMINI_4_ARGON.id());
     assertEquals("gemini-4-carbon", GeminiModelId.GEMINI_4_CARBON.id());

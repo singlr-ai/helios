@@ -94,15 +94,15 @@ var options =
 `AnthropicPricing.AS_OF` records when the rates were last checked against the pricing page.
 `GeminiPricing.calculator()` does the same for the Gemini models, at the Standard paid-tier list
 prices of the Gemini API (cached prompt tokens at the cached rate, thinking tokens at the output
-rate, no cache-write rate); `gemini-3.7-flash` has no published price and throws. Its Javadoc lists
+rate, no cache-write rate); an id outside the catalogue throws. Its Javadoc lists
 what the rates leave out (Vertex AI and the batch, flex and priority tiers, grounding fees and
-cache storage) and the doubling Google lists for Gemini 3.6 Flash and 3.8 Flash from 2027-01-01.
+cache storage) and the doubling Google lists for Gemini 3.8 Flash from 2027-01-01.
 `OpenAIPricing.calculator()` does it for the OpenAI models at the Standard processing prices: a
 request whose prompt is over 272,000 tokens is charged at the model's long-context rates for all
 of its tokens (the page does not say whether only the excess is, and the whole-request reading errs
 high), cached input at the cached rate, reasoning once at the output rate, and cache writes (gpt-5.6
-and later) at the 30-minute-retention write rate. `gpt-5.6`, `gpt-4.1-nano` and `o4-mini` have no
-published price and throw, as does a dated snapshot id. For
+and later) at the 30-minute-retention write rate. An id outside the catalogue throws, a dated
+snapshot id included. For
 negotiated or partner-platform rates, build a `CostCalculator.staticTable(...)` of rate cards built
 with `Pricing.newBuilder()`, each rate in micro-USD per million tokens
 (`withInputMicroUsdPerMillion`, `withOutputMicroUsdPerMillion`, `withCacheWriteMicroUsdPerMillion`,
