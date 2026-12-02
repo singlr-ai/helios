@@ -17,17 +17,28 @@ class OnnxDetectorModelIdTest {
 
   @Test
   void glinerIsThePinnedOnnxExportOfTheMultilingualModel() {
-    assertEquals("DanKau/gliner2.5-multi-v1-onnx", GLINER.id());
+    assertEquals("standardapplied/gliner2.5-multi-v1-onnx", GLINER.id());
     assertEquals(
         new OnnxFileSelection(
-            "481ad683a5420349c20f7ccc992efd25f9f3b809", "onnx", List.of("encoder", "boundary")),
+            "0870c836dd9a25051962392f390567b9b7a3c649", "onnx", List.of("encoder", "boundary")),
         GLINER.fileSelection());
   }
 
   @Test
+  void theSmallModelIsThePinnedOnnxExportOfTheEnglishModel() {
+    var small = OnnxDetectorModelId.GLINER_2_5_SMALL;
+    assertEquals("standardapplied/gliner2.5-small-v1-onnx", small.id());
+    assertEquals(
+        new OnnxFileSelection(
+            "f82cec62d3da67c24e3eae356d2eb40bed7dbd0f", "onnx", List.of("encoder", "boundary")),
+        small.fileSelection());
+    assertSame(small, OnnxDetectorModelId.fromId(small.id()));
+  }
+
+  @Test
   void aModelIsFoundByItsId() {
-    assertSame(GLINER, OnnxDetectorModelId.fromId("DanKau/gliner2.5-multi-v1-onnx"));
-    assertTrue(OnnxDetectorModelId.isSupported("DanKau/gliner2.5-multi-v1-onnx"));
+    assertSame(GLINER, OnnxDetectorModelId.fromId("standardapplied/gliner2.5-multi-v1-onnx"));
+    assertTrue(OnnxDetectorModelId.isSupported("standardapplied/gliner2.5-multi-v1-onnx"));
   }
 
   @Test

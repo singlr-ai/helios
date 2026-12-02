@@ -25,12 +25,12 @@ import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 
 /**
- * Parity with the official {@code gliner2} 2.2.0 package on {@code fastino/gliner2.5-multi-v1}: for
- * each input in {@code gliner-golden.json} the real model, loaded through the detector SPI, reports
- * exactly the spans, labels and UTF-16 offsets the package did, with scores within a thousandth. A
- * detector holds its labels and their descriptions, so the model is loaded once for each distinct
- * set, and cases are run grouped by set; a case with {@code descriptions} gives its labels as
- * described labels, in that order.
+ * Parity with the official {@code gliner2} 2.2.0 package on {@code fastino/gliner2.5-multi-v1} and
+ * {@code fastino/gliner2.5-small-v1}: for each input in a model's {@code gliner-golden-*.json} the
+ * real model, loaded through the detector SPI, reports exactly the spans, labels and UTF-16 offsets
+ * the package did, with scores within a thousandth. A detector holds its labels and their
+ * descriptions, so the model is loaded once for each distinct set, and cases are run grouped by
+ * set; a case with {@code descriptions} gives its labels as described labels, in that order.
  */
 class GlinerGoldenTest {
 
@@ -39,6 +39,7 @@ class GlinerGoldenTest {
   private record Entity(String label, int start, int end, double score) {}
 
   private record Golden(
+      OnnxDetectorModelId model,
       String id,
       String text,
       List<String> labels,
@@ -57,9 +58,14 @@ class GlinerGoldenTest {
 
   @TestFactory
   Stream<DynamicTest> reportsWhatTheReferencePackageReported() throws IOException {
-    return goldens().stream()
+    var goldens = new ArrayList<Golden>();
+    goldens.addAll(goldens(OnnxDetectorModelId.GLINER_2_5_MULTI, "gliner-golden-multi.json"));
+    goldens.addAll(goldens(OnnxDetectorModelId.GLINER_2_5_SMALL, "gliner-golden-small.json"));
+    return goldens.stream()
         .sorted(Comparator.comparing(golden -> setup(golden)))
-        .map(golden -> DynamicTest.dynamicTest(golden.id(), () -> matches(golden)));
+        .map(
+            golden ->
+                DynamicTest.dynamicTest(golden.model() + " " + golden.id(), () -> matches(golden)));
   }
 
   private static void matches(Golden golden) {
@@ -105,7 +111,7 @@ class GlinerGoldenTest {
   }
 
   private static String setup(Golden golden) {
-    return golden.labels().toString() + golden.descriptions();
+    return golden.model() + golden.labels().toString() + golden.descriptions();
   }
 
   private static LoadedDetector detectorFor(Golden golden) {
@@ -117,21 +123,19 @@ class GlinerGoldenTest {
       } else {
         golden.descriptions().forEach(builder::withLabel);
       }
-      detector =
-          DetectorProvider.resolve(OnnxDetectorModelId.GLINER_2_5_MULTI.id(), builder.build());
+      detector = DetectorProvider.resolve(golden.model().id(), builder.build());
       loaded = golden;
     }
     return detector;
   }
 
-  private static List<Golden> goldens() throws IOException {
-    var tree =
-        new ObjectMapper()
-            .readTree(Files.readString(Path.of("src/test/resources/gliner-golden.json")));
+  private static List<Golden> goldens(OnnxDetectorModelId model, String file) throws IOException {
+    var tree = new ObjectMapper().readTree(Files.readString(Path.of("src/test/resources", file)));
     var goldens = new ArrayList<Golden>();
     for (var node : tree) {
       goldens.add(
           new Golden(
+              model,
               node.get("id").asText(),
               node.get("text").asText(),
               strings(node.get("labels")),

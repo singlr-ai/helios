@@ -11,6 +11,7 @@ import com.standardapplied.helios.core.cloak.Detector;
 import com.standardapplied.helios.core.cloak.DetectorConfig;
 import com.standardapplied.helios.core.cloak.DetectorProvider;
 import com.standardapplied.helios.core.cloak.LoadedDetector;
+import com.standardapplied.helios.core.cloak.NamePartsDetector;
 import com.standardapplied.helios.core.cloak.PatternDetector;
 import com.standardapplied.helios.core.cloak.StandardPattern;
 import com.standardapplied.helios.onnx.CloakScorer.DocumentScore;
@@ -104,7 +105,9 @@ class CloakEvaluationTest {
 
   private static Detector detector(Configuration configuration, GlinerSpec spec) {
     var model = model(spec);
-    return configuration.nameParts() ? new NameParts(model) : model;
+    return configuration.nameParts()
+        ? new NamePartsDetector(model, Set.of("PERSON", "ORGANIZATION"))
+        : model;
   }
 
   private static void keepOnly(List<GlinerSpec> wanted) {

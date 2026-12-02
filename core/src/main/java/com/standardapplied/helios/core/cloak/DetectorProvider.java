@@ -16,7 +16,7 @@ import java.util.ServiceLoader;
  *
  * <pre>{@code
  * var config = DetectorConfig.newBuilder().withLabels(List.of("person")).build();
- * LoadedDetector detector = DetectorProvider.resolve("DanKau/gliner2.5-multi-v1-onnx", config);
+ * LoadedDetector detector = DetectorProvider.resolve("standardapplied/gliner2.5-multi-v1-onnx", config);
  * }</pre>
  */
 public interface DetectorProvider {
@@ -39,7 +39,7 @@ public interface DetectorProvider {
   /**
    * Loads a model and returns the detector that runs it.
    *
-   * @param modelName the model to load (e.g., "DanKau/gliner2.5-multi-v1-onnx")
+   * @param modelName the model to load (e.g., "standardapplied/gliner2.5-multi-v1-onnx")
    * @param config the labels to look for and where the model is cached
    * @return a detector holding the loaded model; close it to release the model
    * @throws IllegalArgumentException if the model name is not supported by this provider
@@ -60,7 +60,7 @@ public interface DetectorProvider {
   /**
    * Finds the first provider that supports the model name and creates its detector.
    *
-   * @param modelName the model identifier (e.g., "DanKau/gliner2.5-multi-v1-onnx")
+   * @param modelName the model identifier (e.g., "standardapplied/gliner2.5-multi-v1-onnx")
    * @param config the labels to look for and where the model is cached
    * @return the created detector; close it to release the model
    * @throws IllegalArgumentException if no provider supports the model name

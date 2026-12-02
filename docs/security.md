@@ -89,6 +89,14 @@ var options = SessionOptions.newBuilder().withModel(model).withCloak(cloak).buil
     [PII detection with GLiNER](sandbox-and-embeddings.md#pii-detection-with-gliner)); chain it
     after `PatternDetector` inside a `CachingDetector`. Its recall depends on the labels and the
     text, so it narrows the gap rather than closing it.
+  - `NamePartsDetector` wraps a detector that finds names and adds their short forms: after
+    `Brightwater Medical Group, Inc.` or `Alan Whitfield` is found, every stand-alone `Brightwater`,
+    `Alan` and `Whitfield` in the same text is cloaked too. You name the labels that mark a name,
+    `new NamePartsDetector(gliner, Set.of("PERSON", "ORGANIZATION"))`. It is opt-in because it
+    over-cloaks: a place or an ordinary word inside a name (`Delaware Valley Health`, `April Rose`)
+    is hidden wherever it stands capitalized. Words of fewer than three letters, generic words of
+    English names (`Medical`, `Group`, `University`) and a capitalized name word written without a
+    capital (`will` after `Will Grant`) are left.
 - **What is cloaked.** The text of every message, the system prompt included, and every string
   value in the arguments of the tool calls in history. Tool definitions, an output schema, map
   keys, numbers and provider metadata are sent as they are.

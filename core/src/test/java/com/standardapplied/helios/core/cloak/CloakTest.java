@@ -26,6 +26,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.Set;
 import java.util.regex.Pattern;
 import org.junit.jupiter.api.Test;
 
@@ -373,5 +374,30 @@ class CloakTest {
 
       assertEquals(written, answer.content());
     }
+  }
+
+  @Test
+  void aShortFormOfANameIsCloakedWhereItStandsAndInLaterMessagesAndRestored() {
+    var model = new Recording(new TextDelta("[PERSON_2] is [PERSON_1]"), STOP);
+    var fullNames =
+        PatternDetector.newBuilder()
+            .withPattern("PERSON", Pattern.compile("Alan Whitfield"))
+            .build();
+    var cloak =
+        Cloak.newBuilder().withDetector(new NamePartsDetector(fullNames, Set.of("PERSON"))).build();
+    var messages =
+        List.of(
+            Message.user("Alan Whitfield called. Whitfield will call again."),
+            Message.user("Who is Whitfield?"));
+
+    var chunks = read(cloak.wrap(model).chatStream(messages, List.of()));
+
+    assertEquals(
+        List.of(
+            List.of(
+                Message.user("[PERSON_1] called. [PERSON_2] will call again."),
+                Message.user("Who is [PERSON_2]?"))),
+        model.requests);
+    assertEquals(List.of(new TextDelta("Whitfield is Alan Whitfield"), STOP), chunks);
   }
 }

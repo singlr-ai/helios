@@ -140,6 +140,11 @@ A label can carry a description, as `withLabel("medical record number", "the num
 patient")` does above: a sentence of at most 200 characters that tells the model what the label
 means. It is a hint, not a guarantee, and how much it helps depends on the text.
 
+The model often finds a full name and misses the surname or short company name used after it.
+`new NamePartsDetector(gliner, Set.of("PERSON", "ORGANIZATION"))` adds those short forms, at the
+cost of some over-cloaking (see [cloaking](security.md#cloaking-sensitive-values)); wrap that in the
+`CachingDetector`.
+
 The detector holds the model until you close it. The model takes about 1.1 GB on disk and about
 2 GB of memory, and runs on the CPU: roughly 80 ms for a 20-word text and 260 ms for 200 words on
 4 cores. A text of more than 384 words is read in overlapping windows. How much it finds depends on

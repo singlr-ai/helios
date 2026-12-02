@@ -41,6 +41,11 @@ All notable changes to Helios are documented here. Versions follow [SemVer](http
   official `gliner2` package on its golden inputs.
   `DetectorConfig.Builder.withLabel(label, description)` adds a label with a natural-language
   description that hints the model what it means.
+- `NamePartsDetector`: wraps a detector and adds the short forms of the names it finds, so after
+  `Brightwater Medical Group, Inc.` or `Alan Whitfield` every stand-alone `Brightwater`, `Alan` and
+  `Whitfield` in that text is cloaked under the same label. Opt-in, for the labels you name; it
+  skips generic words of English names and can hide an ordinary capitalized word that is part of a
+  name.
 - `CachingDetector`: remembers what a slow detector found in each text, least recently used first
   out up to a bound on total characters, so a cloak that rescans the history each turn pays only for
   new messages.
