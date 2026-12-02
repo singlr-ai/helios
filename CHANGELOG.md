@@ -4,6 +4,41 @@ All notable changes to Helios are documented here. Versions follow [SemVer](http
 
 ## Unreleased
 
+### Added
+
+- `AgentSession.runStructured(UserMessage, OutputSchema<T>)` and the sealed `StructuredResult<T>`:
+  the typed blocking call that returns how the run ended as a value, `Parsed` (the value and the
+  `Success`), `Unparsed` (the `Success` and the `StructuredOutputParseException` for an answer that
+  did not parse, failed the submit validator or was blank) or `Ended` (any other terminal), each
+  with its `terminal()`, so a host can record the run id, usage and cost of a failed run. It
+  refuses a schema other than the session's before sending, as `runBlocking` does. The typed
+  `runBlocking` is now a `default` method on `AgentSession` built on it, with unchanged
+  behaviour.
+- `ResultMessage.ErrorTransientStream.retryAfter()`: the wait the provider asked for in the failure
+  that ended the run, uncapped, empty when it asked for none, so a host that retries around a
+  session with `StreamRetryPolicy.disabled()` can honour it.
+- `core.fault.RetryPolicy` waits a `TransientStreamException`'s `retryAfter()`, capped by the
+  back-off's `maxDelay()` and without jitter, instead of its back-off delay; `Backoff.delay(int,
+  double, Optional<Duration>)` is that rule, which the session's stream retry shares. Other
+  failures wait the back-off as before.
+- `GeminiPricing`: Gemini's Standard paid-tier list prices as a `CostCalculator`
+  (`GeminiPricing.calculator()`, `pricing(GeminiModelId)`, `AS_OF`), with thought tokens charged
+  once at the output rate and cached tokens once at the cached rate. `gemini-3.7-flash` has no
+  published price and throws, as does an id outside the catalogue.
+
+### Changed
+
+- `CostCalculator`'s Javadoc no longer says the framework ships no rate cards: a provider module
+  may ship a dated list-price calculator.
+
+### Compatibility
+
+- `ResultMessage.ErrorTransientStream` has a new component, `Optional<Duration> retryAfter`, after
+  `error`: a caller of the canonical constructor adds an argument. JSON written before this change
+  has no such field and reads as empty.
+- `AgentSession` has a new abstract method, `runStructured`; an implementation other than
+  `AgentSessionImpl` implements it and may drop its own typed `runBlocking`.
+
 ## [3.1.5] — 2026-12-01 — Dynamic system prompt, streamed tool input, Gemini system messages joined
 
 ### Added

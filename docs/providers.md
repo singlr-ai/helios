@@ -91,7 +91,12 @@ var options =
         .build();
 ```
 
-`AnthropicPricing.AS_OF` records when the rates were last checked against the pricing page. For
+`AnthropicPricing.AS_OF` records when the rates were last checked against the pricing page.
+`GeminiPricing.calculator()` does the same for the Gemini models, at the Standard paid-tier list
+prices of the Gemini API (cached prompt tokens at the cached rate, thinking tokens at the output
+rate, no cache-write rate); `gemini-3.7-flash` has no published price and throws. Its Javadoc lists
+what the rates leave out (Vertex AI and the batch, flex and priority tiers, grounding fees and
+cache storage) and the doubling Google lists for Gemini 3.6 Flash and 3.8 Flash from 2027-01-01. For
 negotiated or partner-platform rates, build a `CostCalculator.staticTable(...)` of rate cards built
 with `Pricing.newBuilder()`, each rate in micro-USD per million tokens
 (`withInputMicroUsdPerMillion`, `withOutputMicroUsdPerMillion`, `withCacheWriteMicroUsdPerMillion`,
@@ -222,7 +227,7 @@ floating-point drift. `CostCalculator.ZERO` is the default, so cost tracking is 
 budget needs a calculator: `build()` throws when `maxBudgetMicroUsd` is set without one.
 `CostCalculator.staticTable(Map<String, Pricing>)` builds one from your rates, and
 [`AnthropicPricing`](#prompt-caching-and-list-prices) prices every catalogued Claude
-model. A price table never prices a model it does not hold at zero: the call throws, naming the
+model, and `GeminiPricing` every Gemini model with a published price. A price table never prices a model it does not hold at zero: the call throws, naming the
 id, and the run ends in `ErrorDuringExecution`, so list every model the session calls, a compaction
 summary model included.
 
@@ -322,3 +327,10 @@ var result = ft.execute(() -> model.chat(messages, List.of()));
 returns a sibling envelope with the retry policy stripped and the circuit breaker and timeout kept,
 for an operation that must not run twice. The session loop does not use it for tools: it runs every
 tool call exactly once.
+
+When the failure being retried is a `TransientStreamException` that carries the provider's
+`Retry-After` (`retryAfter()`), `RetryPolicy` waits that long, capped by the back-off's
+`maxDelay()` and without jitter, and the back-off's own delay otherwise. The session's
+`StreamRetryPolicy` applies the same rule (`Backoff.delay(attempt, jitter, requested)`). A host
+that retries around a session with `StreamRetryPolicy.disabled()` takes the wait from
+`ResultMessage.ErrorTransientStream.retryAfter()`.
