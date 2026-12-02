@@ -1,0 +1,3 @@
+# id: sample-001 | kind: email | language: en | difficulty: easy
+Hi, this is [[PERSON|Maria Gonzalez]]. Please send the report to [[EMAIL|maria.gonzalez@example.org]].
+My SSN is [[SSN|078-05-1120]] and the plan is Medicare.

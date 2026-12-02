@@ -1,0 +1,2 @@
+# id: sample-002 | kind: call note | language: en | difficulty: hard
+mark called about case [[CASE_NUMBER|24-CV-1187]], told Rose that Mark will phone back on [[PHONE|(415) 555-0132]].
