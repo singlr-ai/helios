@@ -113,7 +113,7 @@ final class ModelCall {
           || stopped(state, limits)) {
         return turn.withStreamAttempts(attempt);
       }
-      var backoff = delay(policy, attempt, transientErr);
+      var backoff = policy.backoff().delay(attempt, policy.jitter(), transientErr.retryAfter());
       emitter.emit(
           state,
           new QueryEvent.TurnRetried(
@@ -135,15 +135,6 @@ final class ModelCall {
     return state.cancellation().isCancelled()
         || Thread.currentThread().isInterrupted()
         || StopClassifier.overBudget(state, limits);
-  }
-
-  private static Duration delay(
-      StreamRetryPolicy policy, int failedAttempt, TransientStreamException failure) {
-    var cap = policy.backoff().maxDelay();
-    return failure
-        .retryAfter()
-        .map(wait -> wait.compareTo(cap) < 0 ? wait : cap)
-        .orElseGet(() -> policy.nextDelay(failedAttempt));
   }
 
   /**

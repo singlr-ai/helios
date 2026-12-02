@@ -6,6 +6,7 @@
 package com.standardapplied.helios.core.fault;
 
 import java.time.Duration;
+import java.util.Optional;
 import java.util.concurrent.ThreadLocalRandom;
 
 /**
@@ -33,6 +34,26 @@ public sealed interface Backoff permits Backoff.Fixed, Backoff.Exponential {
    */
   default Duration delay(int attempt) {
     return delay(attempt, 0.0);
+  }
+
+  /**
+   * Calculate the delay before the next retry attempt when the failed answer may have said how long
+   * to wait: that wait, capped by {@link #maxDelay()} and without jitter, or the {@linkplain
+   * #delay(int, double) back-off delay} when it named none. The one rule behind a provider's {@code
+   * Retry-After}, shared by every retry loop.
+   *
+   * @param attempt the current attempt number (1-based)
+   * @param jitter jitter factor (0.0 to 1.0) applied to the back-off delay, never to a requested
+   *     wait
+   * @param requested the wait the failed answer asked for, or empty; non-null
+   * @return the duration to wait before the next attempt
+   * @throws NullPointerException if {@code requested} is null
+   */
+  default Duration delay(int attempt, double jitter, Optional<Duration> requested) {
+    var cap = maxDelay();
+    return requested
+        .map(wait -> wait.compareTo(cap) < 0 ? wait : cap)
+        .orElseGet(() -> delay(attempt, jitter));
   }
 
   /**

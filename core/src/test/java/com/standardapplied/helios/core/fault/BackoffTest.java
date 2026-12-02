@@ -10,6 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.time.Duration;
+import java.util.Optional;
 import org.junit.jupiter.api.Test;
 
 class BackoffTest {
@@ -192,5 +193,41 @@ class BackoffTest {
     assertThrows(
         IllegalArgumentException.class,
         () -> Backoff.exponential(Duration.ofMillis(100), 2.0, Duration.ofMillis(-1)));
+  }
+
+  @Test
+  void requestedWaitBelowTheCapIsUsedWithoutJitter() {
+    var backoff = Backoff.exponential(Duration.ofSeconds(1), 2.0, Duration.ofSeconds(30));
+
+    assertEquals(Duration.ofSeconds(7), backoff.delay(1, 1.0, Optional.of(Duration.ofSeconds(7))));
+  }
+
+  @Test
+  void requestedWaitAboveTheCapIsCapped() {
+    var backoff = Backoff.exponential(Duration.ofSeconds(1), 2.0, Duration.ofSeconds(30));
+
+    assertEquals(
+        Duration.ofSeconds(30), backoff.delay(1, 0.0, Optional.of(Duration.ofMinutes(10))));
+  }
+
+  @Test
+  void requestedWaitEqualToTheCapIsTheCap() {
+    var backoff = Backoff.fixed(Duration.ofSeconds(2));
+
+    assertEquals(Duration.ofSeconds(2), backoff.delay(1, 0.0, Optional.of(Duration.ofSeconds(2))));
+  }
+
+  @Test
+  void noRequestedWaitFallsBackToTheBackoffDelay() {
+    var backoff = Backoff.exponential(Duration.ofSeconds(1), 2.0, Duration.ofSeconds(30));
+
+    assertEquals(Duration.ofSeconds(4), backoff.delay(3, 0.0, Optional.empty()));
+  }
+
+  @Test
+  void aNullRequestedWaitIsRejected() {
+    var backoff = Backoff.fixed(Duration.ofSeconds(1));
+
+    assertThrows(NullPointerException.class, () -> backoff.delay(1, 0.0, null));
   }
 }

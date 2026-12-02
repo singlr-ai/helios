@@ -10,6 +10,7 @@ import com.standardapplied.helios.core.model.Message;
 import com.standardapplied.helios.core.schema.OutputSchema;
 import com.standardapplied.helios.core.schema.RawOutputCapturePolicy;
 import com.standardapplied.helios.core.schema.StructuredContentParser;
+import com.standardapplied.helios.core.schema.StructuredOutputParseException;
 import com.standardapplied.helios.core.tool.SessionContext;
 import com.standardapplied.helios.session.ask.AskUserQuestionRequest;
 import com.standardapplied.helios.session.ask.AskUserQuestionResponse;
@@ -150,7 +151,7 @@ public final class AgentSessionImpl implements AgentSession {
   }
 
   @Override
-  public <T> T runBlocking(UserMessage message, OutputSchema<T> schema) {
+  public <T> StructuredResult<T> runStructured(UserMessage message, OutputSchema<T> schema) {
     Objects.requireNonNull(message, "message must not be null");
     Objects.requireNonNull(schema, "schema must not be null");
     if (outputSchema != null
@@ -164,18 +165,30 @@ public final class AgentSessionImpl implements AgentSession {
     }
     var terminal = runBlocking(message);
     if (!(terminal instanceof ResultMessage.Success success)) {
-      throw new IllegalStateException(
-          "run ended as "
-              + terminal.getClass().getSimpleName()
-              + "; cannot parse a typed result from a non-Success terminal");
+      return new StructuredResult.Ended<>(terminal);
     }
+    return parse(success, schema);
+  }
+
+  private <T> StructuredResult<T> parse(ResultMessage.Success success, OutputSchema<T> schema) {
     if (Strings.isBlank(success.result())) {
-      throw new IllegalStateException(
-          "run ended with Success but produced no result to parse as "
-              + schema.type().getSimpleName());
+      return new StructuredResult.Unparsed<>(
+          success,
+          new StructuredOutputParseException(
+              List.of(
+                  "run ended with Success but produced no result to parse as "
+                      + schema.type().getSimpleName()),
+              success.result(),
+              rawOutputCapturePolicy));
     }
-    return StructuredContentParser.parse(
-        success.result(), schema, SessionJson.BINDING, rawOutputCapturePolicy);
+    try {
+      return new StructuredResult.Parsed<>(
+          success,
+          StructuredContentParser.parse(
+              success.result(), schema, SessionJson.BINDING, rawOutputCapturePolicy));
+    } catch (StructuredOutputParseException failure) {
+      return new StructuredResult.Unparsed<>(success, failure);
+    }
   }
 
   @Override

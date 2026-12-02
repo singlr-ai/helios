@@ -81,32 +81,36 @@ final class SessionStructuredOutputTest {
     }
   }
 
+  private static Model withDisabledRawOutputCapture(Model delegate) {
+    return new BlockingModel() {
+      @Override
+      public Response<Void> chat(List<Message> messages, List<Tool> tools) {
+        return delegate.chat(messages, tools);
+      }
+
+      @Override
+      public String id() {
+        return delegate.id();
+      }
+
+      @Override
+      public String provider() {
+        return delegate.provider();
+      }
+
+      @Override
+      public RawOutputCapturePolicy rawOutputCapturePolicy() {
+        return RawOutputCapturePolicy.DISABLED;
+      }
+    };
+  }
+
   @Test
   void typedRunBlockingInheritsDisabledRawOutputCaptureFromModel() {
     var canary = "session-raw-output-canary";
-    var delegate = textOnceModel("{\"name\":\"" + canary + "\"}", FinishReason.STOP);
-    Model privacyModel =
-        new BlockingModel() {
-          @Override
-          public Response<Void> chat(List<Message> messages, List<Tool> tools) {
-            return delegate.chat(messages, tools);
-          }
-
-          @Override
-          public String id() {
-            return delegate.id();
-          }
-
-          @Override
-          public String provider() {
-            return delegate.provider();
-          }
-
-          @Override
-          public RawOutputCapturePolicy rawOutputCapturePolicy() {
-            return RawOutputCapturePolicy.DISABLED;
-          }
-        };
+    var privacyModel =
+        withDisabledRawOutputCapture(
+            textOnceModel("{\"name\":\"" + canary + "\"}", FinishReason.STOP));
 
     try (var session = buildSession(privacyModel)) {
       var error =
@@ -181,6 +185,24 @@ final class SessionStructuredOutputTest {
       assertEquals("Request blocked due to recitation.", refusal.refusalText());
       assertEquals("recitation", refusal.category());
       assertEquals(1, model.calls().size());
+    }
+  }
+
+  @Test
+  void runStructuredInheritsDisabledRawOutputCaptureFromModel() {
+    var canary = "session-raw-output-canary";
+    var model =
+        withDisabledRawOutputCapture(
+            textOnceModel("{\"name\":\"" + canary + "\"}", FinishReason.STOP));
+
+    try (var session = buildSession(model)) {
+      var unparsed =
+          assertInstanceOf(
+              StructuredResult.Unparsed.class,
+              session.runStructured(UserMessage.text("hi"), OutputSchema.of(TypedAnswer.class)));
+
+      assertNull(unparsed.failure().rawContent());
+      assertFalse(unparsed.failure().getMessage().contains(canary));
     }
   }
 

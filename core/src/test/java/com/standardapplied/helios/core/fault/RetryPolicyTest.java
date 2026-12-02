@@ -10,8 +10,10 @@ import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.standardapplied.helios.core.model.TransientStreamException;
 import java.io.IOException;
 import java.time.Duration;
+import java.util.Optional;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
@@ -400,5 +402,61 @@ class RetryPolicyTest {
     assertInstanceOf(IOException.class, exception.getCause());
     assertEquals(1, exception.getCause().getSuppressed().length);
     assertEquals("predicate exploded", exception.getCause().getSuppressed()[0].getMessage());
+  }
+
+  private static final TransientStreamException ASKED_TO_WAIT_A_MINUTE =
+      new TransientStreamException("busy", null, "test", Optional.of(Duration.ofMinutes(1)));
+
+  private static RetryPolicy policyWith(Backoff backoff) {
+    return RetryPolicy.newBuilder().withBackoff(backoff).withJitter(0.0).build();
+  }
+
+  @Test
+  void aTransientStreamFailureIsWaitedOutForTheProvidersRetryAfter() {
+    var policy = policyWith(Backoff.fixed(Duration.ofMinutes(10)));
+
+    assertEquals(Duration.ofMinutes(1), policy.pauseFor(1, ASKED_TO_WAIT_A_MINUTE));
+  }
+
+  @Test
+  void theProvidersRetryAfterIsCappedByTheBackoffsMaxDelay() {
+    var policy = policyWith(Backoff.fixed(Duration.ofSeconds(5)));
+
+    assertEquals(Duration.ofSeconds(5), policy.pauseFor(1, ASKED_TO_WAIT_A_MINUTE));
+  }
+
+  @Test
+  void aTransientStreamFailureWithoutRetryAfterWaitsTheBackoff() {
+    var policy = policyWith(Backoff.fixed(Duration.ofSeconds(3)));
+
+    assertEquals(
+        Duration.ofSeconds(3),
+        policy.pauseFor(1, new TransientStreamException("reset", null, "test")));
+  }
+
+  @Test
+  void anyOtherFailureWaitsTheBackoff() {
+    var policy = policyWith(Backoff.exponential(Duration.ofSeconds(1), 2.0));
+
+    assertEquals(Duration.ofSeconds(2), policy.pauseFor(2, new IOException("reset")));
+  }
+
+  @Test
+  void executeRetriesATransientStreamFailureAfterItsRetryAfter() throws Exception {
+    var policy = policyWith(Backoff.fixed(Duration.ofMinutes(10)));
+    var attempts = new AtomicInteger(0);
+    var instant = new TransientStreamException("busy", null, "test", Optional.of(Duration.ZERO));
+
+    var result =
+        policy.execute(
+            () -> {
+              if (attempts.incrementAndGet() < 2) {
+                throw instant;
+              }
+              return "recovered";
+            });
+
+    assertEquals("recovered", result);
+    assertEquals(2, attempts.get());
   }
 }
