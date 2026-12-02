@@ -413,4 +413,14 @@ class RestoringStreamTest {
         List.of(new ToolCall("a", "lookup", Map.of("q", "ann@x.io"))), response.toolCalls());
     assertEquals(Map.of("sig", "[EMAIL_1]"), response.metadata());
   }
+
+  @Test
+  void aFinishedCallsArgumentsAreParsedValuesNeverJsonEscapedEvenInAJsonTurn() {
+    var call = new ToolCall("c1", "lookup", Map.of("who", "[NAME_2]"));
+    var stream = new RestoringStream(upstream(new ToolUseStop(call), STOP), VALUES, true);
+
+    assertEquals(
+        List.of(new ToolUseStop(new ToolCall("c1", "lookup", Map.of("who", "Dr \"X\""))), STOP),
+        read(stream));
+  }
 }

@@ -7,6 +7,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.Predicate;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
@@ -15,8 +16,9 @@ import java.util.regex.Pattern;
  * plus any pattern the caller adds. It is immutable and safe to call from several threads.
  *
  * <p>Each pattern is scanned independently, so detections of different patterns may overlap. When a
- * match fails its check, scanning for that pattern resumes one character after the start of the
- * rejected match, so a value that follows rejected look-alike text is still found.
+ * match fails its check, the longest shorter match from the same start that passes is taken, so a
+ * card number followed by its expiry is still found; when none passes, scanning for that pattern
+ * resumes one character after that start.
  */
 public final class PatternDetector implements Detector {
 
@@ -78,15 +80,25 @@ public final class PatternDetector implements Detector {
     }
 
     void collect(String text, List<Detection> found) {
-      var matcher = pattern.matcher(text);
+      var matcher = pattern.matcher(text).useTransparentBounds(true).useAnchoringBounds(false);
       var from = 0;
-      while (from <= text.length() && matcher.find(from)) {
-        var accepted = matcher.end() > matcher.start() && accepts.test(matcher.group());
-        if (accepted) {
-          found.add(new Detection(matcher.start(), matcher.end(), label));
+      while (from <= text.length() && matcher.region(from, text.length()).find()) {
+        var start = matcher.start();
+        var end = acceptedEnd(matcher, start, matcher.end());
+        if (end > start) {
+          found.add(new Detection(start, end, label));
         }
-        from = accepted ? matcher.end() : matcher.start() + 1;
+        from = end > start ? end : start + 1;
       }
+    }
+
+    private int acceptedEnd(Matcher matcher, int start, int end) {
+      for (var limit = end; limit > start; limit--) {
+        if (matcher.region(start, limit).lookingAt() && accepts.test(matcher.group())) {
+          return matcher.end();
+        }
+      }
+      return start;
     }
   }
 
@@ -124,7 +136,8 @@ public final class PatternDetector implements Detector {
 
     /**
      * Adds a custom pattern whose matches must also pass a check on the matched text. When the
-     * check rejects a match, scanning resumes one character after the start of that match.
+     * check rejects a match, the longest shorter match from the same start that passes is taken,
+     * and failing that scanning resumes one character after that start.
      *
      * @param label the kind of value, as for {@link Detection#label()}
      * @param pattern the pattern; it must be safe on large inputs, so bounded or possessive

@@ -6,17 +6,12 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.regex.Pattern;
 
 /**
  * Issues the placeholders of one request: the first time a value is seen it gets the next number of
  * its label, and every later sighting of the same value gets the same placeholder.
  */
 final class Vault {
-
-  /** A placeholder: {@code [LABEL_n]}, the label upper-case words, n a positive number. */
-  static final Pattern PLACEHOLDER =
-      Pattern.compile("\\[[A-Z]++(?:_[A-Z]++)*+_[1-9][0-9]{0,8}+\\]");
 
   private final Map<String, String> placeholdersByValue = new HashMap<>();
   private final Map<String, String> valuesByPlaceholder = new LinkedHashMap<>();

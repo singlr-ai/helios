@@ -551,12 +551,23 @@ class PatternDetectorTest {
   }
 
   @Test
-  void aRejectedMatchResumesOneCharacterAfterItsStart() {
+  void aRejectedMatchGivesWayToTheLongestShorterMatchThatPasses() {
     var detector =
         PatternDetector.newBuilder()
             .withPattern("PAIR", Pattern.compile("\\d+"), text -> text.length() == 2)
             .build();
-    assertEquals(List.of(new Detection(1, 3, "PAIR")), detector.detect("123"));
+    assertEquals(
+        List.of(new Detection(0, 2, "PAIR"), new Detection(2, 4, "PAIR")),
+        detector.detect("12345"));
+  }
+
+  @Test
+  void whenNoShorterMatchPassesScanningResumesOneCharacterAfterTheStart() {
+    var detector =
+        PatternDetector.newBuilder()
+            .withPattern("TAIL", Pattern.compile("\\d+"), "23"::equals)
+            .build();
+    assertEquals(List.of(new Detection(1, 3, "TAIL")), detector.detect("123"));
   }
 
   @Test
@@ -669,5 +680,45 @@ class PatternDetectorTest {
     var detections = result.get();
     assertEquals(span(text, value, pattern).start(), detections.getLast().start());
     assertEquals(text.length(), detections.getLast().end());
+  }
+
+  @Test
+  void aCardFollowedByItsExpiryAndSecurityCodeIsFound() {
+    assertEquals(
+        List.of(new Detection(5, 24, "PAYMENT_CARD")),
+        PatternDetector.newBuilder()
+            .withStandardPattern(StandardPattern.PAYMENT_CARD)
+            .build()
+            .detect("card 4111 1111 1111 1111 12/27 123"));
+  }
+
+  @Test
+  void aCardFollowedByMoreDigitGroupsIsFound() {
+    assertEquals(
+        List.of(new Detection(0, 19, "PAYMENT_CARD")),
+        PatternDetector.newBuilder()
+            .withStandardPattern(StandardPattern.PAYMENT_CARD)
+            .build()
+            .detect("4111 1111 1111 1111 123"));
+  }
+
+  @Test
+  void anIbanFollowedByAnUpperCaseWordIsFound() {
+    assertEquals(
+        List.of(new Detection(0, 27, "IBAN")),
+        PatternDetector.newBuilder()
+            .withStandardPattern(StandardPattern.IBAN)
+            .build()
+            .detect("GB82 WEST 1234 5698 7654 32 PAID"));
+  }
+
+  @Test
+  void aCustomAnchorSeesTheWholeTextNotTheScanPosition() {
+    assertEquals(
+        List.of(new Detection(0, 2, "HEAD")),
+        PatternDetector.newBuilder()
+            .withPattern("HEAD", Pattern.compile("^ab"))
+            .build()
+            .detect("abab"));
   }
 }

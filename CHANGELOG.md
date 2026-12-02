@@ -4,6 +4,23 @@ All notable changes to Helios are documented here. Versions follow [SemVer](http
 
 ## Unreleased
 
+### Added
+
+- `core.cloak`: reversible cloaking of sensitive values in what a model is sent.
+  `Cloak.newBuilder().withDetector(...).build().wrap(model)` gives a `Model` that sends each value
+  its detectors find as a placeholder such as `[EMAIL_1]` and restores it in the streamed answer:
+  text, thinking and tool-call arguments. It keeps no state between calls, numbers placeholders per
+  request by first appearance, and fails closed with a `CloakException` when a detector throws or a
+  message carries an attachment (`AttachmentPolicy.SEND_UNCLOAKED` sends it). `withObserver`
+  receives the distinct values cloaked per label for each request.
+- `PatternDetector` and `StandardPattern`: deterministic detection of `EMAIL`, `PHONE`, `SSN`,
+  `PAYMENT_CARD` (Luhn), `IBAN` (mod-97), `ROUTING_NUMBER` (ABA checksum) and `IP_ADDRESS` (IPv4),
+  plus `withPattern` for a custom identifier with an optional check.
+- `SecretDetector`: the values of a `SecretRegistry` as a `Detector`, so a cloak keeps a registered
+  secret out of user messages and the system prompt, which secret redaction does not cover.
+- `Redactor.occurrences(String)` and `Redactor.Occurrence`: where each registered secret stands in
+  a text.
+
 ## [3.1.6] — 2026-12-02 — Typed run result, Retry-After outside the session, Gemini and OpenAI prices, retired models removed
 
 ### Added

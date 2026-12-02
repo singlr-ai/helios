@@ -1,12 +1,14 @@
 # Security
 
 The security primitives Helios provides and the boundaries it does not: one secret registry per
-session that redacts what tools return, a layered sandbox for model-written code whose
+session that redacts what tools return, a cloak that keeps personal data out of what a model is
+sent, a layered sandbox for model-written code whose
 authoritative boundary is the OS around it, confinement of every filesystem path the framework
 opens, and an HTTP surface that authenticates every request. Each section says what is enforced and
 what is left to the deployer. Back to the [README](../README.md#production-readiness).
 
 - [Secret redaction](#secret-redaction)
+- [Cloaking sensitive values](#cloaking-sensitive-values)
 - [Sandbox security model](#sandbox-security-model)
 - [Least-privilege deployment](#least-privilege-deployment)
 - [Workspace confinement](#workspace-confinement)
@@ -34,6 +36,70 @@ var options = SessionOptions.newBuilder().withModel(model).withSecretRegistry(re
 A [`CommandGrant`](tools-and-permissions.md#commandgrant-a-cli-without-its-secrets) registers its
 environment values in the same registry, so one registry on the session and on its grants keeps a
 token out of what the agent reads back.
+
+## Cloaking sensitive values
+
+`core.cloak.Cloak` keeps personal data, health and financial identifiers out of what a model
+provider receives, without losing them from the conversation. `cloak.wrap(model)` gives a `Model`
+that replaces every value its detectors find with a placeholder such as `[EMAIL_1]` before a
+request is sent, and puts the value back wherever the answer uses the placeholder: in streamed
+text, in thinking and in tool-call arguments. **The model sees placeholders; tools, events, results
+and the stored history hold the real values.**
+
+<!-- snippet: ToolSnippets#cloak -->
+```java
+var cloak =
+    Cloak.newBuilder()
+        .withDetector(
+            PatternDetector.newBuilder()
+                .withStandardPattern(StandardPattern.EMAIL)
+                .withStandardPattern(StandardPattern.SSN)
+                .withStandardPattern(StandardPattern.PAYMENT_CARD)
+                .withPattern("MEDICAL_RECORD_NUMBER", Pattern.compile("MRN-\\d{8}"))
+                .build())
+        .withDetector(new SecretDetector(registry))
+        .withObserver(counts -> LOGGER.info(() -> "cloaked " + counts))
+        .build();
+
+var options = SessionOptions.newBuilder().withModel(cloak.wrap(model)).build();
+```
+
+- **Detectors.** A `Detector` returns where the sensitive values stand in a text. Every text goes
+  to each detector in the order added, and overlapping findings become one placeholder, so a
+  deterministic pass and a model pass chain by adding both.
+  - `PatternDetector` finds what a strict shape and a checksum identify:
+    `PatternDetector.standard()` covers every `StandardPattern` (`EMAIL`, `PHONE`, `SSN`,
+    `PAYMENT_CARD` by Luhn, `IBAN` by mod-97, `ROUTING_NUMBER` by the ABA checksum, `IP_ADDRESS`
+    for IPv4), and `withPattern` adds your own identifiers with an optional check.
+  - `SecretDetector` finds the values of a `SecretRegistry`, which closes the gap above: with it a
+    registered secret is cloaked in user messages and the system prompt too.
+- **What is cloaked.** The text of every message, the system prompt included, and every string
+  value in the arguments of the tool calls in history. Tool definitions, an output schema, map
+  keys, numbers and provider metadata are sent as they are.
+- **Stable placeholders, no stored state.** One value has one placeholder throughout a request,
+  numbered per label by first appearance. The wrapper keeps nothing between calls, so one wrapped
+  model serves any number of sessions, and a history that only grows renders to the same text each
+  turn, which prompt caching and signed reasoning need. An answer restores only placeholders its
+  own request issued; text that already looks like a placeholder is cloaked as `[LITERAL_n]`.
+- **Fails closed.** A detector that throws fails the call with a `CloakException` before anything
+  is sent. So does a message with an inline file or a file reference, which a cloak cannot scan,
+  unless the cloak is built with `AttachmentPolicy.SEND_UNCLOAKED`.
+- **Audit.** `withObserver` receives, for each request before it is sent, the number of distinct
+  values cloaked per label, and no value.
+
+What a cloak does not do:
+
+- **It is not anonymisation.** A value no detector finds is sent as it is. Patterns find structured
+  identifiers, not names or free-text addresses.
+- **It is per model.** A subagent has its own options and a `SummarizingCompactor` its own summary
+  model: wrap each model that must be cloaked.
+- **Structured output is checked cloaked.** The provider validates the answer before it is
+  restored, so a schema `format` or `enum` on a cloaked field can reject it; a rejected attempt
+  stays in history as the model wrote it. The blocking `chat(messages, tools, outputSchema)` of a
+  wrapped model throws, since a parsed value cannot be restored; a session reads the stream and is
+  not affected.
+- **Traces and stores hold real values**, as the session does: set a redactor on `PgConfig` and
+  protect the session store as the data requires.
 
 ## Sandbox security model
 

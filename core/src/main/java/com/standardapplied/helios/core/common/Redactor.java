@@ -127,7 +127,14 @@ public final class Redactor {
     return Arrays.copyOf(input, prefixes.keptLength(input));
   }
 
-  private List<Occurrence> occurrences(String input) {
+  /**
+   * Where each registered secret stands in {@code input}: every occurrence of every value, those
+   * that overlap included, by earliest start and then longest.
+   *
+   * @param input text to scan; non-null
+   * @return the occurrences; empty when no secret occurs
+   */
+  public List<Occurrence> occurrences(String input) {
     var found = new ArrayList<Occurrence>();
     namesByValue.forEach(
         (value, name) -> {
@@ -157,5 +164,12 @@ public final class Redactor {
     return new RedactionResult(redacted.toString(), counts);
   }
 
-  private record Occurrence(int start, int end, String name) {}
+  /**
+   * One occurrence of a registered secret in a text.
+   *
+   * @param start index of its first character
+   * @param end index after its last character
+   * @param name the first name registered for the value
+   */
+  public record Occurrence(int start, int end, String name) {}
 }

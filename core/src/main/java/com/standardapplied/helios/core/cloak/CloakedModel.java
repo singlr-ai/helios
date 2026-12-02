@@ -1,0 +1,94 @@
+/* Copyright (c) 2026 Standard Applied Intelligence Labs | SPDX-License-Identifier: MIT */
+
+package com.standardapplied.helios.core.cloak;
+
+import com.standardapplied.helios.core.model.CloseableIterator;
+import com.standardapplied.helios.core.model.Message;
+import com.standardapplied.helios.core.model.Model;
+import com.standardapplied.helios.core.model.ModelChunk;
+import com.standardapplied.helios.core.model.Response;
+import com.standardapplied.helios.core.schema.OutputSchema;
+import com.standardapplied.helios.core.schema.RawOutputCapturePolicy;
+import com.standardapplied.helios.core.tool.Tool;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Consumer;
+
+/**
+ * A model that is sent each request cloaked and whose answer is restored as it streams. It keeps
+ * nothing between calls, so one instance serves any number of sessions, and it is closed with the
+ * model it wraps.
+ */
+final class CloakedModel implements Model {
+
+  private final Model model;
+  private final RequestCloak requests;
+  private final Consumer<Map<String, Integer>> observer;
+
+  CloakedModel(Model model, RequestCloak requests, Consumer<Map<String, Integer>> observer) {
+    this.model = model;
+    this.requests = requests;
+    this.observer = observer;
+  }
+
+  @Override
+  public CloseableIterator<ModelChunk> chatStream(List<Message> messages, List<Tool> tools) {
+    var request = cloaked(messages);
+    return new RestoringStream(
+        model.chatStream(request.messages(), tools), request.valuesByPlaceholder(), false);
+  }
+
+  @Override
+  public CloseableIterator<ModelChunk> chatStream(
+      List<Message> messages, List<Tool> tools, OutputSchema<?> outputSchema) {
+    var request = cloaked(messages);
+    return new RestoringStream(
+        model.chatStream(request.messages(), tools, outputSchema),
+        request.valuesByPlaceholder(),
+        true);
+  }
+
+  @Override
+  public <T> Response<T> chat(
+      List<Message> messages, List<Tool> tools, OutputSchema<T> outputSchema) {
+    throw new UnsupportedOperationException(
+        "A cloaked model cannot restore a parsed value: read chatStream(messages, tools,"
+            + " outputSchema) and parse its restored text");
+  }
+
+  @Override
+  public String id() {
+    return model.id();
+  }
+
+  @Override
+  public String provider() {
+    return model.provider();
+  }
+
+  @Override
+  public int contextWindow() {
+    return model.contextWindow();
+  }
+
+  @Override
+  public int maxOutputTokens() {
+    return model.maxOutputTokens();
+  }
+
+  @Override
+  public RawOutputCapturePolicy rawOutputCapturePolicy() {
+    return model.rawOutputCapturePolicy();
+  }
+
+  @Override
+  public void close() {
+    model.close();
+  }
+
+  private CloakedRequest cloaked(List<Message> messages) {
+    var request = requests.cloak(messages);
+    observer.accept(request.countsByLabel());
+    return request;
+  }
+}

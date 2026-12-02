@@ -47,7 +47,7 @@ final class TextCloak implements UnaryOperator<String> {
     for (var detector : detectors) {
       pooled.addAll(detect(detector, text));
     }
-    var literals = Vault.PLACEHOLDER.matcher(text);
+    var literals = PlaceholderGrammar.PLACEHOLDER.matcher(text);
     while (literals.find()) {
       pooled.add(new Detection(literals.start(), literals.end(), LITERAL));
     }

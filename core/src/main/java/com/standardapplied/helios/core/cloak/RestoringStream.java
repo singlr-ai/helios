@@ -16,8 +16,6 @@ import com.standardapplied.helios.core.model.ModelChunk.UsageDelta;
 import com.standardapplied.helios.core.model.ToolCall;
 import java.util.ArrayDeque;
 import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.Objects;
@@ -37,10 +35,11 @@ final class RestoringStream implements CloseableIterator<ModelChunk> {
   private final Map<String, String> valuesByPlaceholder;
   private final PlaceholderRestorer text;
   private final PlaceholderRestorer thinking;
+  private final PlaceholderRestorer parsed;
   private final Map<String, PlaceholderRestorer> toolArguments = new HashMap<>();
   private final Queue<ModelChunk> ready = new ArrayDeque<>();
   private boolean finished;
-  private Runnable failure;
+  private Throwable failure;
 
   /**
    * Wraps {@code upstream}.
@@ -58,13 +57,14 @@ final class RestoringStream implements CloseableIterator<ModelChunk> {
         Map.copyOf(Objects.requireNonNull(valuesByPlaceholder, "values must not be null"));
     this.text = restorer(jsonText ? JsonSnapshot::escape : UnaryOperator.identity());
     this.thinking = restorer(UnaryOperator.identity());
+    this.parsed = restorer(UnaryOperator.identity());
   }
 
   @Override
   public boolean hasNext() {
     while (ready.isEmpty()) {
       if (finished) {
-        failure.run();
+        rethrowFailure();
         return false;
       }
       advance();
@@ -93,31 +93,31 @@ final class RestoringStream implements CloseableIterator<ModelChunk> {
     ModelChunk chunk;
     try {
       chunk = upstream.hasNext() ? upstream.next() : null;
-    } catch (RuntimeException e) {
-      end(
-          () -> {
-            throw e;
-          });
-      return;
-    } catch (Error e) {
-      end(
-          () -> {
-            throw e;
-          });
+    } catch (RuntimeException | Error e) {
+      end(e);
       return;
     }
     if (chunk == null) {
-      end(() -> {});
+      end(null);
     } else {
       translate(chunk);
     }
   }
 
-  private void end(Runnable report) {
+  private void end(Throwable report) {
     flushText();
     flushThinking();
     failure = report;
     finished = true;
+  }
+
+  private void rethrowFailure() {
+    if (failure instanceof RuntimeException e) {
+      throw e;
+    }
+    if (failure instanceof Error e) {
+      throw e;
+    }
   }
 
   private void translate(ModelChunk chunk) {
@@ -181,25 +181,7 @@ final class RestoringStream implements CloseableIterator<ModelChunk> {
   }
 
   private ModelChunk restored(ModelChunk stop, ToolCall call) {
-    var arguments = restoreMap(call.arguments());
-    if (arguments.equals(call.arguments())) {
-      return stop;
-    }
-    return new ToolUseStop(new ToolCall(call.id(), call.name(), arguments));
-  }
-
-  private Object restoreValue(Object value) {
-    return switch (value) {
-      case String string -> text.restore(string);
-      case Map<?, ?> map -> restoreMap(map);
-      case List<?> list -> list.stream().map(this::restoreValue).toList();
-      case null, default -> value;
-    };
-  }
-
-  private Map<String, Object> restoreMap(Map<?, ?> map) {
-    var copy = new LinkedHashMap<String, Object>();
-    map.forEach((key, value) -> copy.put((String) key, restoreValue(value)));
-    return copy;
+    var restored = ArgumentTexts.map(call, parsed::restore);
+    return restored == call ? stop : new ToolUseStop(restored);
   }
 }
