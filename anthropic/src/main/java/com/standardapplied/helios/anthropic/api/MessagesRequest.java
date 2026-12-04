@@ -7,7 +7,13 @@ package com.standardapplied.helios.anthropic.api;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import java.nio.charset.StandardCharsets;
+import java.util.Collections;
 import java.util.List;
+import tools.jackson.core.JsonGenerator;
+import tools.jackson.databind.JacksonSerializable;
+import tools.jackson.databind.SerializationContext;
+import tools.jackson.databind.jsontype.TypeSerializer;
 
 /**
  * Request body for the Claude Messages API.
@@ -20,7 +26,7 @@ import java.util.List;
  *
  * @param model the model identifier
  * @param maxTokens maximum tokens to generate (required by Claude)
- * @param messages conversation messages
+ * @param messages conversation messages, each built or already encoded
  * @param system system prompt — {@link String} or {@code List<SystemContent>}, may be null
  * @param stream whether to stream the response
  * @param tools available tools for function calling
@@ -36,7 +42,7 @@ import java.util.List;
 public record MessagesRequest(
     String model,
     @JsonProperty("max_tokens") Integer maxTokens,
-    List<MessageEntry> messages,
+    List<Entry> messages,
     Object system,
     Boolean stream,
     List<ToolDefinition> tools,
@@ -63,11 +69,11 @@ public record MessagesRequest(
    *     request's
    * @return a copy sharing every other field, with {@code tool_choice} null
    */
-  public MessagesRequest continuationWith(List<MessageEntry> messages, String container) {
+  public MessagesRequest continuationWith(List<? extends Entry> messages, String container) {
     return new MessagesRequest(
         model,
         maxTokens,
-        List.copyOf(messages),
+        List.<Entry>copyOf(messages),
         system,
         stream,
         tools,
@@ -81,13 +87,57 @@ public record MessagesRequest(
   }
 
   /**
+   * This request without its messages, every other field shared.
+   *
+   * @return a copy with {@code messages} null
+   */
+  public MessagesRequest withoutMessages() {
+    return new MessagesRequest(
+        model,
+        maxTokens,
+        null,
+        system,
+        stream,
+        tools,
+        toolChoice,
+        temperature,
+        topP,
+        stopSequences,
+        thinking,
+        outputConfig,
+        container);
+  }
+
+  /** A message of the request: one built here, or one encoded already. */
+  public sealed interface Entry permits MessageEntry, EncodedEntry {}
+
+  /**
+   * A message entry already encoded as its JSON, which is sent as it is.
+   *
+   * @param json the entry's JSON in UTF-8; shared, never changed
+   */
+  public record EncodedEntry(byte[] json) implements Entry, JacksonSerializable {
+
+    @Override
+    public void serialize(JsonGenerator generator, SerializationContext context) {
+      generator.writeRawValue(new String(json, StandardCharsets.UTF_8));
+    }
+
+    @Override
+    public void serializeWithType(
+        JsonGenerator generator, SerializationContext context, TypeSerializer typeSerializer) {
+      serialize(generator, context);
+    }
+  }
+
+  /**
    * A message entry in the conversation.
    *
    * @param role "user" or "assistant"
    * @param content text string or list of content blocks
    */
   @JsonInclude(JsonInclude.Include.NON_NULL)
-  public record MessageEntry(String role, Object content) {
+  public record MessageEntry(String role, Object content) implements Entry {
 
     public static MessageEntry user(String text) {
       return new MessageEntry("user", text);
@@ -109,7 +159,7 @@ public record MessagesRequest(
   public static class Builder {
     private String model;
     private Integer maxTokens;
-    private List<MessageEntry> messages;
+    private List<Entry> messages;
     private Object system;
     private Boolean stream;
     private List<ToolDefinition> tools;
@@ -133,8 +183,8 @@ public record MessagesRequest(
       return this;
     }
 
-    public Builder withMessages(List<MessageEntry> messages) {
-      this.messages = messages;
+    public Builder withMessages(List<? extends Entry> messages) {
+      this.messages = messages == null ? null : Collections.unmodifiableList(messages);
       return this;
     }
 

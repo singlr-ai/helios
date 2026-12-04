@@ -15,6 +15,7 @@ import com.standardapplied.helios.core.model.ToolChoice;
 import com.standardapplied.helios.core.test.BoundedErrorBodyContract;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -24,7 +25,8 @@ class AnthropicModelTest extends BoundedErrorBodyContract {
 
   private static HttpRequest httpRequest(ModelConfig config) {
     try (var client = HttpClient.newHttpClient()) {
-      return new AnthropicStreams(config, client, List.of()).httpRequest("{}");
+      return new AnthropicStreams(config, client, List.of())
+          .httpRequest("{}".getBytes(StandardCharsets.UTF_8));
     }
   }
 

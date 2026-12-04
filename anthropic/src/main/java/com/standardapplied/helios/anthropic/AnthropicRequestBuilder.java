@@ -7,10 +7,12 @@ import com.standardapplied.helios.anthropic.AnthropicModelId.ReasoningRules;
 import com.standardapplied.helios.anthropic.AnthropicModelId.Sampling;
 import com.standardapplied.helios.anthropic.api.AnthropicJson;
 import com.standardapplied.helios.anthropic.api.MessagesRequest;
+import com.standardapplied.helios.anthropic.api.MessagesRequest.Entry;
 import com.standardapplied.helios.anthropic.api.OutputConfig;
 import com.standardapplied.helios.anthropic.api.ThinkingConfig;
 import com.standardapplied.helios.anthropic.api.ThinkingConfig.BlockBinding;
 import com.standardapplied.helios.core.model.Message;
+import com.standardapplied.helios.core.model.MessageEncodings;
 import com.standardapplied.helios.core.model.ModelConfig;
 import com.standardapplied.helios.core.model.Reasoning;
 import com.standardapplied.helios.core.model.Reasoning.Display;
@@ -21,6 +23,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
+import java.util.function.IntFunction;
 
 /**
  * Builds the Messages API request for one turn of one model: the conversation, the output-schema
@@ -124,6 +128,37 @@ final class AnthropicRequestBuilder implements RequestFactory<StampedRequest> {
   @Override
   public StampedRequest build(
       List<Message> messages, List<Tool> tools, Map<String, Object> outputSchema) {
+    return build(
+        messages,
+        tools,
+        outputSchema,
+        reasoningFrom -> WireMessages.entries(messages, reasoningFrom));
+  }
+
+  /**
+   * The request {@link #build(List, List, Map)} builds, its messages before the last {@link
+   * PromptCache#MARKED_MESSAGES} taken from {@code encodings} when they were encoded before.
+   */
+  @Override
+  public StampedRequest build(
+      List<Message> messages,
+      List<Tool> tools,
+      Map<String, Object> outputSchema,
+      MessageEncodings encodings) {
+    Objects.requireNonNull(encodings, "encodings must not be null");
+    return build(
+        messages,
+        tools,
+        outputSchema,
+        reasoningFrom -> WireMessages.entries(messages, reasoningFrom, encodings));
+  }
+
+  /** The request, its messages {@code entries} gives for the index reasoning is replayed from. */
+  private StampedRequest build(
+      List<Message> messages,
+      List<Tool> tools,
+      Map<String, Object> outputSchema,
+      IntFunction<List<? extends Entry>> entries) {
     var systemTexts =
         withSchemaInstruction(AnthropicMessages.systemTexts(messages), outputSchema, tools);
     var toolDefinitions = AnthropicTools.of(tools, config);
@@ -144,11 +179,7 @@ final class AnthropicRequestBuilder implements RequestFactory<StampedRequest> {
             .withContainer(
                 config.webSearch() ? CodeContainer.reusable(messages, clock.instant()) : null);
     PromptCache.apply(
-        cachePolicy,
-        request,
-        systemTexts,
-        toolDefinitions,
-        AnthropicMessages.entries(messages, reasoningFrom));
+        cachePolicy, request, systemTexts, toolDefinitions, entries.apply(reasoningFrom));
     return new StampedRequest(request.build(), stamp);
   }
 

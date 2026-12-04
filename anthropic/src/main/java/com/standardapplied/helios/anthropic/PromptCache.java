@@ -5,6 +5,7 @@ package com.standardapplied.helios.anthropic;
 import com.standardapplied.helios.anthropic.api.CacheControl;
 import com.standardapplied.helios.anthropic.api.ContentBlock;
 import com.standardapplied.helios.anthropic.api.MessagesRequest;
+import com.standardapplied.helios.anthropic.api.MessagesRequest.Entry;
 import com.standardapplied.helios.anthropic.api.MessagesRequest.MessageEntry;
 import com.standardapplied.helios.anthropic.api.SystemContent;
 import com.standardapplied.helios.anthropic.api.ToolDefinition;
@@ -26,6 +27,9 @@ import java.util.Map;
  */
 final class PromptCache {
 
+  /** How many messages at the end of a request may carry a breakpoint. */
+  static final int MARKED_MESSAGES = 2;
+
   private PromptCache() {}
 
   /** Sets {@code system}, {@code tools} and {@code messages} on {@code request}. */
@@ -34,7 +38,7 @@ final class PromptCache {
       MessagesRequest.Builder request,
       List<String> systemTexts,
       AnthropicTools tools,
-      List<MessageEntry> messages) {
+      List<? extends Entry> messages) {
     var breakpoint = breakpoint(policy);
     if (breakpoint == null) {
       request.withSystem(AnthropicMessages.joined(systemTexts));
@@ -44,7 +48,7 @@ final class PromptCache {
     }
     request.withSystem(cachedSystem(systemTexts, breakpoint));
     request.withTools(tools.followedByServerTools(withCachedTail(tools.client(), breakpoint)));
-    var marked = new ArrayList<>(messages);
+    var marked = new ArrayList<Entry>(messages);
     markLastMessages(marked, breakpoint);
     request.withMessages(List.copyOf(marked));
   }
@@ -85,24 +89,21 @@ final class PromptCache {
     return List.copyOf(copy);
   }
 
-  private static void markLastMessages(List<MessageEntry> messages, CacheControl breakpoint) {
-    if (messages.isEmpty()) {
-      return;
-    }
-    var last = messages.size() - 1;
-    mark(messages, last, breakpoint);
-    if (messages.size() >= 2) {
-      mark(messages, last - 1, breakpoint);
+  private static void markLastMessages(List<Entry> messages, CacheControl breakpoint) {
+    for (var i = Math.max(0, messages.size() - MARKED_MESSAGES); i < messages.size(); i++) {
+      mark(messages, i, breakpoint);
     }
   }
 
   /**
    * Puts the breakpoint on the last block of the message at {@code index}, first turning a string
    * message into one text block, since {@code cache_control} needs a block. An empty message is
-   * left alone: an empty cache block is never synthesized.
+   * left alone: an empty cache block is never synthesized. The message is one built for this
+   * request, never an encoded one, which a request holds only before its last {@link
+   * #MARKED_MESSAGES}.
    */
-  private static void mark(List<MessageEntry> messages, int index, CacheControl breakpoint) {
-    var entry = messages.get(index);
+  private static void mark(List<Entry> messages, int index, CacheControl breakpoint) {
+    var entry = (MessageEntry) messages.get(index);
     if (entry.content() instanceof String text) {
       if (!text.isEmpty()) {
         var block = ContentBlock.text(text).withCacheControl(breakpoint);

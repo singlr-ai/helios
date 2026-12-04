@@ -3,6 +3,7 @@
 package com.standardapplied.helios.anthropic;
 
 import static com.standardapplied.helios.anthropic.AnthropicFixture.INTERLEAVED_THINKING_SSE;
+import static com.standardapplied.helios.anthropic.AnthropicFixture.built;
 import static com.standardapplied.helios.anthropic.AnthropicFixture.drainSseFixture;
 import static com.standardapplied.helios.anthropic.AnthropicFixture.requests;
 import static com.standardapplied.helios.anthropic.AnthropicFixture.underCurrentPrompt;
@@ -238,7 +239,7 @@ class AnthropicMessagesTest {
                 null)
             .body();
 
-    var assistant = (List<Map<String, Object>>) request.messages().get(1).content();
+    var assistant = (List<Map<String, Object>>) built(request.messages().get(1)).content();
     assertEquals(
         List.of("thinking", "tool_use", "thinking", "tool_use"),
         assistant.stream().map(block -> block.get("type")).toList(),
@@ -280,6 +281,7 @@ class AnthropicMessagesTest {
 
     var assistants =
         requests.build(messages, List.of(), null).body().messages().stream()
+            .map(AnthropicFixture::built)
             .filter(entry -> "assistant".equals(entry.role()))
             .toList();
 
@@ -389,6 +391,7 @@ class AnthropicMessagesTest {
     }
     messages.add(Message.user("Last."));
     return requests.build(messages, List.of(), null).body().messages().stream()
+        .map(AnthropicFixture::built)
         .filter(entry -> "assistant".equals(entry.role()))
         .map(entry -> types(entry.content()).contains("thinking"))
         .toList();

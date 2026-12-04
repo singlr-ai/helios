@@ -7,6 +7,7 @@ import com.standardapplied.helios.core.model.CancellationToken;
 import com.standardapplied.helios.core.model.CloseableIterator;
 import com.standardapplied.helios.core.model.FinishReason;
 import com.standardapplied.helios.core.model.Message;
+import com.standardapplied.helios.core.model.MessageEncodings;
 import com.standardapplied.helios.core.model.Model;
 import com.standardapplied.helios.core.model.ModelChunk;
 import com.standardapplied.helios.core.model.Response;
@@ -39,8 +40,10 @@ import java.util.logging.Logger;
  * closes the stream. Each attempt's span ({@link StepSpans#modelAttempt}) is current while the
  * stream is opened and on the reader thread; a thread that closes the stream runs in the context
  * current where it was started. When the session has an {@link OutputSchema}, every call goes
- * through {@link Model#chatStream(List, List, OutputSchema)} so the schema rides the provider's
- * native channel; it is dormant on tool-calling turns and activates on text-output turns.
+ * through {@link Model#chatStream(List, List, OutputSchema, MessageEncodings)} so the schema rides
+ * the provider's native channel; it is dormant on tool-calling turns and activates on text-output
+ * turns. Every call carries the history's {@link MessageEncodings}, so the model may reuse the
+ * encoding of a message it sent on an earlier call.
  */
 final class ModelCall {
 
@@ -160,10 +163,11 @@ final class ModelCall {
     CloseableIterator<ModelChunk> stream;
     try {
       var history = state.history().snapshot();
+      var encodings = state.history().encodings();
       stream =
           outputSchema != null
-              ? model.chatStream(history, tools, outputSchema)
-              : model.chatStream(history, tools);
+              ? model.chatStream(history, tools, outputSchema, encodings)
+              : model.chatStream(history, tools, encodings);
     } catch (Throwable t) {
       reader.end(t);
       return reader.outcome();

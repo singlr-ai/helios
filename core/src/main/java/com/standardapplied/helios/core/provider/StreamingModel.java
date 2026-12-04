@@ -7,6 +7,7 @@ import com.standardapplied.helios.core.common.Strings;
 import com.standardapplied.helios.core.model.ChunkDrain;
 import com.standardapplied.helios.core.model.CloseableIterator;
 import com.standardapplied.helios.core.model.Message;
+import com.standardapplied.helios.core.model.MessageEncodings;
 import com.standardapplied.helios.core.model.Model;
 import com.standardapplied.helios.core.model.ModelChunk;
 import com.standardapplied.helios.core.model.ModelConfig;
@@ -98,7 +99,7 @@ public final class StreamingModel<R> implements Model {
   public <T> Response<T> chat(
       List<Message> messages, List<Tool> tools, OutputSchema<T> outputSchema) {
     var request = requests.build(messages, tools, outputSchema.schema().toMap());
-    try (var stream = new ChunkStream(exchange.stream(request), failures, response -> {})) {
+    try (var stream = textStream(request)) {
       return structured(ChunkDrain.drain(stream), outputSchema);
     }
   }
@@ -110,14 +111,39 @@ public final class StreamingModel<R> implements Model {
 
   @Override
   public CloseableIterator<ModelChunk> chatStream(List<Message> messages, List<Tool> tools) {
-    var request = requests.build(messages, tools, null);
-    return new ChunkStream(exchange.stream(request), failures, response -> {});
+    return textStream(requests.build(messages, tools, null));
+  }
+
+  @Override
+  public CloseableIterator<ModelChunk> chatStream(
+      List<Message> messages, List<Tool> tools, MessageEncodings encodings) {
+    Objects.requireNonNull(encodings, "encodings must not be null");
+    return textStream(requests.build(messages, tools, null, encodings));
   }
 
   @Override
   public CloseableIterator<ModelChunk> chatStream(
       List<Message> messages, List<Tool> tools, OutputSchema<?> outputSchema) {
-    var request = requests.build(messages, tools, outputSchema.schema().toMap());
+    return schemaStream(
+        requests.build(messages, tools, outputSchema.schema().toMap()), outputSchema);
+  }
+
+  @Override
+  public CloseableIterator<ModelChunk> chatStream(
+      List<Message> messages,
+      List<Tool> tools,
+      OutputSchema<?> outputSchema,
+      MessageEncodings encodings) {
+    Objects.requireNonNull(encodings, "encodings must not be null");
+    return schemaStream(
+        requests.build(messages, tools, outputSchema.schema().toMap(), encodings), outputSchema);
+  }
+
+  private CloseableIterator<ModelChunk> textStream(R request) {
+    return new ChunkStream(exchange.stream(request), failures, response -> {});
+  }
+
+  private CloseableIterator<ModelChunk> schemaStream(R request, OutputSchema<?> outputSchema) {
     return new ChunkStream(
         exchange.stream(request), failures, response -> structured.of(response, outputSchema));
   }

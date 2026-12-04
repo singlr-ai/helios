@@ -357,7 +357,7 @@ class AnthropicWebToolsTest {
     assertEquals(4 + 3, response.usage().outputTokens());
 
     var continuation = openedRequests.get(1);
-    var echoed = continuation.messages().getLast();
+    var echoed = AnthropicFixture.built(continuation.messages().getLast());
     assertEquals("assistant", echoed.role());
     assertInstanceOf(List.class, echoed.content(), "continuation echoes the paused raw content");
 

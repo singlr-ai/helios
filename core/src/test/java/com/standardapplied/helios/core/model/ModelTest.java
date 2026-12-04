@@ -107,6 +107,53 @@ class ModelTest {
   }
 
   @Test
+  void theEncodingsOverloadsIgnoreTheEncodingsByDefault() {
+    var stream = CloseableIterator.of(List.<ModelChunk>of(stop()).iterator());
+    var structured = CloseableIterator.of(List.<ModelChunk>of(stop()).iterator());
+    var model =
+        new Model() {
+          @Override
+          public CloseableIterator<ModelChunk> chatStream(
+              List<Message> messages, List<Tool> tools) {
+            return stream;
+          }
+
+          @Override
+          public CloseableIterator<ModelChunk> chatStream(
+              List<Message> messages, List<Tool> tools, OutputSchema<?> outputSchema) {
+            return structured;
+          }
+
+          @Override
+          public String id() {
+            return "test";
+          }
+
+          @Override
+          public String provider() {
+            return "test";
+          }
+        };
+    var schema = OutputSchema.of(Answer.class);
+    var encodings = new MessageEncodings();
+
+    assertSame(stream, model.chatStream(List.of(), List.of(), encodings));
+    assertSame(structured, model.chatStream(List.of(), List.of(), schema, encodings));
+  }
+
+  @Test
+  void theEncodingsOverloadsRejectNullEncodings() {
+    var model = streaming();
+    var schema = OutputSchema.of(Answer.class);
+
+    assertThrows(
+        NullPointerException.class,
+        () -> model.chatStream(List.of(), List.of(), (MessageEncodings) null));
+    assertThrows(
+        NullPointerException.class, () -> model.chatStream(List.of(), List.of(), schema, null));
+  }
+
+  @Test
   void identityDefaultsAndCloseAreSafe() {
     try (var model = streaming()) {
       assertEquals(0, model.contextWindow());

@@ -10,6 +10,7 @@ import com.standardapplied.helios.gemini.api.GeminiJson;
 import com.standardapplied.helios.gemini.api.InteractionRequest;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
+import java.nio.charset.StandardCharsets;
 import java.util.Map;
 
 /** Opens an Interactions API request's response as a stream of events. */
@@ -46,7 +47,8 @@ final class GeminiStreams {
         Strings.isBlank(config.apiKey())
             ? Map.<String, String>of()
             : Map.of("x-goog-api-key", config.apiKey());
-    return JsonPost.to(endpoint.interactions(), config, headers, jsonBody);
+    return JsonPost.to(
+        endpoint.interactions(), config, headers, jsonBody.getBytes(StandardCharsets.UTF_8));
   }
 
   private static String serialize(InteractionRequest request) {

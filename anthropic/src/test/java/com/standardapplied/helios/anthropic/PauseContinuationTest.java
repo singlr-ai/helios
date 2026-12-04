@@ -2,6 +2,7 @@
 
 package com.standardapplied.helios.anthropic;
 
+import static com.standardapplied.helios.anthropic.AnthropicFixture.built;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
@@ -314,7 +315,7 @@ class PauseContinuationTest {
     assertEquals(request.promptStamp(), sent.get(1).promptStamp());
     var resent = sent.get(1).body().messages();
     assertEquals(request.body().messages(), resent.subList(0, resent.size() - 1));
-    assertEquals("assistant", resent.getLast().role());
+    assertEquals("assistant", built(resent.getLast()).role());
   }
 
   @Test

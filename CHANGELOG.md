@@ -4,6 +4,33 @@ All notable changes to Helios are documented here. Versions follow [SemVer](http
 
 ## Unreleased
 
+### Added
+
+- `core.model.MessageEncodings`: the encoded form of one conversation's messages, kept between
+  model calls by the conversation's owner so a model encodes a message it sent before once rather
+  than on every call. Its bytes are reused only while the messages they were encoded from are equal
+  to the ones at that position, compared with a copy taken when they were encoded, so a message
+  changed in place is encoded again. `Model.chatStream(messages, tools, encodings)` and
+  `chatStream(messages, tools, outputSchema, encodings)` carry it; their defaults ignore it, and
+  `RequestFactory.build(..., encodings)` likewise.
+
+### Changed
+
+- A session passes its history's `MessageEncodings` with every model call. The Anthropic provider
+  reuses the encoded form of every message before the last two (those carry the prompt-cache
+  breakpoints and are built each call), so a long conversation is no longer re-encoded on every
+  turn; the request reads the same, its `messages` field now written last. On the framework
+  benchmark's soak this cuts CPU per session by 17%, allocation by 35% and GC pause by 20%.
+- A cloaked model passes the encodings on with the cloaked messages, so a cloaked conversation,
+  whose growing history cloaks to equal messages, reuses them too.
+
+### Breaking
+
+- `anthropic.api.MessagesRequest.messages()` is a `List<Entry>`: a `MessageEntry` built for the
+  request, or an `EncodedEntry` holding a message's JSON. `withMessages` and `continuationWith`
+  take a `List<? extends Entry>`, and `withoutMessages()` gives the request without them.
+- `core.provider.JsonPost.to` and `toBaseUrl` take the body as UTF-8 bytes.
+
 ## [3.2.0] — 2026-12-02 — Cloak: reversible PII and PHI cloaking, GLiNER detectors, ONNX Runtime 1.32.0, killed-command secret trimming
 
 ### Added

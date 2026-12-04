@@ -14,9 +14,10 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * A conversation in the Messages API's shape: system messages the system prompt, each user and
- * assistant turn one entry, and each run of tool results one user entry. An assistant turn before
- * the point {@link ReasoningReplay} names goes without its reasoning.
+ * Messages in the Messages API's shape: system messages as the system prompt, a user turn with its
+ * attachments, and an assistant turn with its reasoning, text and tool calls, or verbatim; an
+ * assistant turn before the point {@link ReasoningReplay} names goes without its reasoning. {@link
+ * WireMessages} puts a conversation's turns in order.
  */
 final class AnthropicMessages {
 
@@ -33,28 +34,6 @@ final class AnthropicMessages {
   /** {@code systemTexts} joined into one system prompt, or {@code null} when there are none. */
   static String joined(List<String> systemTexts) {
     return systemTexts.isEmpty() ? null : String.join("\n\n", systemTexts);
-  }
-
-  /**
-   * The wire messages of {@code messages}, their system messages left out; an assistant turn
-   * replays its reasoning only from index {@code reasoningFrom} on.
-   */
-  static List<MessageEntry> entries(List<Message> messages, int reasoningFrom) {
-    var entries = new ArrayList<MessageEntry>();
-    for (var i = 0; i < messages.size(); i++) {
-      var message = messages.get(i);
-      switch (message.role()) {
-        case SYSTEM -> {}
-        case USER -> entries.add(user(message));
-        case ASSISTANT -> entries.add(assistant(message, i >= reasoningFrom));
-        case TOOL -> {
-          var results = toolResultsFrom(messages, i);
-          entries.add(MessageEntry.user(results));
-          i += results.size() - 1;
-        }
-      }
-    }
-    return List.copyOf(entries);
   }
 
   /** {@code additional} appended to {@code existing} as a new paragraph. */
@@ -121,16 +100,8 @@ final class AnthropicMessages {
     }
   }
 
-  private static List<ContentBlock> toolResultsFrom(List<Message> messages, int first) {
-    var results = new ArrayList<ContentBlock>();
-    for (var i = first; i < messages.size() && messages.get(i).role() == Role.TOOL; i++) {
-      var result = messages.get(i);
-      results.add(ContentBlock.toolResult(result.toolCallId(), result.content()));
-    }
-    return results;
-  }
-
-  private static MessageEntry user(Message message) {
+  /** A user turn on the wire: its text, after its attachments when it has any. */
+  static MessageEntry user(Message message) {
     if (message.hasFileReferences()) {
       throw new IllegalArgumentException(
           "Anthropic does not support URI file references through this message API");

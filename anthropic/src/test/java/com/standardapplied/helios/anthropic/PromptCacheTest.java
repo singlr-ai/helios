@@ -3,6 +3,7 @@
 package com.standardapplied.helios.anthropic;
 
 import static com.standardapplied.helios.anthropic.AnthropicFixture.INTERLEAVED_THINKING_SSE;
+import static com.standardapplied.helios.anthropic.AnthropicFixture.built;
 import static com.standardapplied.helios.anthropic.AnthropicFixture.drainSseFixture;
 import static com.standardapplied.helios.anthropic.AnthropicFixture.model;
 import static com.standardapplied.helios.anthropic.AnthropicFixture.requests;
@@ -44,7 +45,7 @@ class PromptCacheTest {
     // System emits the legacy plain-string shape — no cache_control, no array wrapping.
     assertEquals("Be helpful", request.system());
     // Last message stays as a String — caching annotation requires the array shape.
-    assertEquals("Hi", request.messages().getFirst().content());
+    assertEquals("Hi", built(request.messages().getFirst()).content());
     assertNull(
         SentCacheControl.onSystemPrompt(
             at -> model(AnthropicModelId.CLAUDE_SONNET_5_5, at, CachePolicy.disabled())));
@@ -210,7 +211,7 @@ class PromptCacheTest {
     var requests = requests(AnthropicModelId.CLAUDE_SONNET_5_5, config);
     var request = requests.build(List.of(Message.user("Latest turn")), List.of(), null).body();
 
-    var last = request.messages().getLast();
+    var last = built(request.messages().getLast());
     @SuppressWarnings("unchecked")
     var blocks = (List<ContentBlock>) last.content();
     assertEquals(1, blocks.size());
@@ -233,7 +234,7 @@ class PromptCacheTest {
     var request = requests.build(List.of(msg), List.of(), null).body();
 
     @SuppressWarnings("unchecked")
-    var blocks = (List<ContentBlock>) request.messages().getFirst().content();
+    var blocks = (List<ContentBlock>) built(request.messages().getFirst()).content();
     assertEquals(2, blocks.size());
     assertNull(blocks.get(0).cacheControl(), "non-tail block must not carry cache_control");
     assertNotNull(blocks.get(1).cacheControl(), "tail block must carry cache_control");
@@ -258,17 +259,17 @@ class PromptCacheTest {
 
     assertEquals(3, request.messages().size());
     // First user (anchor of conversation) — plain string, no annotation.
-    assertEquals("hello", request.messages().get(0).content());
+    assertEquals("hello", built(request.messages().get(0)).content());
     // Penultimate (assistant) — promoted to block list with cache_control on the tail block.
     @SuppressWarnings("unchecked")
-    var penultimateBlocks = (List<ContentBlock>) request.messages().get(1).content();
+    var penultimateBlocks = (List<ContentBlock>) built(request.messages().get(1)).content();
     assertEquals(1, penultimateBlocks.size());
     assertNotNull(
         penultimateBlocks.getFirst().cacheControl(),
         "rolling lookback requires the penultimate message to carry a cache breakpoint");
     // Last user — promoted to block list with cache_control on the tail block.
     @SuppressWarnings("unchecked")
-    var lastBlocks = (List<ContentBlock>) request.messages().get(2).content();
+    var lastBlocks = (List<ContentBlock>) built(request.messages().get(2)).content();
     assertEquals(1, lastBlocks.size());
     assertNotNull(lastBlocks.getFirst().cacheControl());
   }
@@ -283,7 +284,7 @@ class PromptCacheTest {
 
     assertEquals(1, request.messages().size());
     @SuppressWarnings("unchecked")
-    var blocks = (List<ContentBlock>) request.messages().getFirst().content();
+    var blocks = (List<ContentBlock>) built(request.messages().getFirst()).content();
     assertNotNull(blocks.getFirst().cacheControl());
   }
 
@@ -299,11 +300,11 @@ class PromptCacheTest {
             .body();
 
     @SuppressWarnings("unchecked")
-    var penultimate = (List<ContentBlock>) request.messages().get(0).content();
+    var penultimate = (List<ContentBlock>) built(request.messages().get(0)).content();
     @SuppressWarnings("unchecked")
-    var last = (List<ContentBlock>) request.messages().get(1).content();
-    assertEquals("user", request.messages().get(0).role());
-    assertEquals("assistant", request.messages().get(1).role());
+    var last = (List<ContentBlock>) built(request.messages().get(1)).content();
+    assertEquals("user", built(request.messages().get(0)).role());
+    assertEquals("assistant", built(request.messages().get(1)).role());
     assertNotNull(penultimate.getFirst().cacheControl());
     assertNotNull(last.getFirst().cacheControl());
   }
@@ -318,7 +319,7 @@ class PromptCacheTest {
     var request =
         requests.build(List.of(Message.system("S"), Message.user("")), List.of(), null).body();
     // Last message stays as an empty string — no promotion to an empty block.
-    assertEquals("", request.messages().getFirst().content());
+    assertEquals("", built(request.messages().getFirst()).content());
     // System still cached.
     @SuppressWarnings("unchecked")
     var systemBlocks =
@@ -359,10 +360,10 @@ class PromptCacheTest {
     if (request.tools().getLast().cacheControl() != null) breakpointCount++;
     @SuppressWarnings("unchecked")
     var penultimateBlocks =
-        (List<ContentBlock>) request.messages().get(request.messages().size() - 2).content();
+        (List<ContentBlock>) built(request.messages().get(request.messages().size() - 2)).content();
     if (penultimateBlocks.getLast().cacheControl() != null) breakpointCount++;
     @SuppressWarnings("unchecked")
-    var lastBlocks = (List<ContentBlock>) request.messages().getLast().content();
+    var lastBlocks = (List<ContentBlock>) built(request.messages().getLast()).content();
     if (lastBlocks.getLast().cacheControl() != null) breakpointCount++;
 
     assertEquals(
@@ -435,6 +436,7 @@ class PromptCacheTest {
         systemBlocks.stream().filter(b -> b.cacheControl() != null).count()
             + request.tools().stream().filter(t -> t.cacheControl() != null).count()
             + request.messages().stream()
+                .map(AnthropicFixture::built)
                 .filter(m -> m.content() instanceof List<?>)
                 .flatMap(m -> ((List<?>) m.content()).stream())
                 .filter(b -> ((ContentBlock) b).cacheControl() != null)
@@ -508,7 +510,7 @@ class PromptCacheTest {
     if (systemBlocks.getLast().cacheControl() != null) breakpointCount++;
     if (request.tools().getLast().cacheControl() != null) breakpointCount++;
     @SuppressWarnings("unchecked")
-    var lastBlocks = (List<ContentBlock>) request.messages().getLast().content();
+    var lastBlocks = (List<ContentBlock>) built(request.messages().getLast()).content();
     if (lastBlocks.getLast().cacheControl() != null) breakpointCount++;
 
     assertEquals(
@@ -536,7 +538,7 @@ class PromptCacheTest {
                 null)
             .body();
 
-    var assistant = (List<Map<String, Object>>) request.messages().get(1).content();
+    var assistant = (List<Map<String, Object>>) built(request.messages().get(1)).content();
     assertNotNull(
         assistant.getLast().get("cache_control"),
         "the penultimate-message breakpoint keeps the rolling cache prefix alive");
@@ -570,7 +572,7 @@ class PromptCacheTest {
                 null)
             .body();
 
-    var blocks = (List<Map<String, Object>>) request.messages().get(1).content();
+    var blocks = (List<Map<String, Object>>) built(request.messages().get(1)).content();
     assertEquals(
         List.of(
             Map.of("type", "redacted_thinking", "data", "ENC"),
@@ -591,6 +593,6 @@ class PromptCacheTest {
             .build(List.of(Message.user("go"), assistant, Message.user("more")), List.of(), null)
             .body();
 
-    assertEquals(List.of("not-a-block"), request.messages().get(1).content());
+    assertEquals(List.of("not-a-block"), built(request.messages().get(1)).content());
   }
 }

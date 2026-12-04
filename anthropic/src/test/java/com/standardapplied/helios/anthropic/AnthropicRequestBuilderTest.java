@@ -2,6 +2,7 @@
 
 package com.standardapplied.helios.anthropic;
 
+import static com.standardapplied.helios.anthropic.AnthropicFixture.built;
 import static com.standardapplied.helios.anthropic.AnthropicFixture.model;
 import static com.standardapplied.helios.anthropic.AnthropicFixture.requests;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -34,7 +35,7 @@ class AnthropicRequestBuilderTest {
 
     var request = requests.build(List.of(userMessage), List.of(), null).body();
 
-    var entry = request.messages().getFirst();
+    var entry = built(request.messages().getFirst());
     assertEquals("user", entry.role());
     @SuppressWarnings("unchecked")
     var blocks = (List<ContentBlock>) entry.content();
@@ -61,7 +62,7 @@ class AnthropicRequestBuilderTest {
     var request = requests.build(List.of(userMessage), List.of(), null).body();
 
     @SuppressWarnings("unchecked")
-    var blocks = (List<ContentBlock>) request.messages().getFirst().content();
+    var blocks = (List<ContentBlock>) built(request.messages().getFirst()).content();
     assertEquals("document", blocks.get(0).type());
     assertEquals("application/pdf", blocks.get(0).source().mediaType());
   }
@@ -76,7 +77,7 @@ class AnthropicRequestBuilderTest {
     var request = requests.build(List.of(userMessage), List.of(), null).body();
 
     @SuppressWarnings("unchecked")
-    var blocks = (List<ContentBlock>) request.messages().getFirst().content();
+    var blocks = (List<ContentBlock>) built(request.messages().getFirst()).content();
     assertEquals(1, blocks.size());
     assertEquals("text", blocks.get(0).type());
     assertTrue(blocks.get(0).text().contains("[attachment text/csv]"), blocks.get(0).text());
@@ -116,7 +117,7 @@ class AnthropicRequestBuilderTest {
     assertEquals(1, system.size());
     assertEquals("You are helpful", ((SystemContent) system.getFirst()).text());
     assertEquals(1, request.messages().size());
-    assertEquals("user", request.messages().getFirst().role());
+    assertEquals("user", built(request.messages().getFirst()).role());
   }
 
   @Test
@@ -138,12 +139,12 @@ class AnthropicRequestBuilderTest {
     var request = requests.build(messages, List.of(), null).body();
 
     assertEquals(3, request.messages().size());
-    assertEquals("user", request.messages().get(0).role());
-    assertEquals("assistant", request.messages().get(1).role());
-    assertEquals("user", request.messages().get(2).role());
+    assertEquals("user", built(request.messages().get(0)).role());
+    assertEquals("assistant", built(request.messages().get(1)).role());
+    assertEquals("user", built(request.messages().get(2)).role());
 
     @SuppressWarnings("unchecked")
-    var toolResults = (List<ContentBlock>) request.messages().get(2).content();
+    var toolResults = (List<ContentBlock>) built(request.messages().get(2)).content();
     assertEquals(2, toolResults.size());
     assertEquals("tool_result", toolResults.get(0).type());
     assertEquals("call_1", toolResults.get(0).toolUseId());
