@@ -13,6 +13,8 @@ All notable changes to Helios are documented here. Versions follow [SemVer](http
   changed in place is encoded again. `Model.chatStream(messages, tools, encodings)` and
   `chatStream(messages, tools, outputSchema, encodings)` carry it; their defaults ignore it, and
   `RequestFactory.build(..., encodings)` likewise.
+- `core.provider.JsonBody`: a request body put together from parts already encoded, an object's
+  fields then one array field, written once into an array of the exact length.
 
 ### Changed
 
@@ -21,6 +23,10 @@ All notable changes to Helios are documented here. Versions follow [SemVer](http
   breakpoints and are built each call), so a long conversation is no longer re-encoded on every
   turn; the request reads the same, its `messages` field now written last. On the framework
   benchmark's soak this cuts CPU per session by 17%, allocation by 35% and GC pause by 20%.
+- The OpenAI provider reuses the encoded input items of every message the same way; OpenAI has no
+  cache breakpoints, so every message is reused. Encoding the framework benchmark's long
+  conversation (25 calls, 2.1 MB of JSON) takes 0.16 ms instead of 2.13 ms. The request's `input`
+  field is now written last.
 - A cloaked model passes the encodings on with the cloaked messages, so a cloaked conversation,
   whose growing history cloaks to equal messages, reuses them too.
 
@@ -29,6 +35,9 @@ All notable changes to Helios are documented here. Versions follow [SemVer](http
 - `anthropic.api.MessagesRequest.messages()` is a `List<Entry>`: a `MessageEntry` built for the
   request, or an `EncodedEntry` holding a message's JSON. `withMessages` and `continuationWith`
   take a `List<? extends Entry>`, and `withoutMessages()` gives the request without them.
+- `openai.api.ResponsesRequest.input()` is a `List<Input>`: an `InputItem` built for the request,
+  or an `EncodedItems` holding one message's items as JSON. `withInput` takes a
+  `List<? extends Input>`, and `withoutInput()` gives the request without it.
 - `core.provider.JsonPost.to` and `toBaseUrl` take the body as UTF-8 bytes.
 
 ## [3.2.0] — 2026-12-02 — Cloak: reversible PII and PHI cloaking, GLiNER detectors, ONNX Runtime 1.32.0, killed-command secret trimming

@@ -17,6 +17,7 @@ import com.standardapplied.helios.core.test.BoundedErrorBodyContract;
 import com.standardapplied.helios.openai.api.InputItem;
 import com.standardapplied.helios.openai.api.ResponsesRequest;
 import java.net.URI;
+import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -124,7 +125,7 @@ class OpenAIModelTest extends BoundedErrorBodyContract {
             .withStream(true)
             .build();
 
-    var json = streams.serialize(request);
+    var json = new String(RequestJson.of(request), StandardCharsets.UTF_8);
 
     assertNotNull(json);
     assertTrue(json.contains("\"model\":\"gpt-4o\""));
@@ -136,7 +137,8 @@ class OpenAIModelTest extends BoundedErrorBodyContract {
     var config = ModelConfig.newBuilder().withApiKey("sk-test-key").build();
     var streams = streams(config);
 
-    var httpRequest = streams.httpRequest("{\"model\":\"gpt-4o\"}");
+    var httpRequest =
+        streams.httpRequest("{\"model\":\"gpt-4o\"}".getBytes(StandardCharsets.UTF_8));
 
     assertEquals("POST", httpRequest.method());
     assertEquals(URI.create("https://api.openai.com/v1/responses"), httpRequest.uri());
@@ -148,7 +150,8 @@ class OpenAIModelTest extends BoundedErrorBodyContract {
     var config = ModelConfig.newBuilder().withApiKey("sk-test-key").build();
     var streams = streams(config);
 
-    var httpRequest = streams.httpRequest("{\"model\":\"gpt-4o\"}");
+    var httpRequest =
+        streams.httpRequest("{\"model\":\"gpt-4o\"}".getBytes(StandardCharsets.UTF_8));
 
     assertTrue(httpRequest.timeout().isPresent());
     assertEquals(Duration.ofSeconds(60), httpRequest.timeout().get());
@@ -163,7 +166,8 @@ class OpenAIModelTest extends BoundedErrorBodyContract {
             .build();
     var streams = streams(config);
 
-    var httpRequest = streams.httpRequest("{\"model\":\"gpt-4o\"}");
+    var httpRequest =
+        streams.httpRequest("{\"model\":\"gpt-4o\"}".getBytes(StandardCharsets.UTF_8));
 
     assertTrue(httpRequest.timeout().isPresent());
     assertEquals(Duration.ofSeconds(30), httpRequest.timeout().get());
@@ -177,7 +181,8 @@ class OpenAIModelTest extends BoundedErrorBodyContract {
         ModelConfig.newBuilder().withApiKey("sk-test-key").withResponseTimeout(null).build();
     var streams = streams(config);
 
-    var httpRequest = streams.httpRequest("{\"model\":\"gpt-4o\"}");
+    var httpRequest =
+        streams.httpRequest("{\"model\":\"gpt-4o\"}".getBytes(StandardCharsets.UTF_8));
 
     assertTrue(httpRequest.timeout().isEmpty());
   }
@@ -186,7 +191,7 @@ class OpenAIModelTest extends BoundedErrorBodyContract {
   void buildHttpRequestSendsDefaultAuthorizationHeader() {
     var config = ModelConfig.newBuilder().withApiKey("sk-test-key").build();
     var streams = streams(config);
-    var httpRequest = streams.httpRequest("{}");
+    var httpRequest = streams.httpRequest("{}".getBytes(StandardCharsets.UTF_8));
     assertEquals(
         "Bearer sk-test-key", httpRequest.headers().firstValue("Authorization").orElseThrow());
   }
@@ -199,7 +204,7 @@ class OpenAIModelTest extends BoundedErrorBodyContract {
             .withBaseUrl("https://my-llm-proxy.example/v1/responses")
             .build();
     var streams = streams(config);
-    var httpRequest = streams.httpRequest("{}");
+    var httpRequest = streams.httpRequest("{}".getBytes(StandardCharsets.UTF_8));
     assertEquals(URI.create("https://my-llm-proxy.example/v1/responses"), httpRequest.uri());
   }
 
@@ -212,7 +217,7 @@ class OpenAIModelTest extends BoundedErrorBodyContract {
             .withHeader("api-key", "azure-secret")
             .build();
     var streams = streams(config);
-    var httpRequest = streams.httpRequest("{}");
+    var httpRequest = streams.httpRequest("{}".getBytes(StandardCharsets.UTF_8));
     assertEquals(
         URI.create(
             "https://my-resource.openai.azure.com/openai/deployments/my-dep/responses?api-version=2024-08-01-preview"),
@@ -229,7 +234,7 @@ class OpenAIModelTest extends BoundedErrorBodyContract {
     try (var model = createModel(OpenAIModelId.GPT_6_LUNA, config)) {
       assertEquals(OpenAIModelId.GPT_6_LUNA.id(), model.id());
     }
-    var httpRequest = streams(config).httpRequest("{}");
+    var httpRequest = streams(config).httpRequest("{}".getBytes(StandardCharsets.UTF_8));
     assertTrue(httpRequest.headers().firstValue("Authorization").isEmpty());
   }
 
@@ -245,7 +250,7 @@ class OpenAIModelTest extends BoundedErrorBodyContract {
     var config =
         ModelConfig.newBuilder().withApiKey("sk-test-key").withHeader("x-trace-id", "abc").build();
     var streams = streams(config);
-    var httpRequest = streams.httpRequest("{}");
+    var httpRequest = streams.httpRequest("{}".getBytes(StandardCharsets.UTF_8));
     assertEquals("abc", httpRequest.headers().firstValue("x-trace-id").orElseThrow());
     assertEquals(
         "Bearer sk-test-key", httpRequest.headers().firstValue("Authorization").orElseThrow());

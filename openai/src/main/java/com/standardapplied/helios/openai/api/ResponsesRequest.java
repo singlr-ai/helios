@@ -7,13 +7,20 @@ package com.standardapplied.helios.openai.api;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import java.nio.charset.StandardCharsets;
+import java.util.Collections;
 import java.util.List;
+import tools.jackson.core.JsonGenerator;
+import tools.jackson.databind.JacksonSerializable;
+import tools.jackson.databind.SerializationContext;
+import tools.jackson.databind.jsontype.TypeSerializer;
 
 /**
  * Request body for the OpenAI Responses API ({@code POST /v1/responses}).
  *
  * @param model the model identifier
- * @param input array of input items (messages, function_call round-trips, function_call_output)
+ * @param input array of input items (messages, function_call round-trips, function_call_output),
+ *     each built or already encoded
  * @param instructions system instructions (top-level, not in input array)
  * @param stream whether to stream the response
  * @param tools available tool definitions
@@ -31,7 +38,7 @@ import java.util.List;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public record ResponsesRequest(
     String model,
-    List<InputItem> input,
+    List<Input> input,
     String instructions,
     Boolean stream,
     List<ToolDefinition> tools,
@@ -46,6 +53,51 @@ public record ResponsesRequest(
 
   public static Builder newBuilder() {
     return new Builder();
+  }
+
+  /**
+   * This request without its input, every other field shared.
+   *
+   * @return a copy with {@code input} null
+   */
+  public ResponsesRequest withoutInput() {
+    return new ResponsesRequest(
+        model,
+        null,
+        instructions,
+        stream,
+        tools,
+        toolChoice,
+        temperature,
+        topP,
+        maxOutputTokens,
+        stop,
+        text,
+        reasoning,
+        promptCacheKey);
+  }
+
+  /** What the request's input holds: an item built here, or a message's items encoded already. */
+  public sealed interface Input permits InputItem, EncodedItems {}
+
+  /**
+   * The input items of one message, already encoded as their JSON separated by commas, which are
+   * sent as they are.
+   *
+   * @param json the items' JSON in UTF-8; shared, never changed
+   */
+  public record EncodedItems(byte[] json) implements Input, JacksonSerializable {
+
+    @Override
+    public void serialize(JsonGenerator generator, SerializationContext context) {
+      generator.writeRawValue(new String(json, StandardCharsets.UTF_8));
+    }
+
+    @Override
+    public void serializeWithType(
+        JsonGenerator generator, SerializationContext context, TypeSerializer typeSerializer) {
+      serialize(generator, context);
+    }
   }
 
   /**
@@ -70,7 +122,7 @@ public record ResponsesRequest(
 
   public static class Builder {
     private String model;
-    private List<InputItem> input;
+    private List<Input> input;
     private String instructions;
     private Boolean stream;
     private List<ToolDefinition> tools;
@@ -90,8 +142,8 @@ public record ResponsesRequest(
       return this;
     }
 
-    public Builder withInput(List<InputItem> input) {
-      this.input = input;
+    public Builder withInput(List<? extends Input> input) {
+      this.input = input == null ? null : Collections.unmodifiableList(input);
       return this;
     }
 
