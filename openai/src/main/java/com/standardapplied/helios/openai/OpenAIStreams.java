@@ -10,6 +10,7 @@ import com.standardapplied.helios.openai.api.OpenAIJson;
 import com.standardapplied.helios.openai.api.ResponsesRequest;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
+import java.nio.charset.StandardCharsets;
 import java.util.Map;
 
 /** Opens a Responses API request's response as a stream of events. */
@@ -43,7 +44,8 @@ final class OpenAIStreams {
         Strings.isBlank(config.apiKey())
             ? Map.<String, String>of()
             : Map.of("Authorization", "Bearer " + config.apiKey());
-    return JsonPost.toBaseUrl(DEFAULT_BASE_URL, config, headers, jsonBody);
+    return JsonPost.toBaseUrl(
+        DEFAULT_BASE_URL, config, headers, jsonBody.getBytes(StandardCharsets.UTF_8));
   }
 
   /** {@code request} as JSON. */

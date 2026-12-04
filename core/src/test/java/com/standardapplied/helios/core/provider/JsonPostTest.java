@@ -34,7 +34,7 @@ class JsonPostTest {
             URI.create("https://api.example/v1/chat"),
             config,
             Map.of("x-api-key", "k"),
-            "{\"a\":1}");
+            bytes("{\"a\":1}"));
 
     assertEquals("POST", request.method());
     assertEquals(URI.create("https://api.example/v1/chat"), request.uri());
@@ -52,7 +52,7 @@ class JsonPostTest {
             URI.create("https://api.example"),
             ModelConfig.newBuilder().withApiKey("k").withResponseTimeout(null).build(),
             Map.of(),
-            "{}");
+            bytes("{}"));
 
     assertTrue(request.timeout().isEmpty());
   }
@@ -64,10 +64,14 @@ class JsonPostTest {
 
     assertEquals(
         URI.create("http://proxy.local/v1"),
-        JsonPost.toBaseUrl("https://api.example", configured, Map.of(), "{}").uri());
+        JsonPost.toBaseUrl("https://api.example", configured, Map.of(), bytes("{}")).uri());
     assertEquals(
         URI.create("https://api.example"),
-        JsonPost.toBaseUrl("https://api.example", unconfigured, Map.of(), "{}").uri());
+        JsonPost.toBaseUrl("https://api.example", unconfigured, Map.of(), bytes("{}")).uri());
+  }
+
+  private static byte[] bytes(String json) {
+    return json.getBytes(StandardCharsets.UTF_8);
   }
 
   private static String body(HttpRequest request) {

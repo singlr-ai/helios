@@ -122,7 +122,9 @@ class BlockingModelTest {
             .items();
 
     assertEquals(new ModelChunk.TextDelta("{\"answer\":\"42\"}"), chunks.getFirst());
-    assertThrows(NullPointerException.class, () -> model.chatStream(List.of(), List.of(), null));
+    assertThrows(
+        NullPointerException.class,
+        () -> model.chatStream(List.of(), List.of(), (OutputSchema<?>) null));
   }
 
   @Test

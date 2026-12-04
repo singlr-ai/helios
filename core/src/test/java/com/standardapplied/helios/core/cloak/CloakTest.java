@@ -10,6 +10,7 @@ import com.standardapplied.helios.core.model.CloseableIterator;
 import com.standardapplied.helios.core.model.FinishReason;
 import com.standardapplied.helios.core.model.InlineFile;
 import com.standardapplied.helios.core.model.Message;
+import com.standardapplied.helios.core.model.MessageEncodings;
 import com.standardapplied.helios.core.model.Model;
 import com.standardapplied.helios.core.model.ModelChunk;
 import com.standardapplied.helios.core.model.ModelChunk.MessageStop;
@@ -45,6 +46,7 @@ class CloakTest {
     private final List<ModelChunk> answer;
     final List<List<Message>> requests = new ArrayList<>();
     final List<OutputSchema<?>> schemas = new ArrayList<>();
+    final List<MessageEncodings> encodings = new ArrayList<>();
     int closes;
 
     Recording(ModelChunk... answer) {
@@ -62,6 +64,23 @@ class CloakTest {
         List<Message> messages, List<Tool> tools, OutputSchema<?> outputSchema) {
       schemas.add(outputSchema);
       return chatStream(messages, tools);
+    }
+
+    @Override
+    public CloseableIterator<ModelChunk> chatStream(
+        List<Message> messages, List<Tool> tools, MessageEncodings encodings) {
+      this.encodings.add(encodings);
+      return chatStream(messages, tools);
+    }
+
+    @Override
+    public CloseableIterator<ModelChunk> chatStream(
+        List<Message> messages,
+        List<Tool> tools,
+        OutputSchema<?> outputSchema,
+        MessageEncodings encodings) {
+      this.encodings.add(encodings);
+      return chatStream(messages, tools, outputSchema);
     }
 
     @Override
@@ -160,6 +179,50 @@ class CloakTest {
     assertEquals(List.of(new TextDelta("{\"who\":\"Ann \\\"A\\\" Lee\"}"), STOP), chunks);
     assertEquals(List.of(SCHEMA), model.schemas);
     assertEquals(List.of(List.of(Message.user("[NAME_1]"))), model.requests);
+  }
+
+  @Test
+  void theConversationsEncodingsReachTheWrappedModelWithTheCloakedMessages() {
+    var model = new Recording(new TextDelta("Hello [NAME_1]"), STOP);
+    var cloaked = cloak().wrap(model);
+    var encodings = new MessageEncodings();
+    var asked = Message.user("I am Bo");
+
+    var text = read(cloaked.chatStream(List.of(asked), List.of(), encodings));
+    var structured = read(cloaked.chatStream(List.of(asked), List.of(), SCHEMA, encodings));
+
+    assertEquals(List.of(new TextDelta("Hello Bo"), STOP), text);
+    assertEquals(List.of(new TextDelta("Hello Bo"), STOP), structured);
+    assertEquals(List.of(encodings, encodings), model.encodings);
+    assertEquals(List.of(SCHEMA), model.schemas);
+    assertEquals(List.of(Message.user("I am [NAME_1]")), model.requests.getFirst());
+  }
+
+  @Test
+  void aGrowingHistoryCloaksToEqualMessagesSoTheirEncodingsAreReused() {
+    var model = new Recording(new TextDelta("Noted."), STOP);
+    var cloaked = cloak().wrap(model);
+    var encodings = new MessageEncodings();
+    var first = List.of(Message.user("Ann \"A\" Lee wrote to Bo"));
+    var grown = List.of(first.getFirst(), Message.assistant("Noted."), Message.user("Bo again"));
+
+    read(cloaked.chatStream(first, List.of(), encodings));
+    read(cloaked.chatStream(grown, List.of(), encodings));
+
+    assertEquals(model.requests.getFirst(), model.requests.getLast().subList(0, 1));
+    assertEquals(Message.user("[NAME_2] again"), model.requests.getLast().getLast());
+  }
+
+  @Test
+  void theEncodingsOverloadsRejectNullEncodings() {
+    var cloaked = cloak().wrap(new Recording(STOP));
+    var messages = List.of(Message.user("Bo"));
+
+    assertThrows(
+        NullPointerException.class,
+        () -> cloaked.chatStream(messages, List.of(), (MessageEncodings) null));
+    assertThrows(
+        NullPointerException.class, () -> cloaked.chatStream(messages, List.of(), SCHEMA, null));
   }
 
   @Test

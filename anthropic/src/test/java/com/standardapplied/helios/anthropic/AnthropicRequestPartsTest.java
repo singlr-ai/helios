@@ -2,6 +2,7 @@
 
 package com.standardapplied.helios.anthropic;
 
+import static com.standardapplied.helios.anthropic.AnthropicFixture.built;
 import static com.standardapplied.helios.anthropic.AnthropicFixture.underCurrentPrompt;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
@@ -29,6 +30,7 @@ import com.standardapplied.helios.core.tool.ToolResult;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -102,7 +104,7 @@ class AnthropicRequestPartsTest {
             Map.of(),
             List.of(InlineFile.of(new byte[] {'x'}, "text/x-unknown")));
 
-    var entries = AnthropicMessages.entries(List.of(message), 0);
+    var entries = WireMessages.entries(List.of(message), 0);
 
     var blocks = (List<?>) entries.getFirst().content();
     assertEquals(1, blocks.size());
@@ -112,7 +114,7 @@ class AnthropicRequestPartsTest {
   @Test
   void aToolResultRunEndsAtTheNextNonToolMessage() {
     var entries =
-        AnthropicMessages.entries(
+        WireMessages.entries(
             List.of(
                 Message.tool("t1", "search", "one"),
                 Message.user("next"),
@@ -124,14 +126,14 @@ class AnthropicRequestPartsTest {
 
   @Test
   void aConversationsEntriesCannotBeChanged() {
-    var entries = AnthropicMessages.entries(List.of(Message.user("hi")), 0);
+    var entries = WireMessages.entries(List.of(Message.user("hi")), 0);
 
     assertThrows(UnsupportedOperationException.class, entries::removeFirst);
   }
 
   @Test
   void placingBreakpointsLeavesTheConversationUntouched() {
-    var entries = AnthropicMessages.entries(List.of(Message.user("hi"), Message.user("again")), 0);
+    var entries = WireMessages.entries(List.of(Message.user("hi"), Message.user("again")), 0);
     var request = MessagesRequest.newBuilder().withModel("m").withMaxTokens(1);
 
     PromptCache.apply(
@@ -142,7 +144,7 @@ class AnthropicRequestPartsTest {
         entries);
 
     assertEquals("again", entries.getLast().content());
-    var marked = (List<?>) request.build().messages().getLast().content();
+    var marked = (List<?>) built(request.build().messages().getLast()).content();
     assertEquals(CacheControl.ephemeral(), ((ContentBlock) marked.getFirst()).cacheControl());
   }
 
@@ -168,7 +170,7 @@ class AnthropicRequestPartsTest {
                 null)
             .body();
 
-    assertEquals(List.of(), request.messages().getLast().content());
+    assertEquals(List.of(), built(request.messages().getLast()).content());
   }
 
   @Test
@@ -344,7 +346,8 @@ class AnthropicRequestPartsTest {
 
   private static HttpRequest httpRequest(ModelConfig config) {
     try (var client = HttpClient.newHttpClient()) {
-      return new AnthropicStreams(config, client, List.of()).httpRequest("{}");
+      return new AnthropicStreams(config, client, List.of())
+          .httpRequest("{}".getBytes(StandardCharsets.UTF_8));
     }
   }
 }

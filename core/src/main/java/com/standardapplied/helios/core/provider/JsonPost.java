@@ -23,11 +23,11 @@ public final class JsonPost {
    * @param defaultUrl the provider's endpoint
    * @param config the model configuration
    * @param headers the provider's default headers, after the content type
-   * @param body the JSON body
+   * @param body the JSON body, encoded in UTF-8
    * @return the request
    */
   public static HttpRequest toBaseUrl(
-      String defaultUrl, ModelConfig config, Map<String, String> headers, String body) {
+      String defaultUrl, ModelConfig config, Map<String, String> headers, byte[] body) {
     return to(URI.create(config.effectiveBaseUrl(defaultUrl)), config, headers, body);
   }
 
@@ -37,16 +37,16 @@ public final class JsonPost {
    * @param endpoint where to send it
    * @param config the model configuration
    * @param headers the provider's default headers, after the content type
-   * @param body the JSON body
+   * @param body the JSON body, encoded in UTF-8
    * @return the request
    */
   public static HttpRequest to(
-      URI endpoint, ModelConfig config, Map<String, String> headers, String body) {
+      URI endpoint, ModelConfig config, Map<String, String> headers, byte[] body) {
     var defaults = new LinkedHashMap<String, String>();
     defaults.put("Content-Type", "application/json");
     defaults.putAll(headers);
     var request =
-        HttpRequest.newBuilder().uri(endpoint).POST(HttpRequest.BodyPublishers.ofString(body));
+        HttpRequest.newBuilder().uri(endpoint).POST(HttpRequest.BodyPublishers.ofByteArray(body));
     config.effectiveHeaders(defaults).forEach(request::header);
     if (config.responseTimeout() != null) {
       request.timeout(config.responseTimeout());

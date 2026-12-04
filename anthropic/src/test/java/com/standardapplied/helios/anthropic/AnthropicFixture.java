@@ -64,6 +64,11 @@ final class AnthropicFixture {
 
   private AnthropicFixture() {}
 
+  /** {@code entry} as the message entry it is in a request built without encodings. */
+  static MessagesRequest.MessageEntry built(MessagesRequest.Entry entry) {
+    return (MessagesRequest.MessageEntry) entry;
+  }
+
   static Model model(AnthropicModelId model, ModelConfig config) {
     return PROVIDER.create(model.id(), config);
   }

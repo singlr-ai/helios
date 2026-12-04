@@ -4,6 +4,7 @@ package com.standardapplied.helios.session.loop;
 
 import com.standardapplied.helios.core.context.TokenCounter;
 import com.standardapplied.helios.core.model.Message;
+import com.standardapplied.helios.core.model.MessageEncodings;
 import com.standardapplied.helios.core.model.Response.Usage;
 import com.standardapplied.helios.core.model.Role;
 import java.util.ArrayList;
@@ -30,6 +31,7 @@ import java.util.stream.Collectors;
 public final class ConversationHistory {
 
   private final CopyOnWriteArrayList<Message> messages = new CopyOnWriteArrayList<>();
+  private final MessageEncodings encodings = new MessageEncodings();
   private final AtomicBoolean contextWarningFired = new AtomicBoolean(false);
   private final AtomicLong replacements = new AtomicLong();
   private volatile Anchor anchor;
@@ -79,6 +81,11 @@ public final class ConversationHistory {
    */
   public List<Message> snapshot() {
     return List.copyOf(messages);
+  }
+
+  /** The encoded form of this conversation's messages, which its model calls reuse. */
+  MessageEncodings encodings() {
+    return encodings;
   }
 
   /**

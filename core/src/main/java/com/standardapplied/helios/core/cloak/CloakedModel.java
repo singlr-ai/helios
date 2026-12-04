@@ -5,6 +5,7 @@ package com.standardapplied.helios.core.cloak;
 import com.standardapplied.helios.core.model.ChunkDrain;
 import com.standardapplied.helios.core.model.CloseableIterator;
 import com.standardapplied.helios.core.model.Message;
+import com.standardapplied.helios.core.model.MessageEncodings;
 import com.standardapplied.helios.core.model.Model;
 import com.standardapplied.helios.core.model.ModelChunk;
 import com.standardapplied.helios.core.model.Response;
@@ -13,7 +14,9 @@ import com.standardapplied.helios.core.schema.RawOutputCapturePolicy;
 import com.standardapplied.helios.core.tool.Tool;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.function.Consumer;
+import java.util.function.Function;
 
 /**
  * A model that is sent each request cloaked and whose answer is restored as it streams. It keeps
@@ -34,19 +37,31 @@ final class CloakedModel implements Model {
 
   @Override
   public CloseableIterator<ModelChunk> chatStream(List<Message> messages, List<Tool> tools) {
-    var request = cloaked(messages);
-    return new RestoringStream(
-        model.chatStream(request.messages(), tools), request.valuesByPlaceholder(), false);
+    return restored(messages, false, cloaked -> model.chatStream(cloaked, tools));
+  }
+
+  @Override
+  public CloseableIterator<ModelChunk> chatStream(
+      List<Message> messages, List<Tool> tools, MessageEncodings encodings) {
+    Objects.requireNonNull(encodings, "encodings must not be null");
+    return restored(messages, false, cloaked -> model.chatStream(cloaked, tools, encodings));
   }
 
   @Override
   public CloseableIterator<ModelChunk> chatStream(
       List<Message> messages, List<Tool> tools, OutputSchema<?> outputSchema) {
-    var request = cloaked(messages);
-    return new RestoringStream(
-        model.chatStream(request.messages(), tools, outputSchema),
-        request.valuesByPlaceholder(),
-        true);
+    return restored(messages, true, cloaked -> model.chatStream(cloaked, tools, outputSchema));
+  }
+
+  @Override
+  public CloseableIterator<ModelChunk> chatStream(
+      List<Message> messages,
+      List<Tool> tools,
+      OutputSchema<?> outputSchema,
+      MessageEncodings encodings) {
+    Objects.requireNonNull(encodings, "encodings must not be null");
+    return restored(
+        messages, true, cloaked -> model.chatStream(cloaked, tools, outputSchema, encodings));
   }
 
   @Override
@@ -90,6 +105,16 @@ final class CloakedModel implements Model {
   @Override
   public void close() {
     model.close();
+  }
+
+  /** The stream {@code send} opens for the cloaked {@code messages}, its answer restored. */
+  private RestoringStream restored(
+      List<Message> messages,
+      boolean structured,
+      Function<List<Message>, CloseableIterator<ModelChunk>> send) {
+    var request = cloaked(messages);
+    return new RestoringStream(
+        send.apply(request.messages()), request.valuesByPlaceholder(), structured);
   }
 
   private CloakedRequest cloaked(List<Message> messages) {

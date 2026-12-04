@@ -9,6 +9,7 @@ import com.standardapplied.helios.core.schema.OutputSchema;
 import com.standardapplied.helios.core.schema.RawOutputCapturePolicy;
 import com.standardapplied.helios.core.tool.Tool;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * Interface for LLM providers. Implementations provide the actual integration with model APIs
@@ -73,6 +74,44 @@ public interface Model extends AutoCloseable {
   default CloseableIterator<ModelChunk> chatStream(
       List<Message> messages, List<Tool> tools, OutputSchema<?> outputSchema) {
     throw new UnsupportedOperationException("Structured output not supported by this model");
+  }
+
+  /**
+   * {@link #chatStream(List, List)} for a conversation whose owner keeps {@code encodings} between
+   * calls, so the model may reuse a message's encoding from an earlier call instead of encoding it
+   * again. What is sent and answered is exactly what {@link #chatStream(List, List)} sends and
+   * answers. The default ignores {@code encodings}.
+   *
+   * @param messages the conversation history
+   * @param tools the tools the model may call
+   * @param encodings the conversation's encodings
+   * @return the turn's chunks, which the caller closes
+   */
+  default CloseableIterator<ModelChunk> chatStream(
+      List<Message> messages, List<Tool> tools, MessageEncodings encodings) {
+    Objects.requireNonNull(encodings, "encodings must not be null");
+    return chatStream(messages, tools);
+  }
+
+  /**
+   * {@link #chatStream(List, List, OutputSchema)} for a conversation whose owner keeps {@code
+   * encodings} between calls, as {@link #chatStream(List, List, MessageEncodings)} describes. The
+   * default ignores {@code encodings}.
+   *
+   * @param messages the conversation history
+   * @param tools the tools the model may call
+   * @param outputSchema the schema the answer must match
+   * @param encodings the conversation's encodings
+   * @return the turn's chunks, which the caller closes
+   * @throws UnsupportedOperationException if this model has no structured output
+   */
+  default CloseableIterator<ModelChunk> chatStream(
+      List<Message> messages,
+      List<Tool> tools,
+      OutputSchema<?> outputSchema,
+      MessageEncodings encodings) {
+    Objects.requireNonNull(encodings, "encodings must not be null");
+    return chatStream(messages, tools, outputSchema);
   }
 
   /**

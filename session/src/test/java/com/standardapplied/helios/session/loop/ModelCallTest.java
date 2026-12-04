@@ -15,6 +15,7 @@ import com.standardapplied.helios.core.model.CancellationToken;
 import com.standardapplied.helios.core.model.CloseableIterator;
 import com.standardapplied.helios.core.model.FinishReason;
 import com.standardapplied.helios.core.model.Message;
+import com.standardapplied.helios.core.model.MessageEncodings;
 import com.standardapplied.helios.core.model.ModelChunk;
 import com.standardapplied.helios.core.model.Response.Usage;
 import com.standardapplied.helios.core.model.Role;
@@ -122,6 +123,24 @@ final class ModelCallTest {
 
   private ModelCall modelCall(StreamModel model) {
     return modelCall(model, events::add);
+  }
+
+  @Test
+  void everyCallCarriesTheEncodingsOfTheSessionsHistory() {
+    var model =
+        new StreamModel(
+            cancellation ->
+                ModelStreams.of(
+                    new ModelChunk.TextDelta("{\"answer\":\"a\"}"),
+                    new ModelChunk.MessageStop("STOP", Usage.of(1, 1), Map.of())));
+    var call = modelCall(model);
+
+    call.stream(state, SessionLimits.defaults(), List.of());
+    state.history().append(Message.user("again"));
+    call.stream(state, SessionLimits.defaults(), List.of());
+
+    var encodings = state.history().encodings();
+    assertEquals(List.of(encodings, encodings), model.encodings);
   }
 
   @Test
@@ -794,6 +813,7 @@ final class ModelCallTest {
   private final class StreamModel extends MockModel {
 
     final AtomicInteger calls = new AtomicInteger();
+    final List<MessageEncodings> encodings = new CopyOnWriteArrayList<>();
     private final Function<CancellationToken, CloseableIterator<ModelChunk>> stream;
 
     StreamModel(Function<CancellationToken, CloseableIterator<ModelChunk>> stream) {
@@ -806,6 +826,16 @@ final class ModelCallTest {
         List<Message> messages, List<Tool> tools, OutputSchema<?> outputSchema) {
       calls.incrementAndGet();
       return stream.apply(state.cancellation());
+    }
+
+    @Override
+    public CloseableIterator<ModelChunk> chatStream(
+        List<Message> messages,
+        List<Tool> tools,
+        OutputSchema<?> outputSchema,
+        MessageEncodings encodings) {
+      this.encodings.add(encodings);
+      return chatStream(messages, tools, outputSchema);
     }
   }
 }

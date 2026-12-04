@@ -2,8 +2,6 @@
 
 package com.standardapplied.helios.anthropic;
 
-import com.standardapplied.helios.anthropic.api.AnthropicJson;
-import com.standardapplied.helios.anthropic.api.MessagesRequest;
 import com.standardapplied.helios.core.common.Strings;
 import com.standardapplied.helios.core.model.ModelConfig;
 import com.standardapplied.helios.core.provider.JsonPost;
@@ -42,7 +40,7 @@ final class AnthropicStreams {
   SseReader open(StampedRequest request) {
     return new SseReader(
         httpClient,
-        httpRequest(serialize(request.body())),
+        httpRequest(RequestJson.of(request.body())),
         "Anthropic API",
         config.streamIdleTimeout(),
         new AnthropicStreamParser(request.promptStamp()),
@@ -51,7 +49,7 @@ final class AnthropicStreams {
   }
 
   /** The HTTP request carrying {@code jsonBody}, authenticated by the configured API key if any. */
-  HttpRequest httpRequest(String jsonBody) {
+  HttpRequest httpRequest(byte[] jsonBody) {
     var headers = new LinkedHashMap<String, String>();
     if (!Strings.isBlank(config.apiKey())) {
       headers.put("x-api-key", config.apiKey());
@@ -70,13 +68,5 @@ final class AnthropicStreams {
     values.addAll(betas);
     headers.put(BETA_HEADER, String.join(",", values));
     return ModelConfig.newBuilder(config).withHeaders(headers).build();
-  }
-
-  private static String serialize(MessagesRequest request) {
-    try {
-      return AnthropicJson.LENIENT.writeValueAsString(request);
-    } catch (RuntimeException e) {
-      throw new AnthropicException("Failed to serialize request", e);
-    }
   }
 }
