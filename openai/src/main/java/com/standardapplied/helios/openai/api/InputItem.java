@@ -30,7 +30,8 @@ public record InputItem(
     @JsonProperty("call_id") String callId,
     String name,
     String arguments,
-    String output) {
+    String output)
+    implements ResponsesRequest.Input {
 
   public static InputItem userMessage(String text) {
     return new InputItem("message", "user", text, null, null, null, null);

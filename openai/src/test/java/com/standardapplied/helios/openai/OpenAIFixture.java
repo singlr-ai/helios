@@ -5,11 +5,17 @@ package com.standardapplied.helios.openai;
 import com.standardapplied.helios.core.model.Message;
 import com.standardapplied.helios.core.model.Model;
 import com.standardapplied.helios.core.model.ModelConfig;
+import com.standardapplied.helios.openai.api.InputItem;
 import com.standardapplied.helios.openai.api.ResponsesRequest;
 import java.util.List;
 
 /** What the OpenAI unit tests share: a model or request builder for a model and configuration. */
 final class OpenAIFixture {
+
+  /** {@code input} as the item it is in a request built without encodings. */
+  static InputItem built(ResponsesRequest.Input input) {
+    return (InputItem) input;
+  }
 
   private OpenAIFixture() {}
 

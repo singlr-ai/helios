@@ -3,6 +3,7 @@
 package com.standardapplied.helios.openai;
 
 import com.standardapplied.helios.core.model.Message;
+import com.standardapplied.helios.core.model.MessageEncodings;
 import com.standardapplied.helios.core.model.ModelConfig;
 import com.standardapplied.helios.core.model.Reasoning;
 import com.standardapplied.helios.core.model.Reasoning.Display;
@@ -12,11 +13,13 @@ import com.standardapplied.helios.core.tool.Tool;
 import com.standardapplied.helios.openai.OpenAIModelId.ReasoningRules;
 import com.standardapplied.helios.openai.OpenAIModelId.Sampling;
 import com.standardapplied.helios.openai.api.ResponsesRequest;
+import com.standardapplied.helios.openai.api.ResponsesRequest.Input;
 import com.standardapplied.helios.openai.api.ToolDefinition;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 import java.util.SequencedSet;
 
 /**
@@ -70,14 +73,35 @@ final class OpenAIRequestBuilder implements RequestFactory<ResponsesRequest> {
   @Override
   public ResponsesRequest build(
       List<Message> messages, List<Tool> tools, Map<String, Object> outputSchema) {
-    var input = OpenAIInput.of(messages);
+    return build(messages, tools, outputSchema, OpenAIInput.items(messages));
+  }
+
+  /**
+   * The request {@link #build(List, List, Map)} builds, each message's input items taken from
+   * {@code encodings} when they were encoded before.
+   */
+  @Override
+  public ResponsesRequest build(
+      List<Message> messages,
+      List<Tool> tools,
+      Map<String, Object> outputSchema,
+      MessageEncodings encodings) {
+    Objects.requireNonNull(encodings, "encodings must not be null");
+    return build(messages, tools, outputSchema, OpenAIInput.items(messages, encodings));
+  }
+
+  private ResponsesRequest build(
+      List<Message> messages,
+      List<Tool> tools,
+      Map<String, Object> outputSchema,
+      List<? extends Input> input) {
     var toolDefinitions = definitions(tools);
     var toolChoice = choice(config.toolChoice());
     var request =
         ResponsesRequest.newBuilder()
             .withModel(wireModelId)
-            .withInput(input.items())
-            .withInstructions(input.instructions())
+            .withInput(input)
+            .withInstructions(OpenAIInput.instructions(messages))
             .withStream(true)
             .withTools(toolDefinitions)
             .withToolChoice(toolChoice)

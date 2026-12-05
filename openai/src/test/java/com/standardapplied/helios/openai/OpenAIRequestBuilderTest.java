@@ -2,6 +2,7 @@
 
 package com.standardapplied.helios.openai;
 
+import static com.standardapplied.helios.openai.OpenAIFixture.built;
 import static com.standardapplied.helios.openai.OpenAIFixture.requests;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -54,7 +55,7 @@ class OpenAIRequestBuilderTest {
 
     assertEquals("You are helpful", request.instructions());
     assertEquals(1, request.input().size());
-    assertEquals("user", request.input().getFirst().role());
+    assertEquals("user", built(request.input().getFirst()).role());
   }
 
   @Test
@@ -66,9 +67,9 @@ class OpenAIRequestBuilderTest {
     var request = requests.build(messages, List.of(), null);
 
     assertEquals(1, request.input().size());
-    assertEquals("message", request.input().getFirst().type());
-    assertEquals("user", request.input().getFirst().role());
-    assertEquals("Hello", request.input().getFirst().content());
+    assertEquals("message", built(request.input().getFirst()).type());
+    assertEquals("user", built(request.input().getFirst()).role());
+    assertEquals("Hello", built(request.input().getFirst()).content());
   }
 
   @Test
@@ -80,7 +81,7 @@ class OpenAIRequestBuilderTest {
 
     var request = requests.build(List.of(msg), List.of(), null);
 
-    var item = request.input().getFirst();
+    var item = built(request.input().getFirst());
     assertEquals("message", item.type());
     assertEquals("user", item.role());
     @SuppressWarnings("unchecked")
@@ -104,7 +105,7 @@ class OpenAIRequestBuilderTest {
     var request = requests.build(List.of(msg), List.of(), null);
 
     @SuppressWarnings("unchecked")
-    var parts = (List<ContentPart>) request.input().getFirst().content();
+    var parts = (List<ContentPart>) built(request.input().getFirst()).content();
     assertEquals("input_file", parts.get(0).type());
     assertTrue(parts.get(0).fileData().startsWith("data:application/pdf;base64,"));
   }
@@ -124,12 +125,12 @@ class OpenAIRequestBuilderTest {
     var request = requests.build(messages, List.of(), null);
 
     assertEquals(4, request.input().size());
-    assertEquals("message", request.input().get(0).type());
-    assertEquals("message", request.input().get(1).type());
-    assertEquals("function_call", request.input().get(2).type());
-    assertEquals("function_call_output", request.input().get(3).type());
-    assertEquals("call_1", request.input().get(3).callId());
-    assertEquals("result1", request.input().get(3).output());
+    assertEquals("message", built(request.input().get(0)).type());
+    assertEquals("message", built(request.input().get(1)).type());
+    assertEquals("function_call", built(request.input().get(2)).type());
+    assertEquals("function_call_output", built(request.input().get(3)).type());
+    assertEquals("call_1", built(request.input().get(3)).callId());
+    assertEquals("result1", built(request.input().get(3)).output());
   }
 
   @Test
@@ -404,9 +405,15 @@ class OpenAIRequestBuilderTest {
     var request = requests.build(messages, List.of(), null);
 
     long functionCalls =
-        request.input().stream().filter(item -> "function_call".equals(item.type())).count();
+        request.input().stream()
+            .map(OpenAIFixture::built)
+            .filter(item -> "function_call".equals(item.type()))
+            .count();
     long functionOutputs =
-        request.input().stream().filter(item -> "function_call_output".equals(item.type())).count();
+        request.input().stream()
+            .map(OpenAIFixture::built)
+            .filter(item -> "function_call_output".equals(item.type()))
+            .count();
     assertEquals(2, functionCalls);
     assertEquals(2, functionOutputs);
   }
@@ -429,7 +436,7 @@ class OpenAIRequestBuilderTest {
     var request = requests().build(List.of(message), List.of(), null);
 
     assertEquals(1, request.input().size());
-    assertEquals("", request.input().getFirst().content());
+    assertEquals("", built(request.input().getFirst()).content());
   }
 
   @Test

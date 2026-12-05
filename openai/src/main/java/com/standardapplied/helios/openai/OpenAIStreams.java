@@ -6,11 +6,9 @@ import com.standardapplied.helios.core.common.Strings;
 import com.standardapplied.helios.core.model.ModelConfig;
 import com.standardapplied.helios.core.provider.JsonPost;
 import com.standardapplied.helios.core.provider.SseReader;
-import com.standardapplied.helios.openai.api.OpenAIJson;
 import com.standardapplied.helios.openai.api.ResponsesRequest;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
-import java.nio.charset.StandardCharsets;
 import java.util.Map;
 
 /** Opens a Responses API request's response as a stream of events. */
@@ -30,7 +28,7 @@ final class OpenAIStreams {
   SseReader open(ResponsesRequest request) {
     return new SseReader(
         httpClient,
-        httpRequest(serialize(request)),
+        httpRequest(RequestJson.of(request)),
         "OpenAI API",
         config.streamIdleTimeout(),
         new OpenAIStreamParser(),
@@ -39,21 +37,11 @@ final class OpenAIStreams {
   }
 
   /** The HTTP request carrying {@code jsonBody}, with the configured API key as a bearer token. */
-  HttpRequest httpRequest(String jsonBody) {
+  HttpRequest httpRequest(byte[] jsonBody) {
     var headers =
         Strings.isBlank(config.apiKey())
             ? Map.<String, String>of()
             : Map.of("Authorization", "Bearer " + config.apiKey());
-    return JsonPost.toBaseUrl(
-        DEFAULT_BASE_URL, config, headers, jsonBody.getBytes(StandardCharsets.UTF_8));
-  }
-
-  /** {@code request} as JSON. */
-  String serialize(ResponsesRequest request) {
-    try {
-      return OpenAIJson.LENIENT.writeValueAsString(request);
-    } catch (RuntimeException e) {
-      throw new OpenAIException("Failed to serialize request", e);
-    }
+    return JsonPost.toBaseUrl(DEFAULT_BASE_URL, config, headers, jsonBody);
   }
 }

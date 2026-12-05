@@ -6,9 +6,13 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.standardapplied.helios.core.model.ChunkDrain;
+import com.standardapplied.helios.core.model.CloseableIterator;
 import com.standardapplied.helios.core.model.FinishReason;
 import com.standardapplied.helios.core.model.Message;
+import com.standardapplied.helios.core.model.MessageEncodings;
 import com.standardapplied.helios.core.model.Model;
+import com.standardapplied.helios.core.model.ModelChunk;
 import com.standardapplied.helios.core.model.ModelConfig;
 import com.standardapplied.helios.core.model.Response;
 import com.standardapplied.helios.core.model.ToolChoice;
@@ -161,6 +165,25 @@ public abstract class ModelIntegrationContract {
     messages.add(Message.user("What is my name?"));
 
     Accepted.textReply(model().chat(messages, List.of()));
+  }
+
+  @Test
+  void aConversationSentWithItsEncodingsIsAccepted() {
+    var encodings = new MessageEncodings();
+    var messages = new ArrayList<Message>(List.of(Message.user("My name is Alice.")));
+    for (var next : List.of("What is my name?", "Spell it backwards.")) {
+      var reply = Accepted.textReply(drained(model().chatStream(messages, List.of(), encodings)));
+      messages.add(Message.assistant(reply.content()));
+      messages.add(Message.user(next));
+    }
+
+    Accepted.textReply(drained(model().chatStream(messages, List.of(), encodings)));
+  }
+
+  private static Response<Void> drained(CloseableIterator<ModelChunk> stream) {
+    try (stream) {
+      return ChunkDrain.drain(stream);
+    }
   }
 
   @Test
