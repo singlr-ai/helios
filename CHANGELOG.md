@@ -4,6 +4,8 @@ All notable changes to Helios are documented here. Versions follow [SemVer](http
 
 ## Unreleased
 
+## [3.2.1] — 2026-12-06 — Each message encoded once per conversation on Anthropic and OpenAI
+
 ### Added
 
 - `core.model.MessageEncodings`: the encoded form of one conversation's messages, kept between
