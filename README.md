@@ -174,8 +174,8 @@ Helios runs in production. What is hardened:
 - **A slow reader never stalls the loop**: each event stream has its own bounded buffer and marks
   what it missed. See [Events](docs/sessions.md#events).
 - **Test coverage.** One JaCoCo gate in the root `pom.xml` holds every library module at 95%
-  instruction and 90% branch coverage, from the offline suite. Live provider tests run only when a
-  release is cut, and a failing one stops the release.
+  instruction and 90% branch coverage, from the offline suite. Live provider tests run with real
+  keys before every release.
 
 ### Known limitations
 
@@ -190,7 +190,7 @@ Helios runs in production. What is hardened:
   case-insensitive filesystems are out of scope. See [Workspace confinement](docs/security.md#workspace-confinement).
 - **The code sandbox is not an OS boundary.** Its child JVM runs as your user, in your namespaces;
   untrusted snippets need a container or VM around it.
-- **Live coverage is yours.** Provider tests with real keys run only at release; add live tests for
+- **Live coverage is yours.** Provider tests with real keys run before each release; add live tests for
   the workloads that matter to you before relying on them in production-critical paths.
 
 If one of these rules Helios out for you, open an issue.

@@ -7,7 +7,7 @@ This project publishes to Maven Central via the [Central Publishing Portal](http
 | Workflow | Trigger | What it does |
 |----------|---------|--------------|
 | **CI** | Push to `main`, pull requests | Build, test, coverage, quality gate |
-| **Release** | Push to `release/**`, manual dispatch | Live provider tests with real keys (the `live-providers` environment), then build, sign, deploy to Central Portal; a failing live test stops the deploy, and so does a commit CI has not passed |
+| **Release** | Push to `release/**`, manual dispatch | Build, sign, deploy to Central Portal; a commit CI has not passed stops the deploy |
 
 ## Published Modules
 
@@ -121,7 +121,9 @@ git add pom.xml */pom.xml examples/*/pom.xml CHANGELOG.md README.md
 git commit -m "Release 3.0.0"
 ```
 
-Merge it once CI passes, and wait for the **CI** run on the merge commit to pass too.
+Before opening it, run every provider's live tests locally with real keys, as
+[AGENTS.md](AGENTS.md#live-tests) describes; CI never runs them. Merge it once CI passes, and wait
+for the **CI** run on the merge commit to pass too.
 
 ### 2. Push the release branch at that merge commit
 
@@ -133,7 +135,6 @@ git push origin release/3.0.0
 ```
 
 The **Release** workflow will automatically:
-- Run the live provider tests (`live` job)
 - Check that the **CI** workflow passed on this commit when it was pushed to `main`, and stop if it has not
 - Build, keeping formatting, PMD/CPD and the doc gate
 - Generate sources and javadoc JARs
@@ -141,7 +142,7 @@ The **Release** workflow will automatically:
 - Upload the bundle to the Central Portal
 
 The deploy runs no tests: it relies on CI, which ran the offline suite and the coverage gate on
-this commit when it reached `main`, and on the `live` job, which ran the live tests. A release
+this commit when it reached `main`, and on the live tests run before the release pull request. A release
 branch with a commit of its own, or cut from a pull request's head, has no CI run on `main`, so its
 deploy fails; the version change goes through `main` as in step 1.
 
