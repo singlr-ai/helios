@@ -215,18 +215,19 @@ different one.
    test, the first turn that sends the replayed block), and a session that hits `maxTurns` is an
    accepted terminal unless the test is about that terminal.
 
-`.github/workflows/release.yml` runs every `*IntegrationTest` with real keys in its `live` job,
-only when a release is cut (a push to `release/**`, or a manual dispatch), never on `main` or a
-pull request: real calls cost money. The `deploy` job needs `live`, so a failing live test stops
-the release before anything reaches Maven Central. `deploy` runs no tests: its first step asks the
-GitHub API, with a token that reads Actions and contents and writes nothing, for a successful `CI`
-run on the commit and refuses the commit without one, so a release branch is pushed at a `main`
-commit CI passed. The `live` job deploys to the `live-providers` environment: no required
-reviewers, deployment branches "Selected branches" with the rules `main` and `release/*`, and the secrets `ANTHROPIC_API_KEY` and `GEMINI_API_KEY`
-(`OPENAI_API_KEY` once a key exists), set only in the "Live tests" step's `env:`. A missing
-secret reaches the step empty, and its classes skip with a message naming the variable. Every
-run uploads the surefire XML, each pass, failure and skip with its message, as the
-`live-test-reports` artifact.
+Live tests never run in CI: real calls cost money, and keys expire. Run them locally, with your
+own keys exported as `ANTHROPIC_API_KEY`, `GEMINI_API_KEY` and `OPENAI_API_KEY`, before opening a
+pull request that changes main code, and with all three before cutting a release:
+
+```bash
+mvn -B verify -Dtest='*IntegrationTest' -Dsurefire.failIfNoSpecifiedTests=false -Djacoco.skip=true
+```
+
+A missing key skips its provider's classes with a message naming the variable, so the pull
+request says which providers ran. `.github/workflows/release.yml` runs no tests: its first step
+asks the GitHub API, with a token that reads Actions and contents and writes nothing, for a
+successful `CI` run on the commit and refuses the commit without one, so a release branch is
+pushed at a `main` commit CI passed.
 
 ### Running it
 
