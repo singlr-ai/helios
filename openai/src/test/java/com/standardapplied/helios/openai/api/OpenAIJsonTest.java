@@ -14,6 +14,7 @@ import com.standardapplied.helios.core.schema.OutputSchema;
 import com.standardapplied.helios.core.schema.RawOutputCapturePolicy;
 import com.standardapplied.helios.core.schema.StructuredContentParser;
 import com.standardapplied.helios.core.schema.StructuredOutputParseException;
+import com.standardapplied.helios.core.test.ModelIntegrationContract.MemberCard;
 import com.standardapplied.helios.openai.OpenAIModelId;
 import com.standardapplied.helios.openai.OpenAIProvider;
 import org.junit.jupiter.api.Test;
@@ -168,5 +169,19 @@ class OpenAIJsonTest {
     assertTrue(
         ex.errors().stream().anyMatch(e -> e.contains("provenance[0].sources[0].url")),
         "diff must include the deep path 'provenance[0].sources[0].url': " + ex.errors());
+  }
+
+  @Test
+  void parseStructuredContentNullableFieldsAcceptExplicitJsonNulls() {
+    var json =
+        "{\"memberId\":\"ABC123\",\"payerId\":null,\"status\":null,\"notes\":null,\"copay\":null}";
+
+    var card = parse(json, OutputSchema.of(MemberCard.class));
+
+    assertEquals("ABC123", card.memberId());
+    assertNull(card.payerId());
+    assertNull(card.status());
+    assertNull(card.notes());
+    assertNull(card.copay());
   }
 }

@@ -6,6 +6,7 @@
 package com.standardapplied.helios.core.schema;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -100,8 +101,11 @@ class SchemaGeneratorTest {
   void generateWithNullable() {
     var schema = SchemaGenerator.generate(WithNullable.class);
 
-    assertEquals(List.of("required"), schema.required());
-    assertNotNull(schema.properties().get("optional"));
+    assertEquals(List.of("required", "optional"), schema.required());
+    assertFalse(schema.properties().get("required").nullable());
+    assertTrue(schema.properties().get("optional").nullable());
+    assertEquals(
+        List.of("string", "null"), schema.properties().get("optional").toMap().get("type"));
   }
 
   @Test
@@ -452,8 +456,9 @@ class SchemaGeneratorTest {
 
     assertEquals("An annotated bean", schema.description());
     assertEquals("The user name", schema.properties().get("name").description());
-    assertEquals(List.of("name"), schema.required());
-    assertNotNull(schema.properties().get("nickname"));
+    assertEquals(List.of("name", "nickname"), schema.required());
+    assertFalse(schema.properties().get("name").nullable());
+    assertTrue(schema.properties().get("nickname").nullable());
   }
 
   static class DuplicateAccessors {

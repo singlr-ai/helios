@@ -16,6 +16,7 @@ import com.standardapplied.helios.core.model.ModelChunk;
 import com.standardapplied.helios.core.model.ModelConfig;
 import com.standardapplied.helios.core.model.Response;
 import com.standardapplied.helios.core.model.ToolChoice;
+import com.standardapplied.helios.core.schema.Nullable;
 import com.standardapplied.helios.core.schema.OutputSchema;
 import com.standardapplied.helios.core.tool.ParameterType;
 import com.standardapplied.helios.core.tool.Tool;
@@ -41,6 +42,23 @@ public abstract class ModelIntegrationContract {
 
   /** The structured answer {@code chatWithStructuredOutput} asks for. */
   public record Person(String name, int age, String occupation) {}
+
+  /** Coverage status for {@code chatWithNullableStructuredOutput}. */
+  public enum CoverageStatus {
+    ACTIVE,
+    INACTIVE
+  }
+
+  /** Nested nullable sub-record for {@code chatWithNullableStructuredOutput}. */
+  public record Copay(@Nullable String primaryCare, @Nullable String specialist) {}
+
+  /** The nullable structured answer {@code chatWithNullableStructuredOutput} asks for. */
+  public record MemberCard(
+      String memberId,
+      @Nullable String payerId,
+      @Nullable CoverageStatus status,
+      @Nullable List<String> notes,
+      @Nullable Copay copay) {}
 
   private final String expectedId;
   private final String expectedProvider;
@@ -251,5 +269,25 @@ public abstract class ModelIntegrationContract {
 
     assertTrue(response.hasParsed(), "Expected parsed output to be present");
     assertNotNull(response.parsed());
+  }
+
+  @Test
+  void chatWithNullableStructuredOutput() {
+    var messages =
+        List.of(
+            Message.user(
+                "Extract fields from this card: Member ID is ABC123. No payer ID, status, notes,"
+                    + " or copay are listed; use null for absent fields."));
+
+    Supplier<Response<MemberCard>> call =
+        () -> model().chat(messages, List.of(), OutputSchema.of(MemberCard.class));
+    var response =
+        unconstrainedStructuredOutputCounterpart()
+            .map(counterpart -> Accepted.parsedOrSkip(expectedId, counterpart, call))
+            .orElseGet(call);
+
+    assertTrue(response.hasParsed(), "Expected parsed output to be present");
+    assertNotNull(response.parsed());
+    assertNotNull(response.parsed().memberId());
   }
 }

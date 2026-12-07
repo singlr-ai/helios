@@ -47,7 +47,7 @@ public final class SchemaValidator {
   }
 
   private static void validate(Object value, JsonSchema schema, String path, List<String> errors) {
-    if (schema == null) {
+    if (schema == null || (value == null && schema.nullable())) {
       return;
     }
     var type = schema.type();
@@ -83,7 +83,12 @@ public final class SchemaValidator {
     if (schema.required() == null) {
       return;
     }
+    var properties = schema.properties();
     for (var name : schema.required()) {
+      var prop = properties == null ? null : properties.get(name);
+      if (prop != null && prop.nullable()) {
+        continue;
+      }
       if (map.get(name) == null) {
         errors.add(field(child(path, name)) + "is required but missing");
       }
@@ -95,12 +100,23 @@ public final class SchemaValidator {
     if (schema.properties() == null) {
       return;
     }
+    var required = schema.required();
     for (var entry : schema.properties().entrySet()) {
       var name = entry.getKey();
-      if (map.get(name) != null) {
-        validate(map.get(name), entry.getValue(), child(path, name), errors);
+      if (!map.containsKey(name)) {
+        continue;
+      }
+      var value = map.get(name);
+      var prop = entry.getValue();
+      if (!alreadyFlaggedRequiredNull(value, prop, required, name)) {
+        validate(value, prop, child(path, name), errors);
       }
     }
+  }
+
+  private static boolean alreadyFlaggedRequiredNull(
+      Object value, JsonSchema prop, List<String> required, String name) {
+    return value == null && !prop.nullable() && required != null && required.contains(name);
   }
 
   private static void validateAdditional(

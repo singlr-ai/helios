@@ -10,7 +10,7 @@ import java.util.SequencedMap;
 
 /**
  * Collects the properties of one object schema in declaration order, applying each member's {@link
- * Description} and treating it as required unless it is {@link Nullable}.
+ * Description} and {@link Nullable} annotations and listing every property in {@code required}.
  */
 final class ObjectProperties {
 
@@ -21,11 +21,19 @@ final class ObjectProperties {
     return properties.containsKey(name);
   }
 
-  void add(String name, JsonSchema schema, AnnotatedElement member) {
-    properties.put(name, described(schema, member));
-    if (member.getAnnotation(Nullable.class) == null) {
-      required.add(name);
+  void add(String name, JsonSchema schema, AnnotatedElement member, boolean primitive) {
+    var effective = schema;
+    if (member.getAnnotation(Nullable.class) != null) {
+      if (primitive) {
+        throw new IllegalArgumentException(
+            "@Nullable cannot be applied to primitive property '"
+                + name
+                + "'; use the boxed type instead");
+      }
+      effective = effective.withNullable();
     }
+    properties.put(name, described(effective, member));
+    required.add(name);
   }
 
   /** The object schema of {@code type}, described by its own {@link Description}. */
@@ -39,7 +47,8 @@ final class ObjectProperties {
             null,
             null,
             null,
-            null),
+            null,
+            false),
         type);
   }
 

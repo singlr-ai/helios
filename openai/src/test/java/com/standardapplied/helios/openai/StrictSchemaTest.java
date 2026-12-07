@@ -8,6 +8,10 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.standardapplied.helios.core.schema.JsonSchema;
+import com.standardapplied.helios.core.schema.Nullable;
+import com.standardapplied.helios.core.schema.OutputSchema;
+import com.standardapplied.helios.core.schema.SchemaGenerator;
 import com.standardapplied.helios.core.test.DeclarationOrderFixture;
 import java.util.List;
 import java.util.Map;
@@ -213,5 +217,80 @@ class StrictSchemaTest {
   @SuppressWarnings("unchecked")
   private static Map<String, Object> properties(Object schema) {
     return (Map<String, Object>) ((Map<String, Object>) schema).get("properties");
+  }
+
+  record Copay(@Nullable String primaryCare, @Nullable String specialist) {}
+
+  record Card(
+      String memberId,
+      @Nullable String payerId,
+      @Nullable List<Copay> copays,
+      @Nullable Copay primaryCopay) {}
+
+  @Test
+  @SuppressWarnings("unchecked")
+  void nullableObjectsAndArraysReceiveAdditionalPropertiesFalseInStrictMode() {
+    var config = StrictSchema.textConfig(SchemaGenerator.generate(Card.class).toMap());
+    var format = config.format();
+
+    assertTrue(format.strict());
+    assertEquals(false, format.schema().get("additionalProperties"));
+
+    var props = properties(format.schema());
+    var primaryCopay = (Map<String, Object>) props.get("primaryCopay");
+    assertEquals(List.of("object", "null"), primaryCopay.get("type"));
+    assertEquals(false, primaryCopay.get("additionalProperties"));
+
+    var copays = (Map<String, Object>) props.get("copays");
+    assertEquals(List.of("array", "null"), copays.get("type"));
+    var item = (Map<String, Object>) copays.get("items");
+    assertEquals(false, item.get("additionalProperties"));
+  }
+
+  @Test
+  void nullableOpenMapDisablesStrictMode() {
+    var schema =
+        JsonSchema.object()
+            .withProperty("extras", JsonSchema.map(JsonSchema.string()).withNullable(), true)
+            .build()
+            .toMap();
+
+    assertTrue(StrictSchema.hasOpenMapShape(schema));
+    assertFalse(StrictSchema.textConfig(schema).format().strict());
+  }
+
+  @Test
+  void optionalPropertyDisablesStrictModeAtRootAndNestedLevels() {
+    var rootOptional =
+        JsonSchema.object()
+            .withProperty("id", JsonSchema.string(), true)
+            .withProperty("note", JsonSchema.string(), false)
+            .build()
+            .toMap();
+    var missingRequired =
+        Map.<String, Object>of(
+            "type", "object", "properties", Map.of("note", Map.of("type", "string")));
+    var nestedOptional =
+        JsonSchema.object()
+            .withProperty(
+                "child",
+                JsonSchema.object().withProperty("note", JsonSchema.string(), false).build(),
+                true)
+            .build()
+            .toMap();
+
+    assertFalse(StrictSchema.hasOptionalProperty(null));
+    assertTrue(StrictSchema.hasOptionalProperty(rootOptional));
+    assertTrue(StrictSchema.hasOptionalProperty(missingRequired));
+    assertTrue(StrictSchema.hasOptionalProperty(nestedOptional));
+    assertFalse(StrictSchema.textConfig(rootOptional).format().strict());
+    assertFalse(StrictSchema.textConfig(nestedOptional).format().strict());
+  }
+
+  @Test
+  void provenancedOutputSchemaIsStrictCompatible() {
+    var config = StrictSchema.textConfig(OutputSchema.provenancedOf(Copay.class).schema().toMap());
+
+    assertTrue(config.format().strict());
   }
 }

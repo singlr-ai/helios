@@ -259,16 +259,20 @@ public record OutputSchema<T>(
   private static JsonSchema sourceSchema() {
     return JsonSchema.object()
         .withProperty(
-            "title", JsonSchema.string("Human-readable title of the source; may be omitted"))
+            "title",
+            JsonSchema.string("Human-readable title of the source, or null when unavailable")
+                .withNullable(),
+            true)
         .withProperty(
             "url",
             JsonSchema.string(
                 "Canonical URL of the source. May be a non-HTTP URI scheme such as"
-                    + " cdisc-ct://CL.AGEU/YEARS for non-web provenance."))
+                    + " cdisc-ct://CL.AGEU/YEARS for non-web provenance."),
+            true)
         .withProperty(
             "excerpts",
-            JsonSchema.array(JsonSchema.string("Verbatim excerpt supporting the field value")))
-        .withRequired("url", "excerpts")
+            JsonSchema.array(JsonSchema.string("Verbatim excerpt supporting the field value")),
+            true)
         .withDescription("Source citation: where this field's value came from.")
         .build();
   }
