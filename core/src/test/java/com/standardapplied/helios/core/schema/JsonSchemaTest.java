@@ -6,10 +6,13 @@
 package com.standardapplied.helios.core.schema;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.standardapplied.helios.core.test.DeclarationOrderFixture;
+import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -156,7 +159,7 @@ class JsonSchemaTest {
 
   @Test
   void toMapWithFormat() {
-    var schema = new JsonSchema("string", null, null, null, null, null, "date-time", null);
+    var schema = new JsonSchema("string", null, null, null, null, null, "date-time", null, false);
     var map = schema.toMap();
 
     assertEquals("string", map.get("type"));
@@ -166,7 +169,7 @@ class JsonSchemaTest {
   @Test
   void toMapWithEmptyProperties() {
     var schema =
-        new JsonSchema("object", new LinkedHashMap<>(), null, null, null, null, null, null);
+        new JsonSchema("object", new LinkedHashMap<>(), null, null, null, null, null, null, false);
     var map = schema.toMap();
 
     assertEquals("object", map.get("type"));
@@ -207,7 +210,8 @@ class JsonSchemaTest {
 
   @Test
   void toMapOmitsEmptyRequiredAndEnum() {
-    var schema = new JsonSchema("string", null, null, List.of(), List.of(), null, null, null);
+    var schema =
+        new JsonSchema("string", null, null, List.of(), List.of(), null, null, null, false);
 
     assertEquals(Map.of("type", "string"), schema.toMap());
   }
@@ -247,7 +251,7 @@ class JsonSchemaTest {
     var properties = new LinkedHashMap<String, JsonSchema>();
     properties.put("zeta", JsonSchema.string());
     properties.put("alpha", JsonSchema.integer());
-    var schema = new JsonSchema("object", properties, null, null, null, null, null, null);
+    var schema = new JsonSchema("object", properties, null, null, null, null, null, null, false);
     properties.put("later", JsonSchema.bool());
 
     assertEquals(List.of("zeta", "alpha"), DeclarationOrderFixture.keys(schema.properties()));
@@ -284,5 +288,46 @@ class JsonSchemaTest {
         DeclarationOrderFixture.DOSSIER_FIELDS, DeclarationOrderFixture.keys(schema.properties()));
     assertEquals(DeclarationOrderFixture.DOSSIER_FIELDS, schema.required());
     assertEquals(DeclarationOrderFixture.DOSSIER_FIELDS, DeclarationOrderFixture.keys(sent));
+  }
+
+  @Test
+  void nullableEmitsTypeListAndPreservesOtherFields() {
+    var schema = JsonSchema.string("optional label").withNullable();
+
+    assertTrue(schema.nullable());
+    assertFalse(schema.withNullable(false).nullable());
+    assertEquals("optional label", schema.description());
+    assertEquals(List.of("string", "null"), schema.toMap().get("type"));
+    assertEquals("optional label", schema.toMap().get("description"));
+    assertTrue(schema.withDescription("updated").nullable());
+  }
+
+  @Test
+  void nullableArrayObjectAndMapEmitTypeLists() {
+    var nullableArray = JsonSchema.array(JsonSchema.string()).withNullable();
+    var nullableObject =
+        JsonSchema.object().withProperty("city", JsonSchema.string(), true).build().withNullable();
+    var nullableMap = JsonSchema.map(JsonSchema.integer()).withNullable();
+
+    assertEquals(List.of("array", "null"), nullableArray.toMap().get("type"));
+    assertEquals(List.of("object", "null"), nullableObject.toMap().get("type"));
+    assertEquals(List.of("object", "null"), nullableMap.toMap().get("type"));
+  }
+
+  @Test
+  void nullableEnumAppendsNullOnce() {
+    var nullableEnum = JsonSchema.enumOf(List.of("A", "B")).withNullable();
+    var alreadyHasNull = JsonSchema.enumOf(Arrays.asList("A", null)).withNullable();
+
+    assertEquals(List.of("string", "null"), nullableEnum.toMap().get("type"));
+    assertEquals(Arrays.asList("A", "B", null), nullableEnum.toMap().get("enum"));
+    assertEquals(Arrays.asList("A", null), alreadyHasNull.toMap().get("enum"));
+  }
+
+  @Test
+  void nullableWithNullTypeKeepsNullType() {
+    var schema = new JsonSchema(null, null, null, null, null, null, null, null, true);
+
+    assertNull(schema.toMap().get("type"));
   }
 }

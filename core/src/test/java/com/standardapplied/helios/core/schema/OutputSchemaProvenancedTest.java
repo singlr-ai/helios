@@ -81,13 +81,12 @@ class OutputSchemaProvenancedTest {
   }
 
   @Test
-  void provenancedSchemaSourceUrlIsRequiredButTitleIsNot() {
+  void provenancedSchemaSourceRequiresAllFieldsWithNullableTitle() {
     var schema = OutputSchema.provenancedOf(Pick.class).schema();
     var sourcesSchema = schema.properties().get("provenance").items().properties().get("sources");
     var sourceItem = sourcesSchema.items();
-    assertTrue(sourceItem.required().contains("url"));
-    assertTrue(sourceItem.required().contains("excerpts"));
-    assertEquals(2, sourceItem.required().size());
+    assertEquals(List.of("title", "url", "excerpts"), sourceItem.required());
+    assertTrue(sourceItem.properties().get("title").nullable());
   }
 
   @Test

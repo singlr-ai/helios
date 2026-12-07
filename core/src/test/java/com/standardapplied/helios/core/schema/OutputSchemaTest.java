@@ -58,6 +58,6 @@ class OutputSchemaTest {
     assertEquals(List.of("field", "sources", "reasoning", "confidence"), entry.required());
     assertEquals(
         List.of("title", "url", "excerpts"), DeclarationOrderFixture.keys(source.properties()));
-    assertEquals(List.of("url", "excerpts"), source.required());
+    assertEquals(List.of("title", "url", "excerpts"), source.required());
   }
 }

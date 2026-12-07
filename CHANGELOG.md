@@ -4,6 +4,40 @@ All notable changes to Helios are documented here. Versions follow [SemVer](http
 
 ## Unreleased
 
+## [3.2.2] — 2026-12-07 — Nullable JSON Schema types across providers and OpenAI strict mode
+
+### Added
+
+- `core.schema.JsonSchema`: `nullable` component plus `withNullable()` and `withNullable(boolean)`.
+  When `nullable` is `true`, `toMap()` emits `"type": [type, "null"]` and appends `null` to any
+  `enum` list so constrained decoders accept JSON `null` for scalars, enums, lists, maps and nested
+  objects.
+
+### Changed
+
+- `core.schema.SchemaGenerator`: `@Nullable` now marks the generated property schema nullable
+  (`["<type>", "null"]`) while keeping the property in `required`, so Gemini constrained output,
+  OpenAI strict mode and Anthropic all accept JSON `null` uniformly. Applying `@Nullable` to a
+  primitive component or bean accessor now fails fast with `IllegalArgumentException` (use the boxed
+  type instead).
+- `core.schema.SchemaValidator`: accepts JSON `null` (and omitted keys for required nullable
+  properties) whenever the property's schema is `nullable`, and rejects explicit `null` on optional
+  non-nullable properties.
+- `core.schema.OutputSchema.provenancedOf`: `Source.title` is now required and nullable
+  (`["string", "null"]`), making provenanced schemas compatible with OpenAI strict mode.
+- `openai.StrictSchema`: recognizes nullable object and array type lists (`["object", "null"]`,
+  `["array", "null"]`) when adding `additionalProperties: false` and checking for open-keyed maps,
+  and falls back to `strict: false` when a hand-built schema omits declared properties from
+  `required`.
+
+### Breaking
+
+- `core.schema.JsonSchema`'s canonical constructor takes `boolean nullable` as its ninth parameter;
+  callers using the factory methods (`JsonSchema.string()`, `JsonSchema.object()`, etc.) are
+  unaffected.
+- `core.schema.Nullable` no longer omits its property from `required`; it marks the property's
+  schema nullable instead and rejects primitive types.
+
 ## [3.2.1] — 2026-12-06 — Each message encoded once per conversation on Anthropic and OpenAI
 
 ### Added

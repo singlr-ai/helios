@@ -23,13 +23,13 @@ class SchemaValidatorTest {
 
   @Test
   void unknownTypePasses() {
-    var schema = new JsonSchema("custom-type", null, null, null, null, null, null, null);
+    var schema = new JsonSchema("custom-type", null, null, null, null, null, null, null, false);
     assertTrue(SchemaValidator.validate("anything", schema).isEmpty());
   }
 
   @Test
   void schemaWithNullTypePasses() {
-    var schema = new JsonSchema(null, null, null, null, null, null, null, null);
+    var schema = new JsonSchema(null, null, null, null, null, null, null, null, false);
     assertTrue(SchemaValidator.validate("anything", schema).isEmpty());
   }
 
@@ -177,7 +177,8 @@ class SchemaValidatorTest {
 
   @Test
   void additionalPropertiesValidated() {
-    var schema = new JsonSchema("object", null, null, null, null, null, null, JsonSchema.integer());
+    var schema =
+        new JsonSchema("object", null, null, null, null, null, null, JsonSchema.integer(), false);
     var errors = SchemaValidator.validate(Map.of("a", 1, "b", "two"), schema);
     assertEquals(1, errors.size());
     assertTrue(errors.get(0).contains("'b'"));
@@ -194,7 +195,8 @@ class SchemaValidatorTest {
             null,
             null,
             null,
-            JsonSchema.integer());
+            JsonSchema.integer(),
+            false);
     var errors = SchemaValidator.validate(Map.of("declared", "ok", "extra", 7), schema);
     assertTrue(errors.isEmpty());
   }
@@ -232,5 +234,115 @@ class SchemaValidatorTest {
   void arrayWithoutItemsSchemaAcceptsAnyElements() {
     var schema = JsonSchema.array(null);
     assertTrue(SchemaValidator.validate(List.of(1, "two", Map.of()), schema).isEmpty());
+  }
+
+  @Test
+  void nullableLeafAcceptsNullAndValidValueButRejectsWrongType() {
+    var schema = JsonSchema.string().withNullable();
+
+    assertTrue(SchemaValidator.validate(null, schema).isEmpty());
+    assertTrue(SchemaValidator.validate("ok", schema).isEmpty());
+    assertEquals(1, SchemaValidator.validate(42, schema).size());
+  }
+
+  @Test
+  void requiredNullableFieldAcceptsExplicitNullAndOmittedKey() {
+    var schema =
+        JsonSchema.object()
+            .withProperty("id", JsonSchema.string(), true)
+            .withProperty("payerId", JsonSchema.string().withNullable(), true)
+            .build();
+    var withNull = new java.util.HashMap<String, Object>();
+    withNull.put("id", "ABC123");
+    withNull.put("payerId", null);
+
+    assertTrue(SchemaValidator.validate(withNull, schema).isEmpty());
+    assertTrue(SchemaValidator.validate(Map.of("id", "ABC123"), schema).isEmpty());
+    assertTrue(SchemaValidator.validate(Map.of("id", "ABC123", "payerId", "P1"), schema).isEmpty());
+    assertEquals(1, SchemaValidator.validate(Map.of("id", "ABC123", "payerId", 99), schema).size());
+  }
+
+  @Test
+  void optionalNonNullableFieldRejectsExplicitNullButAllowsOmission() {
+    var schema =
+        JsonSchema.object()
+            .withProperty("id", JsonSchema.string(), true)
+            .withProperty("note", JsonSchema.string(), false)
+            .build();
+    var withNull = new java.util.HashMap<String, Object>();
+    withNull.put("id", "ABC123");
+    withNull.put("note", null);
+
+    assertTrue(SchemaValidator.validate(Map.of("id", "ABC123"), schema).isEmpty());
+    var errors = SchemaValidator.validate(withNull, schema);
+    assertEquals(1, errors.size());
+    assertTrue(errors.getFirst().contains("field 'note' expected string, got null"));
+  }
+
+  @Test
+  void optionalNullableFieldAcceptsNullWhenNoRequiredListExists() {
+    var schema =
+        JsonSchema.object()
+            .withProperty("note", JsonSchema.string().withNullable(), false)
+            .withProperty("strict", JsonSchema.string(), false)
+            .build();
+    var withNull = new java.util.HashMap<String, Object>();
+    withNull.put("note", null);
+
+    assertTrue(SchemaValidator.validate(withNull, schema).isEmpty());
+    assertTrue(SchemaValidator.validate(Map.of(), schema).isEmpty());
+
+    var nonNullableNull = new java.util.HashMap<String, Object>();
+    nonNullableNull.put("strict", null);
+    assertEquals(1, SchemaValidator.validate(nonNullableNull, schema).size());
+  }
+
+  @Test
+  void requiredNameWithoutPropertyDefinitionStillFailsWhenMissing() {
+    var withoutProperties =
+        new JsonSchema("object", null, null, List.of("id"), null, null, null, null, false);
+    var withOtherProperty =
+        JsonSchema.object()
+            .withProperty("other", JsonSchema.string(), false)
+            .withRequired("id")
+            .build();
+
+    assertEquals(1, SchemaValidator.validate(Map.of(), withoutProperties).size());
+    assertEquals(1, SchemaValidator.validate(Map.of(), withOtherProperty).size());
+  }
+
+  @Test
+  void nullableNestedObjectEnumAndArrayValidateNullAndNonNullValues() {
+    var copay =
+        JsonSchema.object()
+            .withProperty("primaryCare", JsonSchema.string().withNullable(), true)
+            .build()
+            .withNullable();
+    var card =
+        JsonSchema.object()
+            .withProperty(
+                "status", JsonSchema.enumOf(List.of("ACTIVE", "INACTIVE")).withNullable(), true)
+            .withProperty("notes", JsonSchema.array(JsonSchema.string()).withNullable(), true)
+            .withProperty("copay", copay, true)
+            .build();
+    var allNull = new java.util.HashMap<String, Object>();
+    allNull.put("status", null);
+    allNull.put("notes", null);
+    allNull.put("copay", null);
+
+    assertTrue(SchemaValidator.validate(allNull, card).isEmpty());
+
+    var nestedNull = new java.util.HashMap<String, Object>();
+    nestedNull.put("primaryCare", null);
+    assertTrue(
+        SchemaValidator.validate(
+                Map.of("status", "ACTIVE", "notes", List.of("a"), "copay", nestedNull), card)
+            .isEmpty());
+
+    var invalid =
+        SchemaValidator.validate(
+            Map.of("status", "UNKNOWN", "notes", List.of(1), "copay", Map.of("primaryCare", 5)),
+            card);
+    assertEquals(3, invalid.size());
   }
 }

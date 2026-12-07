@@ -81,7 +81,10 @@ public final class SchemaGenerator {
       var properties = new ObjectProperties();
       for (var component : recordClass.getRecordComponents()) {
         properties.add(
-            component.getName(), generateForType(component.getGenericType(), visited), component);
+            component.getName(),
+            generateForType(component.getGenericType(), visited),
+            component,
+            component.getType().isPrimitive());
       }
       return properties.toSchema(recordClass);
     } finally {
@@ -101,7 +104,11 @@ public final class SchemaGenerator {
       for (var method : BeanAccessors.discover(clazz)) {
         var name = BeanAccessors.propertyName(method);
         if (!properties.contains(name)) {
-          properties.add(name, generateForType(method.getGenericReturnType(), visited), method);
+          properties.add(
+              name,
+              generateForType(method.getGenericReturnType(), visited),
+              method,
+              method.getReturnType().isPrimitive());
         }
       }
       return properties.toSchema(clazz);

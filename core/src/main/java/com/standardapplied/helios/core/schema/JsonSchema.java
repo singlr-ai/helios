@@ -6,7 +6,9 @@
 package com.standardapplied.helios.core.schema;
 
 import com.standardapplied.helios.core.common.OrderedMaps;
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -16,8 +18,11 @@ import java.util.SequencedMap;
 /**
  * Represents a JSON Schema for structured output validation.
  *
- * <p>Every component but {@code type} is optional: {@code null} omits the keyword from {@link
- * #toMap()}, as does an empty {@code properties}, {@code required} or {@code enumValues}.
+ * <p>Every component but {@code type} and {@code nullable} is optional: {@code null} omits the
+ * keyword from {@link #toMap()}, as does an empty {@code properties}, {@code required} or {@code
+ * enumValues}. When {@code nullable} is {@code true}, {@link #toMap()} emits {@code "type": [type,
+ * "null"]} and includes {@code null} in any {@code enum} list so constrained decoders accept JSON
+ * {@code null}.
  *
  * @param type the JSON type (object, array, string, number, integer, boolean)
  * @param properties property schemas for object types, in the order they are sent to a model;
@@ -30,6 +35,7 @@ import java.util.SequencedMap;
  * @param format optional format hint (e.g., "date-time", "email"); may be {@code null}
  * @param additionalProperties schema for additional properties in Map-based objects; {@code null}
  *     otherwise
+ * @param nullable whether JSON {@code null} is accepted in addition to {@code type}
  */
 public record JsonSchema(
     String type,
@@ -39,7 +45,8 @@ public record JsonSchema(
     List<String> enumValues,
     String description,
     String format,
-    JsonSchema additionalProperties) {
+    JsonSchema additionalProperties,
+    boolean nullable) {
 
   /**
    * Canonical constructor; copies a non-null {@code properties} into an unmodifiable map in its
@@ -59,7 +66,7 @@ public record JsonSchema(
    * @return a {@code string} schema with no description or format
    */
   public static JsonSchema string() {
-    return new JsonSchema("string", null, null, null, null, null, null, null);
+    return new JsonSchema("string", null, null, null, null, null, null, null, false);
   }
 
   /**
@@ -69,7 +76,7 @@ public record JsonSchema(
    * @return a {@code string} schema carrying {@code description}
    */
   public static JsonSchema string(String description) {
-    return new JsonSchema("string", null, null, null, null, description, null, null);
+    return new JsonSchema("string", null, null, null, null, description, null, null, false);
   }
 
   /**
@@ -78,7 +85,7 @@ public record JsonSchema(
    * @return an {@code integer} schema
    */
   public static JsonSchema integer() {
-    return new JsonSchema("integer", null, null, null, null, null, null, null);
+    return new JsonSchema("integer", null, null, null, null, null, null, null, false);
   }
 
   /**
@@ -87,7 +94,7 @@ public record JsonSchema(
    * @return a {@code number} schema
    */
   public static JsonSchema number() {
-    return new JsonSchema("number", null, null, null, null, null, null, null);
+    return new JsonSchema("number", null, null, null, null, null, null, null, false);
   }
 
   /**
@@ -96,7 +103,7 @@ public record JsonSchema(
    * @return a {@code boolean} schema
    */
   public static JsonSchema bool() {
-    return new JsonSchema("boolean", null, null, null, null, null, null, null);
+    return new JsonSchema("boolean", null, null, null, null, null, null, null, false);
   }
 
   /**
@@ -106,7 +113,7 @@ public record JsonSchema(
    * @return an {@code array} schema
    */
   public static JsonSchema array(JsonSchema items) {
-    return new JsonSchema("array", null, items, null, null, null, null, null);
+    return new JsonSchema("array", null, items, null, null, null, null, null, false);
   }
 
   /**
@@ -117,7 +124,7 @@ public record JsonSchema(
    * @return a {@code string} schema with an {@code enum} constraint
    */
   public static JsonSchema enumOf(List<String> values) {
-    return new JsonSchema("string", null, null, null, values, null, null, null);
+    return new JsonSchema("string", null, null, null, values, null, null, null, false);
   }
 
   /**
@@ -127,7 +134,7 @@ public record JsonSchema(
    * @return an object schema with additionalProperties
    */
   public static JsonSchema map(JsonSchema valueSchema) {
-    return new JsonSchema("object", null, null, null, null, null, null, valueSchema);
+    return new JsonSchema("object", null, null, null, null, null, null, valueSchema, false);
   }
 
   /**
@@ -138,7 +145,43 @@ public record JsonSchema(
    */
   public JsonSchema withDescription(String description) {
     return new JsonSchema(
-        type, properties, items, required, enumValues, description, format, additionalProperties);
+        type,
+        properties,
+        items,
+        required,
+        enumValues,
+        description,
+        format,
+        additionalProperties,
+        nullable);
+  }
+
+  /**
+   * Returns a copy of this schema that also accepts JSON {@code null}.
+   *
+   * @return a nullable copy of this schema
+   */
+  public JsonSchema withNullable() {
+    return withNullable(true);
+  }
+
+  /**
+   * Returns a copy of this schema with its nullability set.
+   *
+   * @param nullable whether JSON {@code null} is accepted
+   * @return a new JsonSchema with the given nullability
+   */
+  public JsonSchema withNullable(boolean nullable) {
+    return new JsonSchema(
+        type,
+        properties,
+        items,
+        required,
+        enumValues,
+        description,
+        format,
+        additionalProperties,
+        nullable);
   }
 
   /**
@@ -157,15 +200,29 @@ public record JsonSchema(
    */
   public Map<String, Object> toMap() {
     var map = new LinkedHashMap<String, Object>();
-    map.put("type", type);
+    map.put("type", nullable && type != null ? List.of(type, "null") : type);
     putIfPresent(map, "properties", propertiesMap());
     putIfPresent(map, "items", mapOf(items));
     putIfPresent(map, "required", nonEmpty(required));
-    putIfPresent(map, "enum", nonEmpty(enumValues));
+    putIfPresent(map, "enum", enumForMap());
     putIfPresent(map, "description", description);
     putIfPresent(map, "format", format);
     putIfPresent(map, "additionalProperties", mapOf(additionalProperties));
     return map;
+  }
+
+  private List<String> enumForMap() {
+    if (enumValues == null || enumValues.isEmpty()) {
+      return null;
+    }
+    if (!nullable) {
+      return enumValues;
+    }
+    var values = new ArrayList<String>(enumValues);
+    if (!values.contains(null)) {
+      values.add(null);
+    }
+    return Collections.unmodifiableList(values);
   }
 
   private Map<String, Object> propertiesMap() {
@@ -273,7 +330,8 @@ public record JsonSchema(
           null,
           description,
           null,
-          null);
+          null,
+          false);
     }
   }
 }
