@@ -1,41 +1,22 @@
 # Helios
 
-Helios is an agentic framework for the JVM. It gives you a provider-agnostic `Model` interface with
-Anthropic, Gemini and OpenAI providers, and `AgentSession`, a long-lived, streamable, steerable
-conversation that runs the agent loop with tools, permissions, hooks, durable storage and
-OpenTelemetry tracing. Optional modules serve sessions over HTTP, run model-written Java in a
-sandbox, compute embeddings locally and store traces in PostgreSQL.
+Helios is a lightweight, explicit agentic framework for Java 25+. It gives you a provider-agnostic
+`Model` interface (Anthropic, Gemini, OpenAI) and `AgentSession` — a streamable, steerable agent
+loop with tools, permissions, hooks, stream idle and tool timeouts, durable storage, and
+OpenTelemetry tracing.
 
-Explicit wiring, no annotation-driven dependency injection, no reflective surprises. Published to
-[Maven Central](https://central.sonatype.com/namespace/com.standardapplied) under
-`com.standardapplied`. MIT licensed.
+No annotation-driven DI, no reflection magic, 9 runtime jars (3.7 MiB) for core + session +
+Anthropic. Published to [Maven Central](https://central.sonatype.com/namespace/com.standardapplied)
+under `com.standardapplied`. MIT licensed.
 
-## Requirements
+> **Benchmark:** See how Helios 3.2.2 compares against LangChain4j, Google ADK, Spring AI,
+> LangGraph4j, and Embabel on sustained throughput, memory, GC, and fault handling in the
+> [six-framework benchmark write-up](https://standardapplied.com/field-intelligence/benchmarking-six-java-agent-frameworks/)
+> and reproducible [benchmark repo](https://github.com/standardapplied/helios-benchmark).
 
-- Java 25 or later.
-- Building Helios itself needs Maven 3.9.14 or later.
-- The strict workspace file tools and filesystem memory also need Linux x86-64 or AArch64 and a
-  native-access grant; see [Workspace confinement](docs/security.md#workspace-confinement).
+## Install
 
-## Modules
-
-Each jar is published on its own; most applications want `helios-session` and one provider.
-
-| Artifact | What it gives you | External dependencies |
-|---|---|---|
-| `helios-core` | `Model` and its value types, `Tool` and `CommandGrant`, `OutputSchema` and `Provenanced<T>`, `TokenCounter`, `FaultTolerance`, `SecretRegistry` and `Redactor`, `Cloak` and `PatternDetector`, `CostEstimate` and `CostCalculator` | none |
-| `helios-session` | `AgentSession`, `SessionPresets`, hooks, `Permission`, workspace file tools, memory, `ExecutionProvider`, `ContextCompactor`, session stores | Jackson 3, OpenTelemetry API |
-| `helios-anthropic` | Anthropic Claude provider (Messages API) | Jackson 3 |
-| `helios-gemini` | Google Gemini provider (Interactions API) | Jackson 3 |
-| `helios-openai` | OpenAI provider (Responses API) | Jackson 3 |
-| `helios-runtime` | HTTP and SSE surface for sessions | Helidon SE, Jackson 3 |
-| `helios-repl` | Sandboxed JShell behind the `Execute` tool (`JShellExecutionProvider`, `JvmSandbox`, host functions) | Jackson 3 |
-| `helios-onnx` | Local embeddings and GLiNER PII detection | ONNX Runtime, DJL Tokenizers |
-| `helios-persistence` | PostgreSQL `PgSessionStore`, `PgTraceStore`, `PgSpanExporter`, `PgAnnotationStore`, `PgPromptRegistry` | Helidon DbClient, PostgreSQL JDBC, OpenTelemetry SDK |
-| `helios-skills` | `Skills.discover` and `Skills.load`: Agent Skills folders (`SKILL.md`) into `Skill` values | Jackson 3 YAML (SnakeYAML Engine) |
-| `helios-testing` | `ScriptedModel` and `ScriptedTool`, a deterministic `Model` and `Tool` for tests and evals | Jackson 3 |
-
-## Installation
+Requires **Java 25+**. Most applications need `helios-session` and one provider:
 
 ```xml
 <properties>
@@ -49,20 +30,34 @@ Each jar is published on its own; most applications want `helios-session` and on
 </dependency>
 <dependency>
   <groupId>com.standardapplied</groupId>
-  <artifactId>helios-anthropic</artifactId>  <!-- or helios-gemini, helios-openai -->
+  <artifactId>helios-anthropic</artifactId> <!-- or helios-gemini, helios-openai -->
   <version>${helios.version}</version>
 </dependency>
 ```
 
-Add any other module from the table the same way, `helios-skills` for skills read from folders.
-On the module path, `requires com.standardapplied.helios.session;` and the provider's module, such
-as `requires com.standardapplied.helios.anthropic;` (`...helios.skills` for `helios-skills`).
+JPMS module names match the artifacts (`com.standardapplied.helios.session`,
+`com.standardapplied.helios.anthropic`, etc.).
 
 ## Quick start
 
+### A session with tools
+
+`AgentSession` runs the multi-turn loop with tools, limits, permissions, and memory. The
+`workspace` preset equips `Read`, `Glob`, `Grep`, and `LS` over a confined directory:
+
+<!-- snippet: QuickStarts#workspaceSession -->
+```java
+try (var session =
+    AgentSession.open(SessionPresets.workspace(model, Path.of("/path/to/repo")).build())) {
+  var terminal =
+      session.runBlocking(UserMessage.text("Summarise the public API of the session module."));
+  System.out.println(((ResultMessage.Success) terminal).result());
+}
+```
+
 ### A model call
 
-`Model` is the "send messages, get a response" shape: no session, no loop, no tools.
+For a direct single-turn call without a session loop:
 
 <!-- snippet: ProviderSnippets#modelCall -->
 ```java
@@ -81,27 +76,9 @@ try (var model =
 }
 ```
 
-### A session with tools
-
-`AgentSession` is a conversation that runs many times. The `workspace` preset gives the model the
-`Read`, `Glob`, `Grep` and `LS` tools over a directory, a memory store, and a permission policy
-that asks before writes and execution. `model` is any `Model`, such as the one above built outside
-a try block, since the session uses it until it closes.
-
-<!-- snippet: QuickStarts#workspaceSession -->
-```java
-try (var session =
-    AgentSession.open(SessionPresets.workspace(model, Path.of("/path/to/repo")).build())) {
-  var terminal =
-      session.runBlocking(UserMessage.text("Summarise the public API of the session module."));
-  System.out.println(((ResultMessage.Success) terminal).result());
-}
-```
-
 ### The HTTP surface
 
-`helios-runtime` serves sessions to clients in any language. This server listens on
-`127.0.0.1:8080` without authentication, which it allows only on a loopback address:
+`helios-runtime` exposes sessions over HTTP + SSE (loopback-only unless authentication is wired):
 
 <!-- snippet: HttpSnippets#localServer -->
 ```java
@@ -123,103 +100,48 @@ try (var model =
 }
 ```
 
-```bash
-curl -s -X POST 127.0.0.1:8080/v1/sessions
-# {"sessionId":"sess-…","eventsUrl":"/v1/sessions/sess-…/events"}
-curl -sN 127.0.0.1:8080/v1/sessions/sess-…/events &
-curl -s -X POST 127.0.0.1:8080/v1/sessions/sess-…/messages -d '{"text": "What is the capital of France?"}'
-curl -s '127.0.0.1:8080/v1/sessions/sess-…/result?timeout=60'
-```
+## Modules
 
-## What's in the box
+| Artifact | Purpose | External dependencies |
+|---|---|---|
+| `helios-core` | `Model`, `Tool`, `OutputSchema`, `Provenanced<T>`, `FaultTolerance`, `SecretRegistry`, `Cloak`, cost tracking | none |
+| `helios-session` | `AgentSession`, `SessionPresets`, hooks, permissions, workspace tools, memory, compaction, stores | Jackson 3, OTel API |
+| `helios-anthropic` | Anthropic Claude provider (Messages API) | Jackson 3 |
+| `helios-gemini` | Google Gemini provider (Interactions API) | Jackson 3 |
+| `helios-openai` | OpenAI provider (Responses API) | Jackson 3 |
+| `helios-runtime` | HTTP + SSE server for sessions | Helidon SE, Jackson 3 |
+| `helios-repl` | Sandboxed JShell execution (`Execute` tool, separate child JVM + RPC socket) | Jackson 3 |
+| `helios-onnx` | Local embeddings and GLiNER PII detection | ONNX Runtime, DJL Tokenizers |
+| `helios-persistence` | PostgreSQL session, trace, span, annotation, and prompt stores | Helidon DbClient, PostgreSQL JDBC, OTel SDK |
+| `helios-skills` | `SKILL.md` Agent Skills discovery and loading | Jackson 3 YAML |
+| `helios-testing` | Deterministic `ScriptedModel` and `ScriptedTool` for tests and evals | Jackson 3 |
 
-- [Sessions](docs/sessions.md): runs and their endings, limits, events, durable conversations,
-  partial turns, context compaction, failures, resource lifecycle.
-- [Tools, permissions and hooks](docs/tools-and-permissions.md): writing tools, `CommandGrant`,
-  the workspace file tools on any corpus, permission rules and modes, hook phases.
-- [Subagents and skills](docs/subagents-and-skills.md): the `Agent` tool, Agent Skills in a session
-  and `helios-skills`.
-- [Providers and models](docs/providers.md): reasoning, Anthropic prompt caching and list prices,
-  Gemini files, video and privacy controls, cost and budgets, structured output, streaming, fault
-  tolerance.
-- [Observability and persistence](docs/observability-and-persistence.md): event-based observation,
-  OpenTelemetry spans and their attributes, PostgreSQL trace, session, prompt and annotation stores.
-- [Sandboxed execution and embeddings](docs/sandbox-and-embeddings.md): `helios-repl` and
-  `helios-onnx`.
-- [HTTP surface](docs/http.md): routes, questions and approvals, authentication and limits.
-- [Security](docs/security.md): secret redaction, reversible cloaking of personal data, the sandbox's layers and deployment, workspace
-  confinement.
+## Documentation
+
+- [Sessions](docs/sessions.md) — runs, limits, events, persistence, compaction, failures
+- [Tools, permissions and hooks](docs/tools-and-permissions.md) — custom tools, `CommandGrant`, rules, hook phases
+- [Subagents and skills](docs/subagents-and-skills.md) — `Agent` tool and `SKILL.md` folders
+- [Providers and models](docs/providers.md) — streaming, structured output, caching, budgets, fault tolerance
+- [Observability and persistence](docs/observability-and-persistence.md) — OpenTelemetry spans and PostgreSQL stores
+- [Sandboxed execution and embeddings](docs/sandbox-and-embeddings.md) — `helios-repl` and `helios-onnx`
+- [HTTP surface](docs/http.md) — routes, approvals, auth, and request limits
+- [Security](docs/security.md) — secret redaction, reversible PII `Cloak`, sandbox model, workspace confinement
 
 ## Production readiness
 
-Helios runs in production. What is hardened:
-
-- **Fail-secure HTTP.** `RuntimeServer` binds `127.0.0.1` by default, authenticates every request
-  and serves a principal only its own sessions; unauthenticated serving is refused off loopback.
-  Every request is admitted against finite bounds. See [Authentication and limits](docs/http.md#authentication-and-limits).
-- **One secret registry per session**, applied where tool output enters it, before events, hooks
-  and history. See [Secret redaction](docs/security.md#secret-redaction).
-- **Personal data kept from the provider.** A `Cloak` sends a model placeholders for the emails,
-  card numbers and other identifiers its detectors find and restores them in the answer, failing
-  closed. See [Cloaking sensitive values](docs/security.md#cloaking-sensitive-values).
-- **A layered code sandbox**: a separate JVM per session with a private RPC socket, a bytecode
-  policy and descendant reaping, under an OS boundary you provide. See
-  [Sandbox security model](docs/security.md#sandbox-security-model).
-- **Confinement on every filesystem path** the framework opens: descriptor-based workspace I/O,
-  checked model-download paths, a validated SQL schema name. See
-  [Workspace confinement](docs/security.md#workspace-confinement).
-- **Errors are not swallowed.** An `Error` on any thread a session runs work on ends the session
-  and fails the run's future with it; it is never retried or turned into a tool result. See
-  [Failures](docs/sessions.md#failures).
-- **A slow reader never stalls the loop**: each event stream has its own bounded buffer and marks
-  what it missed. See [Events](docs/sessions.md#events).
-- **Test coverage.** One JaCoCo gate in the root `pom.xml` holds every library module at 95%
-  instruction and 90% branch coverage, from the offline suite. Live provider tests run with real
-  keys before every release.
-
-### Known limitations
-
-- **No compatibility guarantee.** A release, a patch release included, can change the public API
-  (3.1.2 removed `Usage.of` with four and five counts and the four-rate `Pricing.ofUsdPerMillion`);
-  each change is listed in [`CHANGELOG.md`](CHANGELOG.md). Pin a version.
-- **Trace payloads are stored verbatim unless you set a redactor.** See
-  [What the trace tables hold](docs/observability-and-persistence.md#what-the-trace-tables-hold).
-- **A truncated response ends the run.** `FinishReason.LENGTH` ends it in `ErrorDuringExecution`
-  of kind `max-tokens` rather than re-issuing the turn; raise `ModelConfig.maxOutputTokens` instead.
-- **Strict file confinement is Linux-only**, and is not a snapshot: hard links, bind mounts and
-  case-insensitive filesystems are out of scope. See [Workspace confinement](docs/security.md#workspace-confinement).
-- **The code sandbox is not an OS boundary.** Its child JVM runs as your user, in your namespaces;
-  untrusted snippets need a container or VM around it.
-- **Live coverage is yours.** Provider tests with real keys run before each release; add live tests for
-  the workloads that matter to you before relying on them in production-critical paths.
-
-If one of these rules Helios out for you, open an issue.
-
-## Design principles
-
-- **No magic**: explicit wiring, no annotation-driven dependency injection.
-- **Records and sealed types**: immutable data and pattern matching (`Result<T>`, `QueryEvent`,
-  `ResultMessage`, `HookOutcome`).
-- **Builders**: `with`-prefixed methods, from a static `newBuilder()` (or `builder()`).
-- **JPMS modules**, with providers registered through the `ServiceLoader` SPI.
-- **Currency is integer micro-USD** (`long`), `BigDecimal` only at the display boundary.
+- **Hardened defaults:** fail-secure HTTP (auth required off loopback), per-session secret redaction before history/hooks/events, reversible PII `Cloak`, descriptor-based workspace confinement on Linux, isolated child-JVM JShell sandbox, bounded per-reader event buffers, and unswallowed `Error` propagation.
+- **Quality gate:** CI holds every library module to ≥95% instruction and ≥90% branch coverage (JaCoCo), plus PMD, CPD, ArchUnit, Javadoc, and live provider tests before release.
+- **Known limitations:** pin a version (releases can change public API — see [`CHANGELOG.md`](CHANGELOG.md)); strict workspace confinement is Linux-only (`x86_64`/`AArch64` with native access); the JShell sandbox needs an OS container/VM boundary for untrusted code; `FinishReason.LENGTH` ends the run rather than silently truncating; trace payloads store verbatim unless a redactor is configured.
 
 ## Building
 
 ```bash
-mvn package
-mvn spotless:apply       # format (Google Java Format, 2-space indent)
-./mvnw -B clean verify   # what CI runs: tests, coverage and the quality gate
+./mvnw -B clean verify   # tests, coverage, PMD/CPD/ArchUnit, compiled README/doc snippets
+mvn spotless:apply       # Google Java Format (2-space indent)
 ```
 
-### Contributing
-
-`mvn verify` enforces a quality gate on main and test code: PMD complexity, size and coupling
-limits, CPD duplication detection across modules, ArchUnit architecture rules and a Javadoc gate. A
-change that breaks it is fixed in the code: exclusions are never added and rules are never
-suppressed in source. The limits, the commands and the policy are in the
-["Quality gate" section of `AGENTS.md`](AGENTS.md#quality-gate). Every Java block in this README and
-in `docs/` is compiled by the build (see `QuickStartsDocsTest`), and every relative link is checked.
+See [AGENTS.md](AGENTS.md#quality-gate) for quality-gate rules. Every Java block in this README and
+in `docs/` is compiled and every relative link is checked by the build.
 
 ## License
 
